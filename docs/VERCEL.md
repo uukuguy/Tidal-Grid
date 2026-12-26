@@ -15,6 +15,19 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 浏览器按来源隔离数据。试玩版在 IndexedDB 的 `tide-training-v1` 保存班次与回放，在 localStorage 的 `tide-file` 及其班次键下保存当前进度指针和方案草案。仓库改名无需更改这些键。正式版上线前应在独立环境验证试玩版 JSON 备份的导入和去重，跨域跳转无法自动带走存档。
 
+## v0.1.0-beta.2 · 风起值班台
+
+[中文更新说明](RELEASES.zh-CN.md) · [English release notes](RELEASES.md) · [本地传输与迁移记录](validation/hosted-beta2.json)
+
+本版首屏含 5 万母线、高清经营区地图、字体、Worker 和更新说明。在本地 Chromium 空白档案用 gzip 测得 11 个响应体合计 1,529,111 B。进入云港另取 3,576,658 B，回访时复用已缓存地形。调度员图集按需加载。离线版约 25.5 MB，全部资源内嵌，关闭联网检查。
+
+### 版本提醒与安全更新
+
+1. 发版时同步更新 [package.json](../package.json)、[锁文件](../package-lock.json) 的根版本及[中英文说明](../data/release-notes.json)。每次对玩家发布都要提升版本号。支持数字版本及 `-alpha.N`、`-beta.N`、`-rc.N`。版本比较按数字进行，回退部署不会让新版玩家收到降级提示。
+2. `npm run build:vercel` 从同一份数据生成页面文案与 [version.json](https://grid-dispatch-simulation-cockpit.vercel.app/version.json)。上传整个输出目录。版本文件响应为 JSON，使用 `Cache-Control: no-store, max-age=0`。入口需要重新验证，含内容哈希的资源继续长缓存。
+3. 仅静态网页自动检查。打开、回到页面、网络恢复或前台每 10 分钟时向同源请求版本文件。窗口焦点变化有一分钟的限频。请求不带 Cookie、来源地址、成绩或名牌。超时、格式异常和断网不会中断演练。
+4. 发现新版只点亮角标。玩家主动点击更新时再次检查发布版本、存档修订号、当前班次、阶段和本机工作区。只在持久化成功、暂停或交班并退出回放后允许重载。此前没有检查功能的网页需先手动刷新一次。
+
 ## 临场研判与带教
 
 [中文临场研判](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment) · [English field calls](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment)
@@ -23,7 +36,7 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 [本地传输记录](validation/hosted-field-calls.json)以 Chromium 空白档案和 gzip 统计响应体，含 Worker、字体和经营区高清地图。首屏传输 1,512,735 B。首次进云港另取 3,576,658 B，再次打开已缓存的班次传输 6,319 B。单文件版原始 24,860,974 B，适合完整下载后离线运行。站点实际速度还取决于网络、浏览器缓存和本机计算能力。
 
-### 当前试玩站
+### 临场研判首发记录
 
 2026-12-26 22:45 UTC，原域名切换至 [`69dd6d1`](https://github.com/uukuguy/Tidal-Grid/commit/69dd6d13fa988f90299f6050b1743af3bfe34c73)。[线上验收记录](validation/field-calls-browser.json)覆盖全部 42 个文件。根路径、`/index.html`、应急挑战和英文临场研判入口均返回同一份新版首页。首次接班能看到主动带教。操作手册有 16 个主题，临场研判有 9 项任务。
 

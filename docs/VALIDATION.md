@@ -4,6 +4,29 @@
 
 本记录使用合成输入。数据文件保留每次试验的对象、条件、统计量或逐项结果。命令在仓库根目录执行，输出放入 `var/`，便于与已提交样例比较。时延、墙钟和命令 ID 不要求逐位相同。
 
+## v0.1.0-beta.2 · 现场、身份与更新
+
+228 项自动化测试通过。下列验证均使用合成数据和独立浏览器档案。
+
+- [现场测试](../tests/watchScenes.test.ts)逐一对比 18 个新旧班次的电气初值、事件、天气量测、曲线、随机流和评分配置，核对跨午夜、历史回放、分支和备份恢复。[浏览器测试](../scripts/watch_test.py)逐次开局，核对时刻、首警、量测牌、标签避让、暂停、减少动态效果和地图切换。
+- [调度员测试](../scripts/dispatchers_test.py)核对六人、默认身份、独立改名、刷新、告警反馈和中英文各 12 种视口。换角色保留原班次和时刻。
+- [更新测试](../scripts/updates_test.py)模拟新公告、回退、断网、格式错误、切回页面、恢复联网和存档指针不一致。运行中只提醒。测试需要同一构建的本地静态站，拦截的公告只在测试浏览器内有效。
+- [弹窗回归](../scripts/dialog_test.py)在 5 万母线总览停留 60 秒，比对 41 个静止样本。带教图标、故障光圈和地图跟随覆盖层暂停，运行中仍可收到量测。
+- [跨版本验证](../scripts/upgrade_test.py)从上一构建带入跟班三星和标准档分支，分别核对两个难度下的星级，比较四个班次、相机和方案 B。旧备份导入两次后保留一份。
+
+```sh
+npm run build:vercel
+npm run build
+node_modules/.bin/tsx --test --test-concurrency=2 tests/*.test.ts
+# 在另一终端启动 npm run preview:vercel -- --host 127.0.0.1 --port 4173 --strictPort
+trial=http://127.0.0.1:4173/
+.venv/bin/python scripts/updates_test.py "$trial"
+.venv/bin/python scripts/dispatchers_test.py "$trial"
+.venv/bin/python scripts/watch_test.py "$trial"
+DIALOG_HOLD_SECONDS=60 .venv/bin/python scripts/dialog_test.py "$trial"
+.venv/bin/python scripts/upgrade_test.py /path/to/69dd6d1/dist-vercel --current-rules
+```
+
 ## 主动带教和临场研判
 
 2026-12-26，219 项自动化测试通过，使用 Chromium 和 Firefox 完成主动带教连续游玩。Firefox 直接打开本地文件。静态站从公开提交 `87db38e` 单独导出并重新安装依赖构建，结果与验收目录的 42 个文件逐字节相同。传输量见[本地实测](validation/hosted-field-calls.json)。[原域名验收](VERCEL.md#当前试玩站)包含动态带教、四局旧档续玩和 42 个线上文件的比对。

@@ -68,6 +68,12 @@ with sync_playwright() as pw:
           for(const e of document.querySelectorAll('.topbar,.mapBottom,.watchBadge,.trainingModes,dialog,.crisisBrief,.centerScroll,.cardHour')){
             if(e.offsetWidth && e.scrollWidth>e.clientWidth+3) failures.push([e.className,e.scrollWidth,e.clientWidth])
           }
+          for(const el of document.querySelectorAll('.mapBottom .mapModes button')){
+            if(!el.offsetWidth)continue
+            const r=el.getBoundingClientRect()
+            if(r.left < -1 || r.right > innerWidth+1 || !el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))
+              failures.push(['map button', el.textContent.slice(0,35)])
+          }
           const badge=document.querySelector('.watchBadge')
           if(badge && badge.offsetWidth){
             const a=badge.getBoundingClientRect()
