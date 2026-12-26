@@ -572,3 +572,125 @@
     height: 25px;
   }
 }
+
+/* Coaching and the stage ribbon each use real space. Use the remaining map
+   height to shape the toolbar, even when either row has been dismissed. */
+@media (min-width: 500px) and (max-height: 540px) {
+  .app .board {
+    container: dispatch-map / size;
+  }
+  @container dispatch-map (height < 193px) {
+    .app .board .map:not(.all) .mapTools {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      top: calc(50% + 1px);
+      left: 7px;
+      padding: 2px;
+      gap: 1px;
+      transform: translateY(-50%);
+    }
+    .app .map:not(.all) .mapTools hr {
+      display: none;
+    }
+    .app .map:not(.all) .mapTools .iconBtn {
+      width: 32px;
+      height: 28px;
+    }
+  }
+  @container dispatch-map (height < 154px) {
+    .app .board .map:not(.all) .mapTools {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .app .board .map.all .mapTools {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1px;
+    }
+    .app .board .map.all {
+      grid-template-columns: 170px minmax(0, 1fr) 175px;
+    }
+    .app .map.all .mapTools .iconBtn {
+      width: 27px;
+      height: 30px;
+    }
+  }
+}
+
+@media (max-height: 337px) and (min-width: 500px) {
+  .app {
+    --foot: 42px;
+  }
+}
+/* On small portrait screens share two rows between counts and tools, then
+   between the view switch and filters. Leave the centre for the network. */
+@media (max-width: 499px) and (max-height: 699px) and (min-height: 540px) {
+  .app .board .map.all {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 40px minmax(0, 1fr);
+  }
+  .app .board .map.all .mapTools {
+    grid-area: 1/2;
+    justify-self: end;
+  }
+  .app .board .map.all .atlasBar {
+    grid-area: 1/1;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: repeat(2, 18px);
+    gap: 0 4px;
+    height: auto;
+    font-size: 10px;
+  }
+  .map.all .atlasBar b {
+    grid-row: 1/3;
+    padding-left: 4px;
+    font-size: 10px;
+  }
+  .map.all .atlasBar span {
+    grid-column: 2;
+  }
+  .map.all .atlasBar strong {
+    font-size: 13px;
+  }
+  .map.all .atlasBar .gridAlert {
+    grid-area: 1/3/3/4;
+    max-width: none;
+  }
+  .map.all .atlasBar .atlasVersion {
+    display: none;
+  }
+  .app .board .map.all .atlasArea {
+    grid-area: 2/1/3/3;
+  }
+  .app .board .map.all .atlasFocus {
+    position: absolute;
+    inset: auto 8px 9px auto;
+    z-index: 3;
+  }
+  .app .map.all .mapBottom {
+    inset: auto auto 5px 8px;
+  }
+  .app .map.all .mapModes button {
+    font-size: 11px;
+    padding: 6px 5px;
+  }
+  .app .map.all .mapModes :is(em, svg) {
+    display: none;
+  }
+  .app .map.all .voltageKey {
+    bottom: 38px;
+  }
+  .app .board .map.all {
+    --below: 66px;
+  }
+  .coachDock .coachSpeech span {
+    -webkit-line-clamp: 2;
+  }
+}
+@media (max-width: 499px) and (max-height: 628px) {
+  .app .board .map.all {
+    --below: 40px;
+  }
+  .app .board .map.all .voltageKey {
+    display: none;
+  }
+}

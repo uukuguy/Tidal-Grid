@@ -22,7 +22,10 @@ portrait = [
     (768, 1024),
 ]
 landscape = [
+    (500, 320),
     (568, 320),
+    (621, 350),
+    (790, 380),
     (640, 360),
     (667, 375),
     (736, 360),
@@ -41,7 +44,7 @@ check = """async () => {
   const visible = s=>[...document.querySelectorAll(s)].filter(e=>e.offsetWidth && e.offsetHeight &&
        getComputedStyle(e).visibility !== 'hidden')
   const errors=[]
-  const groups=visible('.mapTools,.mapModes,.stat,.atlasBar,.atlasFocus,.voltageKey,.atlasArea,.pocketStep,.incident,.atlasDrill')
+  const groups=visible('.mapTools,.mapModes,.stat,.atlasBar,.atlasFocus,.voltageKey,.atlasArea,.pocketStep,.incident,.atlasDrill,.coachDock')
   const label=e=>e.getAttribute('aria-label')||e.className||e.textContent.slice(0,22)
   groups.forEach((e,i)=>{
     const a=e.getBoundingClientRect()
@@ -53,7 +56,7 @@ check = """async () => {
       if (w>1 && h>1) errors.push([label(e),label(other),w,h])
     }
   })
-  const buttons=visible('.mapModes button,.mapTools button,.atlasBar>b,.atlasBar button,.atlasFocus>*,.voltageKey button')
+  const buttons=visible('.mapModes button,.mapTools button,.atlasBar>b,.atlasBar button,.atlasFocus>*,.voltageKey button,.coachDock button')
   for(const el of buttons){
     const r=el.getBoundingClientRect()
     for(const x of [0.22,0.5,0.78]){
@@ -121,6 +124,12 @@ with sync_playwright() as pw:
             expect(page.locator(".province")).to_have_count(8)
             tap("全网拓扑", "Full topology")
             expect(page.locator(".networkCanvas")).to_have_attribute("data-buses", "50000")
+        page.locator(".coachMute").tap()
+        expect(page.locator(".coachDock")).to_have_count(0)
+        inspect("full-quiet")
+        tap("经营区总览", "Overview")
+        expect(page.locator(".province")).to_have_count(8)
+        inspect("overview-quiet")
         assert not issues, issues
         print("OK full grid, counts, tools and actual touch navigation")
     finally:

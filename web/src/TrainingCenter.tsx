@@ -10,6 +10,7 @@ import './training.css'
 function Judgment(p: DialogProps) {
   return <Emergency {...p} judgment />
 }
+const compactEnglish = { library: 'Desks', judgment: 'Field', emergency: 'Emergency', composer: 'Editor' }
 const pages = [
   { id: 'library', name: '席位任务', icon: Network, Content: Library },
   { id: 'judgment', name: '临场研判', icon: Radar, Content: Judgment },
@@ -66,7 +67,10 @@ export function TrainingCenter(p: DialogProps) {
               }}
             >
               <Icon />
-              {name}
+              <span className="pageName">{name}</span>
+              <span aria-hidden="true" className="shortName">
+                {compactEnglish[id]}
+              </span>
               {count[id] > 0 && <b aria-hidden="true">{count[id]}</b>}
             </button>
           ))}

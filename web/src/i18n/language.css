@@ -362,6 +362,10 @@
   }
 }
 @container picker (max-width: 330px) {
+  .emergency.judgment .crisisCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
   .library .organization .substation button {
     min-width: 0;
     padding-inline: 5px;
@@ -474,5 +478,22 @@
   :root[lang='en'] .planning .planHeading button svg,
   :root[lang='en'] .planning .planFoot .study svg {
     display: block;
+  }
+}
+
+/* Keep the full accessible page names on short phones. */
+.trainingCenter .trainingModes .shortName {
+  display: none;
+}
+@media (max-width: 830px) and (max-height: 550px), (max-width: 415px) {
+  :root[lang='en'] .trainingCenter .trainingModes button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  :root[lang='en'] .trainingCenter .trainingModes :is(.pageName, svg, b) {
+    display: none;
+  }
+  :root[lang='en'] .trainingCenter .trainingModes .shortName {
+    display: inline;
   }
 }

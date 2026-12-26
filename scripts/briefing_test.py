@@ -70,7 +70,7 @@ bounds = """async () => {
    for(const label of card.querySelectorAll('span,small,strong')){
      const r=label.getBoundingClientRect()
      if(r.width && (r.left < box.left-1 || r.right > box.right+1))
-       problems.push([card.dataset.incident,'clipped',label.innerText])
+       problems.push([card.dataset.incident || card.dataset.judgment,'clipped',label.innerText])
    }
  }
  for(const e of [dialog,...visible('.centerScroll,.taskBrief,.briefStages,.quickList,.nationalRoute,.organization .desk,.trainingModes')]){
