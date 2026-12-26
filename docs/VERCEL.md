@@ -23,13 +23,23 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 [本地传输记录](validation/hosted-field-calls.json)以 Chromium 空白档案和 gzip 统计响应体，含 Worker、字体和经营区高清地图。首屏传输 1,512,735 B。首次进云港另取 3,576,658 B，再次打开已缓存的班次传输 6,319 B。单文件版原始 24,860,974 B，适合完整下载后离线运行。站点实际速度还取决于网络、浏览器缓存和本机计算能力。
 
+### 当前试玩站
+
+2026-12-26 22:45 UTC，原域名切换至 [`69dd6d1`](https://github.com/uukuguy/Tidal-Grid/commit/69dd6d13fa988f90299f6050b1743af3bfe34c73)。[线上验收记录](validation/field-calls-browser.json)覆盖全部 42 个文件。根路径、`/index.html`、应急挑战和英文临场研判入口均返回同一份新版首页。首次接班能看到主动带教。操作手册有 16 个主题，临场研判有 9 项任务。
+
+本次匿名 Chromium 冷启动收到 10 个响应，含经营区高清地形的响应体共 1,531,209 B。首次绘制用时 0.50 秒，单步按钮在 3.07 秒时可用，高清地图在 3.74 秒时就绪。再次进入时 9 个静态文件命中缓存。计时来自一台云端设备的一次访问，不能代表其他网络或终端。
+
+[连续游玩测试](../scripts/coaching_test.py)也在原域名完成。新档从首班出发，做两次推演，拿到第三个不同任务的三星后进入标准。同题同档连续两次到时未通关后，下一局出现加强带教。通关后恢复正常提示。
+
+旧档验收沿用升级前在原域名建立的隔离测试档案。逐项比对升级前后导出的 4 个班次、最近班次指针、视角和草案。南屿「灯塔熄灭」保留三星，云港「海湾保供」分支恢复至 19:30:50，方案 B 保留 239 MW。单步后刷新仍停在 19:30:55。切换英文可继续查阅手册和临场研判。
+
 ## 双语试玩版
 
 [中文调度席](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [English](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [英文应急挑战](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency)
 
 首次访问根路径默认中文。地址中的 `lang=en`、`lang=zh`、`lang=zh-CN` 可指定显示语言。游戏仅把语言选择写入 `tide-language`，不改动班次、快照、指令或备份格式。离线文件的 GitHub 链接只有在点击时才访问外站。
 
-### 当前试玩站
+### 胜负说明与席位名称更新
 
 2026-12-26 15:26 UTC，原域名切换至 [`2083458`](https://github.com/uukuguy/Tidal-Grid/commit/2083458366ed4c5d2a44f5bc27105aad5f7181dd)。[浏览器实测](validation/dispatch-browser.json)验证公开路径下 42 个文件与本地构建逐字节相同。离线单页为 24,721,714 B，SHA-256 为 `9399b715a4f4d5a965d5d68aa788971197bcd966c9d8383e39de7c3e07522f36`。分包版 HTML、CSS 和 JavaScript（含 Worker）的 gzip 估算为 465,908 B。28 张 WebP 均原样发布。
 
