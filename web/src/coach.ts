@@ -10,8 +10,12 @@ import type { Study } from '../../engine/planning'
 import type { Learning } from './learning'
 
 export const tr = (zh: string, en: string) => (locale() === 'en' ? en : zh)
-export const signed = (value: number | null, digits = 1) =>
-  value == null ? '—' : (value >= 0 ? '+' : '') + value.toFixed(digits)
+export function signed(value: number | null, digits = 1) {
+  if (value == null || !Number.isFinite(value)) return '—'
+  const reading = value.toFixed(digits)
+  if (Number(reading) === 0) return (0).toFixed(digits)
+  return (value > 0 ? '+' : '') + reading
+}
 export function fullCoaching(o: Live, style: Learning['coaching']) {
   return (
     o.mode === 'practice' &&
@@ -54,6 +58,26 @@ export function studyFeedback(s: Study, o: Live) {
       '调节余量不足，检查参与机组和备用。',
       'Insufficient flexibility. Check participating units and reserve.'
     )
+  const short = s.criteria?.find((c) => !c.met && c.shortfallMW != null && c.shortfallMW > 0)
+  if (short?.shortfallMW != null) {
+    const amount = short.shortfallMW.toFixed(1)
+    const gap =
+      short.shortfallMW < 0.1
+        ? tr('还差不到 0.1 MW', 'less than 0.1 MW short')
+        : tr('还差 ' + amount + ' MW', amount + ' MW short')
+    const reading = display(short.projected)
+    const tip = s.ramping
+      ? s.safe
+        ? tr('仍在爬坡，核对到位时间。', 'Still ramping. Check timing.')
+        : tr('仍在爬坡，留意越限。', 'Ramping with a limit exceeded.')
+      : s.safe
+        ? tr('可换方案比较。', 'Compare another draft.')
+        : tr('仍有越限，核对通道。', 'Check corridor limits.')
+    return tr(
+      '推演末' + reading + '，' + gap + '。' + tip,
+      reading + ' at the end of the study, ' + gap + '. ' + tip
+    )
+  }
   if (!s.safe)
     return tr(
       '推演末仍有越限。查看重载通道和交换。',
@@ -291,18 +315,34 @@ export function cueFor(
         'study'
       )
     const unsafe = forecast ? studyFeedback(forecast, o) : undefined
+    const met = forecast?.criteria?.length && !unsafe
     return cue(
       'review',
       tr('复核方案', 'Review draft'),
       unsafe ??
-        tr(
-          '核对目标和执行顺序。确认后，逐条签发。',
-          'Check the targets and sequence, then issue one order at a time.'
-        ),
-      tr(
-        '如果还有步骤，回执到达后用新读数重新推演。',
-        'After each receipt, run a fresh study of the remaining steps.'
-      ),
+        (met && forecast.ramping
+          ? tr(
+              '推演末读数达标，仍在爬坡。复核后跟踪实际出力。',
+              'End readings meet the targets while still ramping. Review and track actual output.'
+            )
+          : met
+            ? tr(
+                '推演末读数达标。核对顺序，签发后观察回执和复稳计时。',
+                'End readings meet the targets. Review the sequence, then watch receipts and the hold timer.'
+              )
+            : tr(
+                '核对目标和执行顺序。确认后，逐条签发。',
+                'Check the targets and sequence, then issue one order at a time.'
+              )),
+      unsafe
+        ? tr(
+            '复核中可对照目标和推演末读数。保留草案，切换 A/B 另试一种分配。',
+            'Compare the targets with the end readings in Review. Switch A/B to try another allocation without losing this draft.'
+          )
+        : tr(
+            '如果还有步骤，回执到达后用新读数重新推演。',
+            'After each receipt, run a fresh study of the remaining steps.'
+          ),
       'review',
       tr('打开复核', 'Review'),
       'review',

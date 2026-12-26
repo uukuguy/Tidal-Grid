@@ -106,6 +106,9 @@ export function study(ep: Episode, input: z.infer<typeof StudySchema>) {
       label: step.label,
       now: step.read(ep.current),
       projected: step.read(temp.current),
+      // Reuse the objective's meter and original baseline. A set point can
+      // still be ramping and a previous order can already cover part of it.
+      ...(step.shortfall ? { shortfallMW: step.shortfall(temp.current) } : {}),
       met: step.ok(temp.current),
     })),
     safe: withinOperatingLimits(temp.current),

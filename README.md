@@ -56,6 +56,7 @@ Training still offers the [full Standard shift](docs/images/guide-en.webp) with 
 The strip below the map changes as you acknowledge an alarm, issue an order, wait for the plant to ramp and hold the grid steady. **Only measured output reduces the shortfall.** Pause to inspect the grid. Drafting an order or running a study costs no simulation time.
 
 - **Try a decision.** Select **Watch for alarm**, acknowledge the highlighted report and enter Yungang. Compare headroom and response times. Enter a **new total output** for one plant, or split the change between several.
+- **Read the forecast.** If the study ends with a 100 MW gain toward the 180 MW target, the coach shows the 80 MW gap. Check for a ramp still in progress or a corridor over its limit. Switch to plan B to try a different split without losing A.
 - **Get another clue.** Pause on Guided for about 18 seconds and a second clue appears in the strip. Tap the message for an explanation. The coach stays quiet while you type or read the handbook. You choose the response, acknowledge alarms and issue every order.
 - **Look it up in place.** Select `?` or press `F1` for the [handbook](docs/images/handbook-en.jpg). Search 16 topics in either language. Try “ramp”, “risk”, “frequency” or “switching ticket”. Press `Esc` to return to a review with your ticket number intact.
 

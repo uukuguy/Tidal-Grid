@@ -194,7 +194,8 @@ function compact(i: Intent) {
 function delta(now: number | null, next: number | null, unit: string) {
   if (now == null || next == null) return '—'
   const diff = Math.round((next - now) * 10) / 10
-  return (diff > 0 ? '+' : '') + num(diff) + unit
+  // Intl formats a rounded negative zero with a minus sign.
+  return (diff > 0 ? '+' : '') + num(diff === 0 ? 0 : diff) + unit
 }
 export function PlanBoard({ o, plans: p, busy, open, select, study }: Props & { showDevice: () => void }) {
   const { draft, lane, prediction } = p

@@ -7,7 +7,7 @@ import { trend, type Listing, type Live } from '../engine/runtime'
 import { study } from '../engine/planning'
 import { watch } from '../engine/watch'
 import { reproduce } from '../server/reproduce'
-import { cueFor, importantAlarm } from '../web/src/coach'
+import { cueFor, importantAlarm, signed, studyFeedback } from '../web/src/coach'
 import {
   progress,
   extraCoaching,
@@ -108,6 +108,15 @@ const board = {
 function suggestion(o: Live) {
   return cueFor(o, { ...board, plans: { ...board.plans, draft: { steps: [] } } }, { coaching: 'adaptive' })
 }
+test('rounded field readings never suggest a direction below display precision', () => {
+  assert.equal(signed(-0.00001), '0.0')
+  assert.equal(signed(0.00001), '0.0')
+  assert.equal(signed(-0, 2), '0.00')
+  assert.equal(signed(-0.12), '-0.1')
+  assert.equal(signed(0.12), '+0.1')
+  assert.equal(signed(null), '—')
+  assert.equal(signed(NaN), '—')
+})
 test('an explicit single-incident watch preserves the old campaign, pauses on a real trip and never signs an order', () => {
   const old = generate({ ...intro, intro: undefined })
   assert.equal(old.events.length, 4)
@@ -137,7 +146,16 @@ test('an explicit single-incident watch preserves the old campaign, pauses on a 
   const under = preview(1082)
   assert.equal(under.criteria!.length, 2)
   assert.equal(under.criteria![0].met, false)
+  const draftA = preview(1172)
+  const here = live(ep)
+  assert.equal(draftA.criteria![0].shortfallMW, 80)
+  assert.match(studyFeedback(draftA, here)!, /云港增发 100\.0 MW，还差 80\.0 MW。仍有越限/)
+  const loss = { ...draftA, end: { ...draftA.end, unserved: 16 } }
+  assert.match(studyFeedback(loss, here)!, /16\.0 MW 失供/)
+  assert.doesNotMatch(studyFeedback(loss, here)!, /还差/)
   const full = preview(1292)
+  assert.equal(full.criteria![0].shortfallMW, 0)
+  assert.equal(studyFeedback(full, here), undefined)
   assert.ok(full.criteria!.every((s) => s.met))
   // Execution delay leaves only 27 s of ramp time on this 30 s horizon.
   assert.match(full.criteria![0].projected, /216\.0 MW/)
