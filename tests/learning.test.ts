@@ -10,6 +10,7 @@ import { reproduce } from '../server/reproduce'
 import { cueFor, importantAlarm } from '../web/src/coach'
 import {
   progress,
+  extraCoaching,
   suggestedLesson,
   readChoice,
   coachingKey,
@@ -149,13 +150,83 @@ test('an explicit single-incident watch preserves the old campaign, pauses on a 
     ticket: '',
     reason: '受端增发',
   })
+  assert.equal(live(ep).mission!.detail?.supportLeft, 180)
   assert.equal(suggestion(live(ep))?.key, 'pending')
   ep.advance(order.due! - ep.s.t)
   assert.equal(suggestion(live(ep))?.key, 'ramp-G2')
+  const deficit = live(ep).mission!.detail!.supportLeft
+  assert.ok(deficit != null && deficit <= 180 && deficit > 0)
   watch(ep)
   assert.ok(preview(1272).criteria![0].met, 'later studies retain the gain made by the first order')
   while (!ep.end) watch(ep)
+  assert.equal(mission(ep)?.detail?.supportLeft, 0)
   assert.equal(mission(ep)?.stars, 3)
   assert.equal(suggestion(live(ep))?.action, 'report')
   assert.equal(reproduce(ep.archive()).checked, ep.frames.length)
+})
+
+test('adaptive rescue follows two distinct missed handovers on this desk and tier, then clears', () => {
+  const loss = (stamp: number, overrides: Partial<Listing> = {}) =>
+    clear('dispatch-flex', {
+      tier: 'standard',
+      stars: 2,
+      updated: new Date(stamp).toISOString(),
+      ...overrides,
+    })
+  const a = loss(1)
+  const rows = [
+    a,
+    a,
+    loss(2, { phase: 'finished' }),
+    loss(3, { mode: 'exam' }),
+    loss(4, { owner: 'other' }),
+    loss(5, { lessonId: 'dispatch-works' }),
+    loss(6, { tier: 'expert' }),
+    loss(7, { stars: undefined }),
+  ]
+  const settings = () => ({ ...progress(rows, 'me'), choice: 'auto' as const, coaching: 'adaptive' as const })
+  assert.equal(extraCoaching(settings(), 'dispatch-flex', 'standard'), false)
+  rows.unshift(loss(8, { parent: a.id }))
+  const l = settings()
+  assert.equal(extraCoaching(l, 'dispatch-flex', 'standard'), true)
+  assert.equal(extraCoaching(l, 'dispatch-flex', 'expert'), false)
+  assert.equal(extraCoaching(l, 'dispatch-works', 'standard'), false)
+  assert.equal(extraCoaching({ ...l, coaching: 'off' }, 'dispatch-flex', 'standard'), false)
+  assert.equal(extraCoaching({ ...l, choice: 'standard' }, 'dispatch-flex', 'standard'), false)
+  assert.equal(l.count, 0)
+  rows.splice(1, 0, loss(9, { stars: 3 }), loss(10))
+  assert.equal(extraCoaching(settings(), 'dispatch-flex', 'standard'), false)
+  assert.equal(settings().count, 1)
+})
+
+test('split first-watch orders only reduce the coaching shortfall by measured live output', () => {
+  const ep = Episode.reset(intro)
+  watch(ep)
+  const a = importantAlarm(live(ep))!
+  ep.command({ intent: { kind: 'ack', target: a.id }, id: 'ack', version: ep.s.v, ticket: '', reason: '' })
+  const u = live(ep).units.find((u) => u.id === 'G2')!
+  const command = ep.command({
+    intent: { kind: 'generator', target: 'G2', mw: u.p! + 90 },
+    id: 'half',
+    version: ep.s.v,
+    ticket: '',
+    reason: '首段',
+  })
+  assert.equal(live(ep).mission!.detail?.supportLeft, 180)
+  ep.advance(command.due! - ep.s.t + 15)
+  const o = live(ep)
+  assert.equal(o.mission!.detail?.supportLeft, 90)
+  assert.match(suggestion(o)!.message, /90\.0 MW/)
+  const editing = cueFor(
+    o,
+    {
+      ...board,
+      view: 'scene',
+      selected: 'G2',
+      plans: { ...board.plans, editing: true, draft: { steps: [] } },
+    },
+    { coaching: 'adaptive' }
+  )
+  assert.match(editing!.message, /90\.0 MW/)
+  assert.equal(ep.s.t < ep.scenario.config.duration, true)
 })

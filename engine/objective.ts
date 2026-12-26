@@ -19,7 +19,12 @@ export function withinOperatingLimits({ s, m: { summary: m } }: Frame) {
   )
 }
 
-export type Criterion = { label: string; ok: (f: Frame) => boolean; read: (f: Frame) => string }
+export type Criterion = {
+  label: string
+  ok: (f: Frame) => boolean
+  read: (f: Frame) => string
+  shortfall?: (f: Frame) => number | null
+}
 export function objective(ep: Pick<Episode, 'scenario' | 'frames' | 'grid'>) {
   const { authority: desk, course, gain } = ep.scenario,
     base = ep.frames[0].m
@@ -76,6 +81,10 @@ export function objective(ep: Pick<Episode, 'scenario' | 'frames' | 'grid'>) {
     label: label + ' ≥ ' + mw(threshold),
     ok: (f) => value(f) >= threshold,
     read: (f) => label + ' ' + mw(value(f)),
+    shortfall: (f) => {
+      const current = value(f)
+      return Number.isFinite(current) ? Math.max(0, threshold - current) : null
+    },
   })
   const crisis = ep.scenario.rubric
   if (crisis?.kind === 'incident' && crisis.metric === 'schedule') {

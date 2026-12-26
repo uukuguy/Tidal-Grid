@@ -102,6 +102,7 @@ export type Cue = {
   label: string
   focus: Focus
   warn: boolean
+  extra: boolean
 }
 type Board = Pick<Plans, 'active' | 'draft' | 'editing' | 'prediction' | 'pair' | 'lane'> & {
   voltage?: boolean
@@ -113,14 +114,16 @@ type Seat = { view: View; area: string; selected: string; plans: Board }
 export function cueFor(
   o: Live,
   { view, area, selected, plans }: Seat,
-  learning: Pick<Learning, 'coaching'>
+  learning: Pick<Learning, 'coaching'> & { extra?: boolean }
 ): Cue | undefined {
   const goal = o.mission
   if (!goal || o.mode !== 'practice' || learning.coaching === 'off') return
   const status = statusFor(goal)
   const easy = goal.training.tier === 'guided',
-    detailed = easy || learning.coaching === 'detailed'
+    extra = !!learning.extra && learning.coaching === 'adaptive',
+    detailed = easy || extra || learning.coaching === 'detailed'
   const d = goal.dispatch
+  const left = o.intro ? goal.detail?.supportLeft : undefined
   const cue = (
     key: string,
     name: string,
@@ -130,7 +133,7 @@ export function cueFor(
     label: string,
     focus: Focus,
     warn = false
-  ): Cue => ({ key, name, message, tip, action, label, focus, warn })
+  ): Cue => ({ key, name, message, tip, action, label, focus, warn, extra })
   const watch =
       o.phase === 'running'
         ? tr('暂停观察', 'Pause')
@@ -475,8 +478,8 @@ export function cueFor(
         )
       const inc = Math.max(0, u.cap - p),
         dec = Math.max(0, p - u.min)
-      const err = d?.deviation,
-        increasing = o.intro || (err != null && err > (d?.limit ?? 0))
+      const err = left ?? d?.deviation,
+        increasing = err != null && err > (d?.limit ?? 0)
       const decreasing = err != null && err < -(d?.limit ?? 0)
       const room = increasing ? inc : dec
       const short = (increasing || decreasing) && err != null && Math.abs(err) > room + (d?.limit ?? 0)
@@ -495,6 +498,9 @@ export function cueFor(
           ' · ' +
           message +
           ' MW · ' +
+          (left != null && left > 0
+            ? tr('合计还差 ' + left.toFixed(1) + ' MW。', 'Fleet needs ' + left.toFixed(1) + ' MW more. ')
+            : '') +
           (short
             ? tr('可分给多台。填目标总值。', 'Consider a split. Enter the new total.')
             : tr('填调整后的总值，再编入方案。', 'Enter the new total and add to the plan.')),
@@ -526,10 +532,17 @@ export function cueFor(
       return cue(
         'port',
         tr('找到受端', 'Find the receiving area'),
-        tr(
-          '云港需要增发至少 180 MW。进入云港查看本地电源。',
-          'Yungang needs at least 180 MW more generation. Inspect its plants.'
-        ),
+        left == null
+          ? tr('先到云港核对机组实发与断面量测。', 'Check measured output and the interface in Yungang.')
+          : left > 0
+            ? tr(
+                '云港合计还差 ' + left.toFixed(1) + ' MW。进入云港查看本地电源。',
+                'Yungang needs ' + left.toFixed(1) + ' MW more. Inspect its plants.'
+              )
+            : tr(
+                '增发已达标。回云港核对交流受入和复稳条件。',
+                'Output gain met. Check AC imports and stability in Yungang.'
+              ),
         tr(
           '本局可调跨区通道和云港电源。进入区域只切换地图，任务与时钟保持不变。',
           'You control ties and Yungang plants. Enter the region without changing the task or clock.'
@@ -544,8 +557,10 @@ export function cueFor(
         'select',
         tr('比较电源', 'Compare plants'),
         tr(
-          '看各厂可调上限和爬坡速度。点电厂拟令，可以一台承担或分给多台。',
-          'Compare headroom and ramps. Select one plant or split the change across several.'
+          (left != null && left > 0 ? '合计还差 ' + left.toFixed(1) + ' MW。' : '') +
+            '看余量和爬坡速度。点电厂拟令，可以分给多台。',
+          (left != null && left > 0 ? 'Fleet needs ' + left.toFixed(1) + ' MW more. ' : '') +
+            'Compare headroom and ramps. Share the increase across plants.'
         ),
         tr(
           '首班可从海湾电厂试起。上调后看云港交流受入是否降至 340 MW 以内。',

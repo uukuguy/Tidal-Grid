@@ -45,7 +45,11 @@ def check_release(dist):
             continue
         data = file.read_bytes()
         name = file.relative_to(dist).as_posix()
-        routes = [name] if name != "index.html" else ["", "index.html", "?view=emergency"]
+        routes = (
+            [name]
+            if name != "index.html"
+            else ["", "index.html", "?view=emergency", "?view=judgment&lang=en"]
+        )
         for route in routes:
             # Honor the host's HTTPS proxy and CA configuration. Playwright's
             # separate API request client does not inherit Chromium networking.
@@ -156,6 +160,11 @@ with sync_playwright() as pw:
         p = home(desktop, "cold")
         expect(p.locator(".gridIdentity")).to_contain_text("总调度席")
         expect(p.locator(".missionRibbon")).to_contain_text("三星")
+        expect(p.locator(".coachDock")).to_have_attribute("data-cue", "start")
+        expect(p.locator(".missionMain .tierTag")).to_have_text("跟班")
+        p.keyboard.press("F1")
+        expect(p.locator("[data-topic]")).to_have_count(16)
+        p.keyboard.press("Escape")
         p.locator(".missionRibbon").click()
         expect(p.locator(".winRule")).to_contain_text("集齐三星才通关")
         p.keyboard.press("Escape")
@@ -176,6 +185,7 @@ with sync_playwright() as pw:
         expect(p.locator('[data-model="county"]')).to_contain_text("临海片区调度席")
         button(p, "云港区域调度席").click()
         p.locator('[data-course="outage"]').click()
+        button(p, "标准").click()
         goals = stages(p)
         p.locator("dialog.stageGuide .primary").click()
         expect(p.locator(".missionMain h2")).to_have_text("海湾保供")
@@ -201,6 +211,12 @@ with sync_playwright() as pw:
         with p.expect_download() as download:
             button(p, "导出备份").click()
         assert len(json.loads(download.value.path().read_text())["record"]["shifts"]) == 2
+        p.goto(url + "?view=judgment&lang=en", wait_until="commit")
+        expect(p.locator("html")).to_have_attribute("lang", "en")
+        expect(p.locator("[data-judgment]")).to_have_count(9)
+        expect(p.locator("[data-page=judgment]")).to_have_attribute("aria-pressed", "true")
+        p.keyboard.press("Escape")
+        expect(p.locator(".simClock strong")).to_have_text("19:30:05")
         desktop.close()
         print("Passed saved shift, interconnected topology, goals and challenge link.", flush=True)
 
@@ -223,6 +239,8 @@ with sync_playwright() as pw:
 
         assert not errors, errors
         report["checks"] = [
+            "guided first watch, live coaching, 16 help topics",
+            "English field-call link opens nine cards without replacing the current shift",
             "50,000 buses and 59,996 links",
             "saved clock and two-shift backup",
             "identical preview and mission objectives",

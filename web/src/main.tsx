@@ -48,6 +48,7 @@ import { Coach } from './Coach'
 import { cueFor } from './coach'
 import {
   progress,
+  extraCoaching,
   preferenceKey,
   readChoice,
   storedCoaching,
@@ -758,7 +759,8 @@ function App() {
     )
   const modal = panel && document.querySelector('dialog[open]')
   const covered = !!panel || plans.reviewing
-  const cue = !past ? cueFor(o, { area, view, plans, selected }, learning) : undefined
+  const extra = extraCoaching(learning, o.course.id, o.mission?.training.tier)
+  const cue = !past ? cueFor(o, { area, view, plans, selected }, { coaching, extra }) : undefined
   function coachAction() {
     if (!cue || busy || !o) return
     switch (cue.action) {

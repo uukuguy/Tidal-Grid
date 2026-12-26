@@ -38,7 +38,7 @@ export function Coach({
       expanded ||
       offered.current ||
       o.phase !== 'paused' ||
-      o.mission?.training.tier !== 'guided'
+      (!cue.extra && o.mission?.training.tier !== 'guided')
     )
       return
     let timeout: number
@@ -47,12 +47,15 @@ export function Coach({
       if ((event?.target as Element | null)?.closest?.('.coachClue')) return
       offer(false)
       if (document.hidden || offered.current) return
-      timeout = window.setTimeout(() => {
-        if (document.hidden || document.activeElement?.matches('input,textarea,select,[contenteditable]'))
-          return
-        offered.current = true
-        offer(true)
-      }, 18000)
+      timeout = window.setTimeout(
+        () => {
+          if (document.hidden || document.activeElement?.matches('input,textarea,select,[contenteditable]'))
+            return
+          offered.current = true
+          offer(true)
+        },
+        cue.extra ? 10000 : 18000
+      )
     }
     restart()
     document.addEventListener('visibilitychange', restart)
@@ -71,12 +74,13 @@ export function Coach({
       window.removeEventListener('focusout', resumeAfterInput)
       window.removeEventListener('keydown', restart)
     }
-  }, [covered, expanded, cue.key, o.phase, o.mission?.training.tier])
+  }, [covered, expanded, cue.key, cue.extra, o.phase, o.mission?.training.tier])
   const novice = o.mission?.training.tier === 'guided'
   return (
     <section
       className={'coachDock' + (cue.warn ? ' caution' : '')}
       data-cue={cue.key}
+      data-extra={cue.extra || undefined}
       aria-label={tr('动态带教', 'Live coaching')}
     >
       <button
@@ -86,23 +90,31 @@ export function Coach({
         onClick={showSettings}
       >
         <Headphones size={16} />
-        <span>{novice ? tr('新手带教', 'Coach') : tr('值班提醒', 'Desk')}</span>
+        <span>
+          {cue.extra
+            ? tr('加强带教', 'Extra help')
+            : novice
+              ? tr('新手带教', 'Coach')
+              : tr('值班提醒', 'Desk')}
+        </span>
       </button>
       <button
         className="coachSpeech"
         aria-live="polite"
         aria-atomic="true"
-        aria-expanded={expanded || nudge}
-        title={cue.message}
+        aria-expanded={expanded}
+        data-clue={nudge || undefined}
+        title={nudge ? cue.tip : cue.message}
         onClick={() => {
           offered.current = true
           offer(false)
-          expand(!expanded && !nudge)
+          expand(!expanded)
         }}
       >
-        <strong>{cue.name}</strong>
-        <span>{cue.message}</span>
-        {expanded || nudge ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
+        {nudge && <Lightbulb size={16} />}
+        <strong>{nudge ? tr('带教提示', 'Coach tip') : cue.name}</strong>
+        <span>{nudge ? cue.tip : cue.message}</span>
+        {expanded ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
       </button>
       <button className="coachAct" disabled={busy} onClick={act}>
         {cue.label}
@@ -116,7 +128,7 @@ export function Coach({
       >
         <X size={15} />
       </button>
-      {(expanded || nudge) && !covered && (
+      {expanded && !covered && (
         <div className="coachClue" role="status">
           <Lightbulb size={17} />
           <div>

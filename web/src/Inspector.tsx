@@ -653,7 +653,7 @@ export function Inspector({
           </div>
           <div className="missionMain">
             <h2>{o.course.title}</h2>
-            {o.mission && o.mission.training.tier !== 'standard' && (
+            {o.mission && (
               <em className="tierTag" data-tier={o.mission.training.tier}>
                 {tierNames[o.mission.training.tier]}
                 {!budget && o.mission.training.orders

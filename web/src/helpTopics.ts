@@ -297,8 +297,8 @@ export const topics = [
       ],
     ],
     tip: [
-      '在显示与帮助的「带教与设置」选择详细带教或静音。静音时仍可打开简报、量测和手册。',
-      'Use Coaching & settings to request detailed cues or mute them. Briefs, readings and the handbook stay available.',
+      '使用自动难度和「随进度」时，同题同档连续两次到时未通关，下次会提前提醒、补充排查线索，通关后恢复。静音时可查看简报、量测和手册。',
+      'With Auto and Adaptive, two missed handovers on the same mission and tier bring earlier and more detailed clues until you clear it. Briefs, readings and the handbook remain available when muted.',
     ],
   },
   {

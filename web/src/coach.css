@@ -306,3 +306,12 @@
   border-radius: 8px;
   margin-block: 6px 14px;
 }
+
+/* Offer the second clue in the existing strip. A map-covering card only
+   opens on explicit request, never on a wall-clock timeout. */
+.coachDock .coachSpeech[data-clue] {
+  color: #fbdfaa;
+}
+.coachDock .coachSpeech[data-clue] :is(strong, svg:first-child) {
+  color: #ffd287;
+}

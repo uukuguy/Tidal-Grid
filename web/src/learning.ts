@@ -17,15 +17,23 @@ export const preferenceKey = (scope: string) => scope + ':coaching:1'
 export function progress(rows: Listing[], owner: string) {
   const clears = new Set<string>(),
     unassisted = new Set<string>()
+  // Early exits, incomplete imports and abandoned practice should not
+  // trigger rescue. Use distinct shift IDs, independent of archive order.
+  const outcomes = new Map<string, Map<string, Listing>>()
   for (const row of rows) {
     if (
       row.owner !== owner ||
       row.mode !== 'practice' ||
       row.phase !== 'truncated' ||
       !row.lessonId ||
-      row.stars !== 3
+      row.stars == null
     )
       continue
+    const key = (row.tier ?? 'standard') + '/' + row.lessonId
+    const group = outcomes.get(key) ?? new Map<string, Listing>()
+    group.set(row.id, row)
+    outcomes.set(key, group)
+    if (row.stars !== 3) continue
     clears.add(row.lessonId)
     if (row.tier === 'standard' || row.tier === 'expert' || row.tier === undefined)
       unassisted.add(row.lessonId)
@@ -33,7 +41,15 @@ export function progress(rows: Listing[], owner: string) {
   const count = clears.size,
     independent = unassisted.size
   const tier: Tier = count < 3 ? 'guided' : count >= 6 && independent >= 3 ? 'expert' : 'standard'
-  return { clears, unassisted, count, independent, tier }
+  const retries = new Set<string>()
+  for (const [key, group] of outcomes) {
+    if (group.size < 2) continue
+    const recent = [...group.values()]
+      .sort((a, b) => b.updated.localeCompare(a.updated) || b.id.localeCompare(a.id))
+      .slice(0, 2)
+    if (recent.every((row) => row.stars! < 3)) retries.add(key)
+  }
+  return { clears, unassisted, count, independent, tier, retries }
 }
 export type Advancement = ReturnType<typeof progress>
 export type Learning = Advancement & {
@@ -44,6 +60,15 @@ export type Learning = Advancement & {
   coaching: Coaching
   setCoaching: (level: Coaching) => void
   refresh: (rows: Listing[]) => void
+}
+// Show a little more reasoning on a stalled task without changing the
+// shift's tier, scoring, alarm timing or saved coaching preference.
+export function extraCoaching(
+  l: Pick<Learning, 'retries' | 'choice' | 'coaching'>,
+  lesson: string,
+  tier?: Tier
+) {
+  return !!tier && l.choice === 'auto' && l.coaching === 'adaptive' && l.retries.has(tier + '/' + lesson)
 }
 export function readChoice(scope: string, prior?: Listing): Choice {
   const key = preferenceKey(scope)

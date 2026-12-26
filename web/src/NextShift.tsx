@@ -3,7 +3,7 @@ import { tierNames } from '../../engine/difficulty'
 import { contrastKey } from '../../engine/dispatchDraw'
 import type { Mission } from '../../engine/mission'
 import type { DialogProps } from './Dialogs'
-import { suggestedLesson } from './learning'
+import { extraCoaching, suggestedLesson } from './learning'
 import { display } from './i18n/english'
 import { tr } from './coach'
 
@@ -60,9 +60,27 @@ export function NextShift({ p, goal }: { p: DialogProps; goal: Mission }) {
               '极限档会追加跳闸与短时缺测。检查两端，留足恢复时间。',
               'Expert adds a trip and missing readings. Check both ends and leave time to restore service.'
             )
-  if (!cleared && key == null) return null
+  const extra = !cleared && extraCoaching(l, current, sameDifficulty)
+  if (!cleared && key == null && !extra) return null
   return (
     <section className="nextShift" aria-label={tr('下一班', 'Next shift')}>
+      {extra && (
+        <div className="nextOffer" data-recovery>
+          <div>
+            <strong>{tr('同题再练会加强带教', 'Extra coaching on your next retry')}</strong>
+            <p>
+              {tr(
+                '这道任务连续两次交班未通关。再练同一难度时，带教栏会多给排查线索。评分规则不变，通关后恢复原提示。',
+                'Two handovers missed the clear. Look for extra clues on this mission at this difficulty until you clear it. Scoring stays the same.'
+              )}
+            </p>
+          </div>
+          <button className="primary" disabled={busy} onClick={() => p.branch(0)}>
+            {tr('带教再练', 'Retry with help')}
+            <ArrowRight size={15} />
+          </button>
+        </div>
+      )}
       {cleared && next && (
         <div className="nextOffer">
           <div>

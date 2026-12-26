@@ -52,7 +52,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(300)
         page.screenshot(path=out / (name + ".png"))
 
-    def handed_over():
+    def handed_over(state="cleared"):
         for _ in range(18):
             idle()
             if coach.count() and coach.get_attribute("data-cue") == "end":
@@ -60,7 +60,7 @@ with sync_playwright() as pw:
             click("值守")
         cue("end")
         act()
-        expect(page.locator(".resultBanner")).to_have_attribute("data-state", "cleared")
+        expect(page.locator(".resultBanner")).to_have_attribute("data-state", state)
 
     def report_next(expected, tier="guided"):
         button = page.locator(".nextOffer button")
@@ -145,10 +145,15 @@ with sync_playwright() as pw:
         expect(page.locator(".province")).to_have_count(8)
         expect(page.locator(".missionMain .tierTag")).to_have_text("跟班")
         # An idle player receives a second cue, with no modal, focus theft or clock change.
-        page.locator(".coachClue").wait_for(timeout=26000)
+        page.locator(".coachSpeech[data-clue=true]").wait_for(timeout=26000)
+        expect(page.locator(".coachClue")).to_have_count(0)
+        expect(page.locator(".coachSpeech")).to_contain_text("首警会自动暂停")
+        page.locator(".mapModes button").first.click(trial=True)
         expect(dialog).to_have_count(0)
         expect(clock).to_have_text("19:30:00")
         shot("first-clue")
+        page.locator(".coachSpeech").click()
+        expect(page.locator(".coachClue")).to_be_visible()
         page.locator(".coachClue button").click()
         expect(page.locator(".coachClue")).to_have_count(0)
         page.locator(".coachBadge").click()
@@ -311,6 +316,49 @@ with sync_playwright() as pw:
         english()
         assert not errors, errors[:3]
         print("Same first readings, different second event and opposite correction. No errors.", flush=True)
+        language()
+        page.keyboard.press("Escape")
+        # Two genuine missed handovers at the same level. No edited scores
+        # or storage writes, and no need for a player to find a slider.
+        handed_over("incomplete")
+        expect(dialog.locator("[data-recovery]")).to_have_count(0)
+        click("关闭")
+        assert prescribe("flex", 0, "standard") == opening
+        handed_over("incomplete")
+        expect(dialog.locator("[data-recovery]")).to_be_visible()
+        language()
+        english()
+        language()
+        click("带教再练")
+        expect(coach).to_have_attribute("data-extra", "true")
+        expect(page.locator(".missionMain .tierTag")).to_have_text("标准")
+        if coach.get_attribute("data-cue") == "start":
+            act()
+        assert alarm() == opening
+        cue("measure")
+        expect(page.locator(".coachSpeech")).to_contain_text("增加")
+        shot("assisted-retry")
+        select_unit("G4", 230)
+        click("复核")
+        issue()
+        for _ in range(14):
+            if page.locator("[data-cue^=alarm-]").count():
+                break
+            click("值守")
+        assert alarm() == follow
+        cue("measure")
+        expect(page.locator(".coachSpeech")).to_contain_text("减少")
+        select_unit("G4", 123)
+        click("复核")
+        issue()
+        handed_over()
+        expect(coach).not_to_have_attribute("data-extra", "true")
+        click("关闭")
+        assert prescribe("flex", 0, "standard") == opening
+        cue("meters")
+        expect(coach).not_to_have_attribute("data-extra", "true")
+        assert not errors, errors[:3]
+        print("Two misses → extra live cues at unchanged tier → clear → normal cues restored", flush=True)
     except Exception:
         print("Last cue", coach.all_inner_texts(), "clock", clock.all_inner_texts(), flush=True)
         shot("failure")

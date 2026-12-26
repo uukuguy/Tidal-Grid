@@ -439,6 +439,9 @@ export function mission(ep: MissionInput, v = ep.s.v, violation?: Violation | bo
           title: task.title,
           description: task.description,
           reading: task.reading(f),
+          // The first watch teaches incremental dispatch. Never count an
+          // unexecuted setpoint or a missing measurement as generated MW.
+          ...(ep.scenario.opts.intro ? { supportLeft: task.steps[0]?.shortfall?.(f) } : {}),
           met: !!first && (!transfer || !!response) && (!sequence || ordered === 2) && task.met(f),
           focus: task.focus,
         }
