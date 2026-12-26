@@ -1,5 +1,8 @@
 import { LanguageSwitch, Repository } from './i18n/Links'
 import { locale } from './i18n/locale'
+import { tr } from './coach'
+import { badgeName, onCall, Portrait } from './Dispatchers'
+import type { Badge } from './dispatcher'
 import { provinceMeasurements } from './province'
 import { priorityAlarms } from './ui'
 import { useState, type ReactNode } from 'react'
@@ -59,6 +62,7 @@ export type Notice = (msg: string, type?: 'ok' | 'error' | 'normal') => void
 export type BaseProps = { o: Live; catalog: Catalog; open: (p: Panel) => void; notify: Notice }
 type HeaderProps = BaseProps & {
   update?: string
+  badge: Badge
   audio: boolean
   toggleAudio: () => void
   up: boolean
@@ -76,6 +80,7 @@ export function Header({
   leave,
   notify,
   update,
+  badge,
 }: HeaderProps) {
   const [full, setFull] = useState(false)
   const online = catalog.actor.role !== 'local'
@@ -170,10 +175,13 @@ export function Header({
         </IconButton>
         <button
           className={online ? 'operator' : 'operator localOperator'}
-          aria-label={online ? '切换身份' : '本地练习'}
-          onClick={() => open(online ? 'identity' : 'settings')}
+          aria-label={online ? '切换身份' : tr('选择调度员', 'Choose dispatcher')}
+          aria-haspopup="dialog"
+          title={online ? undefined : tr('选择调度员', 'Choose dispatcher') + ' · ' + badgeName(badge)}
+          translate={online ? undefined : 'no'}
+          onClick={() => open(online ? 'identity' : 'dispatcher')}
         >
-          <UserRound />
+          {online ? <UserRound /> : <Portrait id={badge.selected} alert={onCall(o)} />}
           {online && catalog.actor.role !== 'learner' && (
             <small>{catalog.actor.role === 'admin' ? '管理' : '教员'}</small>
           )}

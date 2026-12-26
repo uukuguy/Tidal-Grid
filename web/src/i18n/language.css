@@ -162,7 +162,9 @@
     gap: 3px;
   }
   .topbar .localOperator {
-    display: none;
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
   }
   .topbar .topControls {
     gap: 1px;

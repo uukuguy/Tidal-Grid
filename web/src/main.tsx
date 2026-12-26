@@ -47,7 +47,8 @@ import { useUpdates } from './useUpdates'
 import { sound } from './audio'
 
 import { Coach } from './Coach'
-import { cueFor } from './coach'
+import { cueFor, tr } from './coach'
+import { type Badge, loadBadge, ordinary, saveBadge } from './dispatcher'
 import {
   progress,
   extraCoaching,
@@ -80,6 +81,7 @@ function App() {
   const [catalog, setCatalog] = useState<Catalog>()
   const [live, setLive] = useState<Live>(),
     [past, setPast] = useState<Live>()
+  const [badge, setBadge] = useState(offline ? loadBadge : ordinary)
   const updates = useUpdates(hosted && !!live && !!catalog)
   const [record, setRecord] = useState(() => progress([], ''))
   const [choice, setChoice] = useState<Choice>('auto')
@@ -396,6 +398,7 @@ function App() {
         p === 'field' ||
         p === 'settings' ||
         p === 'release' ||
+        p === 'dispatcher' ||
         p === 'preferences' ||
         p === 'emergency' ||
         p === 'judgment' ||
@@ -732,7 +735,20 @@ function App() {
         </button>
       </div>
     ) : null
-  const shared = { o, catalog, open, notify }
+  function wear(next: Badge) {
+    if (!offline) return
+    setBadge(next)
+    open(null)
+    if (!saveBadge(next)) {
+      notify(
+        tr('本机无法保存名牌，本次打开期间有效。', 'Profile will only last until you close this page.'),
+        'error'
+      )
+    } else {
+      notify(tr('本机调度员名牌已更新', 'Dispatcher profile saved on this device'), 'ok')
+    }
+  }
+  const shared = { o, catalog, open, notify, badge }
   const scope = scopeKey(catalog.actor.id, offline)
   const learning: Learning = {
     ...record,
@@ -755,7 +771,8 @@ function App() {
     save('tide-audio', audio ? 'off' : 'on')
   }
   const notice = toast &&
-    (toast.type === 'error' || !['report', 'guide', 'field', 'finish'].includes(panel ?? '')) && (
+    (toast.type === 'error' ||
+      !['report', 'guide', 'field', 'finish', 'release', 'dispatcher'].includes(panel ?? '')) && (
       <div className={'toast ' + toast.type} role="status">
         {toast.type === 'error' ? <AlertTriangle /> : toast.type === 'ok' ? <Check /> : <Info />}
         {toast.msg}
@@ -968,6 +985,7 @@ function App() {
         panel && (
           <Dialogs
             drafting={plans.active}
+            wear={wear}
             {...shared}
             {...{
               panel,

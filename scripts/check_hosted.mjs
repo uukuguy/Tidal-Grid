@@ -61,6 +61,8 @@ const scenes = [
 assert.equal(new Set(scenes).size, 9)
 const art = 'web/src/art/'
 const sources = [
+  'crew.webp',
+  'crew-alert.webp',
   ...scenes.map((id) => id + '.webp'),
   ...scenes.map((id) => 'cards/' + id + '.webp'),
   ...readdirSync(art).filter((n) => /^B.*\.webp$/.test(n)),

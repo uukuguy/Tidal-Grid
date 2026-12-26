@@ -1,0 +1,297 @@
+.crewPortrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: 302% 201.5%;
+  background-repeat: no-repeat;
+}
+.topbar .localOperator {
+  padding: 0;
+  width: 34px;
+  overflow: hidden;
+  flex: none;
+  border-color: #628a96;
+}
+.topbar .localOperator:has([data-call]) {
+  border-color: #ffc381;
+}
+.topbar .localOperator:hover {
+  border-color: var(--mint);
+}
+.modal.dispatcherMenu {
+  width: min(695px, 96vw);
+}
+.dispatcherMenu .modalHead {
+  margin-bottom: 13px;
+  padding-bottom: 13px;
+}
+.crewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.crewGrid button {
+  position: relative;
+  display: block;
+  border: 1px solid #40576d;
+  border-radius: 9px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #112538;
+  padding: 0;
+  aspect-ratio: 1.33;
+  width: 100%;
+  min-height: 0;
+}
+.crewGrid .crewPortrait {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  aspect-ratio: 1;
+  z-index: -2;
+}
+.crewGrid button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #071623fa, #0716237a 19%, transparent 48%);
+  z-index: -1;
+}
+.crewGrid .crewName {
+  position: absolute;
+  inset: auto 10px 8px;
+  font-size: 15px;
+  font-weight: 650;
+  color: white;
+  text-align: left;
+  text-shadow: 0 1px 3px #041320;
+}
+.crewGrid button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--crew);
+}
+.crewGrid button[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 1px var(--crew),
+    0 0 10px #79d7ff24;
+}
+.crewGrid button[aria-pressed='true'] .crewName {
+  color: var(--crew);
+}
+.crewGrid button svg {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 21px;
+  height: 21px;
+  color: #0a1927;
+  background: var(--crew);
+  border-radius: 50%;
+  padding: 3px;
+  stroke-width: 3;
+}
+.crewBio {
+  margin-block: 13px 15px;
+  padding: 10px 14px;
+  border-inline-start: 2px solid var(--crew);
+  background: linear-gradient(100deg, #203747, #142432);
+  border-radius: 2px 8px 8px 2px;
+}
+.crewBio div,
+.crewSignature,
+.crewAlias {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.crewBio div {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.crewBio strong {
+  color: var(--crew);
+  font-size: 17px;
+}
+.crewBio span {
+  color: #b9cedc;
+  font-size: 13px;
+}
+.dispatcherMenu .crewBio p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f2f7fa;
+}
+.crewAlias label {
+  font-size: 14px;
+}
+.crewAlias input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  font-size: 16px;
+}
+.crewAlias button {
+  flex: none;
+  font-size: 13px;
+  padding: 9px 11px;
+}
+.dispatcherMenu #crew-guidance {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 7px 0 0;
+  color: #abc1d5;
+}
+.dispatcherMenu #crew-guidance.amber {
+  color: #ffc585;
+}
+.dispatcherMenu .modalFoot {
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.dispatcherMenu [data-member='default'][aria-pressed='true'] {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: #143a39;
+}
+.crewSignature {
+  margin: 0 0 12px;
+  gap: 8px;
+  font-size: 14px;
+  color: #b3cbda;
+  flex-wrap: wrap;
+}
+.crewSignature .crewPortrait {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  border: 1px solid #78a3bd;
+}
+.crewSignature bdi {
+  color: #e1f4fa;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .dispatcherMenu .modalBody {
+    padding-inline: 14px;
+  }
+  .dispatcherMenu .crewGrid {
+    gap: 7px;
+  }
+  .dispatcherMenu .crewGrid button {
+    aspect-ratio: 0.985;
+  }
+  .dispatcherMenu .crewName {
+    inset: auto 3px 6px;
+    font-size: 13px;
+    white-space: normal;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .dispatcherMenu .crewGrid button svg {
+    width: 17px;
+    height: 17px;
+    top: 4px;
+    right: 4px;
+  }
+  .crewBio {
+    margin-block: 10px;
+    padding: 9px 10px;
+  }
+  .dispatcherMenu .crewBio p,
+  .crewAlias label {
+    font-size: 13px;
+  }
+  .crewAlias {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .crewAlias button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .crewAlias button svg {
+    display: none;
+  }
+  .dispatcherMenu .modalFoot button {
+    padding: 10px;
+    gap: 5px;
+    min-width: 0;
+    font-size: 13px;
+  }
+  .dispatcherMenu .modalFoot {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .topbar .localOperator {
+    margin-left: 3px;
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+  }
+}
+@media (max-width: 400px) {
+  .dispatcherMenu .crewName {
+    font-size: 12px;
+  }
+  .dispatcherMenu .modalFoot button svg {
+    display: none;
+  }
+  .dispatcherMenu .modalFoot button {
+    font-size: 12px;
+  }
+  :root[lang='en'] .crewAlias label {
+    width: 100%;
+  }
+  .topbar nav {
+    gap: 2px;
+  }
+  .topbar nav button {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 359px) {
+  .topbar .topControls .localOperator {
+    margin-left: 0;
+    min-width: 25px;
+    width: 25px;
+    height: 25px;
+  }
+  .topbar .topControls .repoLink,
+  .topbar .topControls .languageSwitch {
+    min-width: 25px;
+    padding-inline: 2px;
+  }
+  .topbar .topControls .iconBtn {
+    width: 25px;
+    min-width: 25px;
+  }
+  .topbar .topControls {
+    gap: 1px;
+  }
+  .topbar nav button {
+    padding-inline: 1px;
+  }
+  .dispatcherMenu .modalHead h2 {
+    font-size: 18px;
+  }
+  .dispatcherMenu .modalHead .eyebrow {
+    letter-spacing: 1px;
+  }
+}
+@media (max-height: 570px) and (min-width: 560px) {
+  .dispatcherMenu .crewGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .dispatcherMenu .crewGrid button {
+    aspect-ratio: 0.98;
+  }
+  .dispatcherMenu .crewName {
+    inset: auto 2px 5px;
+    font-size: 12px;
+    white-space: normal;
+    line-height: 1.08;
+    text-align: center;
+  }
+}

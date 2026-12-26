@@ -428,7 +428,7 @@ function Motion({
 }
 // All artwork is drawn in the same 1200 × 720 projection as data/layout.json.
 type SceneMotion = typeof harborMotion & { windIDs?: string[]; steamIDs?: string[] }
-const landscapes = import.meta.glob<string>(['./art/*.webp', '!./art/B*.webp', '!./art/atlas.webp'], {
+const landscapes = import.meta.glob<string>(['./art/*.webp', '!./art/B*.webp', '!./art/atlas.webp', '!./art/crew*.webp'], {
   eager: true,
   import: 'default',
 })

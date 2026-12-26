@@ -13,6 +13,10 @@ for (const css of html.matchAll(/<style\b.*?>([\s\S]*?)<\/style>/gi)) {
 }
 assert.ok(html.includes('id="third-party-licenses"'))
 assert.ok(html.includes('试玩版'))
+assert.ok(html.includes(JSON.parse(readFileSync('package.json', 'utf8')).version))
+for (const name of ['crew', 'crew-alert']) {
+  assert.ok(html.includes(readFileSync('web/src/art/' + name + '.webp').toString('base64')))
+}
 assert.ok(html.includes('id="appBoot"'))
 assert.ok(!html.includes('local.worker-'), 'The file trial must not request an external simulation worker')
 assert.ok(html.includes('new Worker('), 'Missing inline solver')

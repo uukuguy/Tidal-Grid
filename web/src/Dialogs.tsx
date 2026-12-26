@@ -1,5 +1,7 @@
 import { FieldPanel, FieldLink, Balance } from './FieldReadings'
 import { tr, fullCoaching } from './coach'
+import { type Badge } from './dispatcher'
+import { DispatcherMenu, Nameplate } from './Dispatchers'
 import { Handbook } from './Handbook'
 import type { Topic } from './helpTopics'
 import type { Cue } from './coach'
@@ -88,6 +90,8 @@ import { Detail, SearchBox, Charts } from './Explore'
 
 type Filter = { region: string; kv: string; flows: boolean; labels: boolean }
 export type DialogProps = BaseProps & {
+  badge: Badge
+  wear: (value: Badge) => void
   cue?: Cue
   learning: import('./learning').Learning
   panel: Panel
@@ -408,6 +412,7 @@ function Guide(p: DialogProps) {
       close={() => open(null)}
     >
       {o.authority?.lead !== 'N' && <Orientation name={localName(o, o.authority?.prefix ?? area)} />}
+      {offline && !replay && <Nameplate badge={p.badge} o={o} />}
       <p>{o.course.brief}</p>
       <div className="brief">
         <span>
@@ -547,6 +552,8 @@ export function Dialogs(p: DialogProps) {
       return <Limits {...p} />
     case 'teacher':
       return <Teacher {...p} />
+    case 'dispatcher':
+      return offline ? <DispatcherMenu o={o} badge={p.badge} wear={p.wear} close={close} /> : null
     case 'identity':
       return <Identity {...p} />
     case 'ledger':
@@ -781,6 +788,12 @@ function HelpCenter(p: DialogProps) {
             />
             <CheckField label="启用动态潮流与环境动效" value={p.motion} set={p.setMotion} />
 
+            {offline && (
+              <button className="helpJump" onClick={() => open('dispatcher')}>
+                {tr('选择调度员', 'Choose dispatcher')}
+                <ChevronRight size={15} />
+              </button>
+            )}
             <h3>数据与存档</h3>
             <p>
               {catalog.persistent
