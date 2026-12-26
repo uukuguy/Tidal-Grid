@@ -1,6 +1,8 @@
+import { tr } from './coach'
 import { useEffect, useState } from 'react'
-import { ChevronUp } from 'lucide-react'
+import { Sparkles, ChevronUp } from 'lucide-react'
 import { difficulty, tiers, tierNames, type Tier } from '../../engine/difficulty'
+import type { Learning } from './learning'
 import type { Course } from '../../engine/scenario'
 import type { Listing } from '../../engine/runtime'
 import { call } from './client'
@@ -26,15 +28,57 @@ export function useRecords(actor: string, tier: Tier) {
   }
   return best
 }
-export function Difficulty({
-  course,
-  tier,
-  choose,
-}: {
-  course: Course
-  tier: Tier
-  choose: (t: Tier) => void
-}) {
+export function TierButtons({ learning }: { learning: Learning }) {
+  const { choice, choose, next: tier } = learning
+  const auto = choice === 'auto'
+  return (
+    <div className="tierSelect" role="group" aria-label="练习难度">
+      <button
+        className="autoTier"
+        aria-pressed={auto}
+        onClick={() => choose('auto')}
+        title={tr('按通关进度自动调节', 'Adjust as you clear missions')}
+      >
+        <Sparkles aria-hidden="true" />
+        {tr('自动', 'Auto')}
+      </button>
+      {tiers.map((t, i) => (
+        <button
+          key={t}
+          onClick={() => choose(t)}
+          aria-pressed={choice === t}
+          data-suggested={(auto && tier === t) || undefined}
+          data-tier={t}
+        >
+          <span aria-hidden="true">
+            {Array.from({ length: i + 1 }, (_, j) => (
+              <ChevronUp key={j} strokeWidth={3} />
+            ))}
+          </span>
+          {tierNames[t]}
+        </button>
+      ))}
+    </div>
+  )
+}
+export function ProgressLabel({ learning }: { learning: Learning }) {
+  const { tier, count, independent } = learning
+  if (tier === 'expert') return <b>{tr('极限 · 已解锁全部阶段', 'Expert · Last stage')}</b>
+  return (
+    <b>
+      {tier === 'guided'
+        ? tr('新手跟班 · 三星 ' + count + '/3', 'Guided · Clears ' + count + '/3')
+        : tr(
+            '标准 · 三星 ' + Math.min(6, count) + '/6 · 标准及以上 ' + Math.min(3, independent) + '/3',
+            'Standard · Clears ' + Math.min(6, count) + '/6 · Standard+ ' + Math.min(3, independent) + '/3'
+          )}
+    </b>
+  )
+}
+
+export function Difficulty({ course, learning }: { course: Course; learning: Learning }) {
+  const { next: tier, choice } = learning
+  const auto = choice === 'auto'
   const { hold, response, orders, riskSeconds } = difficulty(course, tier)
   const text =
     tier === 'expert'
@@ -48,20 +92,13 @@ export function Difficulty({
           : '按原场景自主值守'
   return (
     <section className="tierField">
-      <div className="tierSelect" role="group" aria-label="练习难度">
-        {tiers.map((t, i) => (
-          <button key={t} onClick={() => choose(t)} aria-pressed={tier === t} data-tier={t}>
-            <span aria-hidden="true">
-              {Array.from({ length: i + 1 }, (_, j) => (
-                <ChevronUp key={j} strokeWidth={3} />
-              ))}
-            </span>
-            {tierNames[t]}
-          </button>
-        ))}
-      </div>
+      <TierButtons learning={learning} />
       <small>
-        {text} · 复稳 {hold} 秒{!course.challenge && ' · 风险限 ' + riskSeconds + ' 秒'}
+        {auto && <ProgressLabel learning={learning} />}
+        {course.kind === '研判' && tier === 'standard'
+          ? tr('两轮扰动 · 依量测调整', 'Two incidents · follow the readings')
+          : text}{' '}
+        · 复稳 {hold} 秒{!course.challenge && ' · 风险限 ' + riskSeconds + ' 秒'}
       </small>
     </section>
   )

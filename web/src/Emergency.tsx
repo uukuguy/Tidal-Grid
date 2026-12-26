@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Check, ChevronRight, Clock3, Flame, Shuffle, Siren, Timer, Zap } from 'lucide-react'
+import { contrastKey } from '../../engine/dispatchDraw'
+import { Radar, Check, ChevronRight, Clock3, Flame, Shuffle, Siren, Timer, Zap } from 'lucide-react'
 import type { DialogProps } from './Dialogs'
 import { TaskBrief, useDockedBrief } from './TaskBrief'
 import { NewShift } from './NewShift'
 import { Difficulty, useRecords } from './Difficulty'
-import { difficulty, tierNames, type Tier } from '../../engine/difficulty'
+import { difficulty, tierNames } from '../../engine/difficulty'
 import { num, time } from './ui'
 import { Stars } from './Milestones'
 import './emergency.css'
@@ -15,14 +16,18 @@ function nextSeed() {
   return crypto.getRandomValues(new Uint32Array(1))[0]
 }
 
-export function Emergency(p: DialogProps) {
+export function Emergency(p: DialogProps & { judgment?: boolean }) {
+  const { judgment } = p
   const { catalog, start, o, busy } = p
-  const alerts = catalog.courses.filter((x) => x.kind === '挑战' && x.challenge)
+  const alerts = catalog.courses.filter((x) => x.kind === (judgment ? '研判' : '挑战') && x.challenge)
   const [key, choose] = useState(o.course.id)
   const [seed, roll] = useState(nextSeed)
-  const [tier, pickTier] = useState<Tier>(o.mission?.training.tier ?? 'standard')
+  const tier = p.learning.next
   const best = useRecords(catalog.actor.id, tier)
-  const c = alerts.find((a) => a.id === key) ?? alerts[0]
+  const c =
+    alerts.find((a) => a.id === key) ??
+    alerts.find((a) => judgment && a.model === o.profile.id && a.model !== 'union') ??
+    alerts[0]
   const model = (key: string) => catalog.models.find((m) => m.id === key)!
   const current = model(c.model)
   const label = (id: string) => (id === 'union' ? '总调度席' : model(id).short + '区域调度席')
@@ -42,7 +47,7 @@ export function Emergency(p: DialogProps) {
         )
       }
     >
-      <Flame />
+      {judgment ? <Radar /> : <Flame />}
       {busy ? '载入中' : '接管现场'}
       <ChevronRight />
     </button>
@@ -58,7 +63,11 @@ export function Emergency(p: DialogProps) {
     <>
       <div className="centerScroll">
         <div className="crisisTop">
-          <span>总调度席与八区 · 直接接管首个故障，分档记录星级</span>
+          <span>
+            {judgment
+              ? '同一目标，多种工况。看量测选方案，换一局再试。'
+              : '总调度席与八区 · 直接接管首个故障，分档记录星级'}
+          </span>
           <b>
             三星 {mastered} / {alerts.length}
           </b>
@@ -67,7 +76,8 @@ export function Emergency(p: DialogProps) {
           <div className="crisisCards">
             {alerts.map((a, i) => (
               <button
-                data-incident={a.id}
+                data-incident={judgment ? undefined : a.id}
+                data-judgment={judgment ? a.id : undefined}
                 key={a.id}
                 aria-pressed={a.id === c.id}
                 onClick={() => choose(a.id)}
@@ -90,7 +100,7 @@ export function Emergency(p: DialogProps) {
           </div>
           <section className="crisisBrief">
             <div className="crisisRadio">
-              <Siren />
+              {judgment ? <Radar /> : <Siren />}
               {label(c.model)}
               <i /> {c.tag}
               <Stars value={best[c.id] ?? 0} />
@@ -113,7 +123,7 @@ export function Emergency(p: DialogProps) {
                 <b>{duty.orders} 令</b>
               </div>
             </div>
-            <Difficulty course={c} tier={tier} choose={pickTier} />
+            <Difficulty course={c} learning={p.learning} />
             <p className="rulesNote">首警 {duty.response} 秒内确认。守住供电、目标与限额直至交班。</p>
             <div className="crisisSeed">
               <span>局号</span>
@@ -125,7 +135,10 @@ export function Emergency(p: DialogProps) {
                 value={seed}
                 onChange={(e) => roll(Number(e.target.value))}
               />
-              <button onClick={() => roll(nextSeed())} aria-label="更换局号">
+              <button
+                onClick={() => roll(judgment ? contrastKey(seed, nextSeed()) : nextSeed())}
+                aria-label="更换局号"
+              >
                 <Shuffle />
                 换一局
               </button>

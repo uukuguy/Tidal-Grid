@@ -34,7 +34,7 @@ export function deskContext(o: Live, index: number) {
               北辰: '核对双库出力与北部备用',
             } as Record<string, string>
           )[region.name] ?? '查看区内供电和交换')
-  const local = o.mission?.detail?.focus
+  const local = o.mission?.training.tier === 'guided' ? o.mission.detail?.focus : undefined
   const target =
     own && local && local !== 'AGC' && provinceIndex(o, local) === index
       ? local

@@ -36,7 +36,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { Difficulty, useRecords } from './Difficulty'
-import { tierNames, type Tier } from '../../engine/difficulty'
+import { tierNames } from '../../engine/difficulty'
 import provinces from '../../data/areas.json'
 import { num, time, type View } from './ui'
 import { Stars } from './Milestones'
@@ -129,7 +129,7 @@ export function Library(p: DialogProps) {
   const [coupled, setJoint] = useState(!p.libraryDesk && initial !== 'union' && o.profile.id === 'union')
   const [snap, setSnap] = useState(catalog.snapshots.find((s) => s.name === o.snapshot)?.id ?? 'evening')
   const [seed, setSeed] = useState(20261224)
-  const [tier, pickTier] = useState<Tier>(o.mission?.training.tier ?? 'standard')
+  const tier = p.learning.next
   const best = useRecords(catalog.actor.id, tier)
   const [view, setView] = useState<View>(
     initial === 'union' ? 'national' : p.libraryDesk || p.view === 'wiring' ? 'scene' : p.view
@@ -402,7 +402,7 @@ export function Library(p: DialogProps) {
               {joint && (
                 <small className="deskNote">八区联合计算，限{scope}辖区操作。可查看总览和其他七区。</small>
               )}
-              <Difficulty course={c} tier={tier} choose={pickTier} />
+              <Difficulty course={c} learning={p.learning} />
               <div className="trainingOptions">
                 <Field name="初始快照">
                   <select value={snap} onChange={(e) => setSnap(e.target.value)}>

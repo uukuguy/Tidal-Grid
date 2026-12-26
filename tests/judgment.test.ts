@@ -8,7 +8,8 @@ import { mission } from '../engine/mission'
 import { study } from '../engine/planning'
 import { playShift, recordShift } from '../engine/portable'
 import { reproduce } from '../server/reproduce'
-import { dispatchDraw, judgments } from '../engine/judgment'
+import { dispatchDraw, contrastKey } from '../engine/dispatchDraw'
+import { judgments } from '../engine/judgment'
 import type { Intent } from '../engine/commands'
 import type { Tier } from '../engine/difficulty'
 
@@ -141,4 +142,15 @@ test('a frozen study charges overlapping hazards only once and the real budget d
   ep.advance(10)
   assert.equal(mission(ep)!.dispatch!.causes.supply, 10)
   assert.equal(mission(ep)!.budget!.exposure, 10)
+})
+
+test('change of shift keys honors a new opening or a matching opening with a different turn', () => {
+  for (const seed of [0, 1, 2, 3, 4, 6, 7, 8, 0x7fffffff, 0xffffffff]) {
+    const a = dispatchDraw(seed)
+    for (const start of [0, 1, 23, 991, 65528, 0x7fffffff, 0xffffffff]) {
+      const b = dispatchDraw(contrastKey(seed, start, true))
+      assert.deepEqual(b, { ...a, turn: a.turn ^ 1 })
+      assert.notEqual(dispatchDraw(contrastKey(seed, start)).opening, a.opening)
+    }
+  }
 })

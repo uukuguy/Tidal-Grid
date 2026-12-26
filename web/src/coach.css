@@ -1,0 +1,308 @@
+.coachDock {
+  --cue: #80dbf6;
+  position: relative;
+  z-index: 6;
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 6px 12px;
+  color: #dbeaf1;
+  background: linear-gradient(116deg, #122f42, #0b1b29 75%);
+  border-top: 1px solid #3c6075;
+  box-shadow: inset 3px 0 var(--cue);
+}
+.coachDock.caution {
+  --cue: #ffcb79;
+  background: linear-gradient(110deg, #332b24, #0f202c 60%);
+}
+.coachDock button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  min-height: 32px;
+  font-size: 13px;
+}
+.coachDock button:hover {
+  color: white;
+  filter: brightness(1.1);
+}
+.coachDock svg {
+  flex: none;
+}
+.coachDock .coachBadge {
+  color: var(--cue);
+  font-weight: 600;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+.coachDock .coachSpeech {
+  min-width: 0;
+  gap: 9px;
+  text-align: left;
+  flex: 1;
+  justify-content: flex-start;
+  white-space: normal;
+  line-height: 1.35;
+}
+.coachSpeech strong {
+  flex: none;
+  color: var(--cue);
+  font-size: 14px;
+}
+.coachSpeech span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.coachDock .coachSpeech svg {
+  color: #99b5c4;
+}
+.coachDock .coachAct {
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--cue) 52%, #243843);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cue) 12%, #0c1a26);
+  color: var(--cue);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.coachDock .coachMute {
+  color: #90aabc;
+  min-width: 25px;
+  justify-content: center;
+}
+.coachClue {
+  position: absolute;
+  left: 10px;
+  bottom: calc(100% + 6px);
+  width: min(450px, calc(100% - 20px));
+  max-height: min(300px, 38dvh);
+  overflow: auto;
+  padding: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  border: 1px solid #3b6478;
+  border-radius: 10px;
+  background: #0c1c2bf7;
+  box-shadow: 0 14px 32px #0009;
+}
+.coachClue button {
+  margin-top: -5px;
+}
+.coachClue b,
+.coachClue > svg {
+  color: var(--cue);
+}
+.coachClue p {
+  line-height: 1.55;
+  margin: 5px 0 0;
+  font-size: 13px;
+  white-space: normal;
+}
+.coachClue p:last-child {
+  color: #adccdc;
+}
+.app:not([data-covered])[data-cue-focus='clock'] .skip,
+.app:not([data-covered])[data-cue-focus='alarms'] .deckButtons .alertAction,
+.app:not([data-covered])[data-cue-focus='study'] .planFoot .study,
+.app:not([data-covered])[data-cue-focus='review'] .planFoot .sign,
+.app:not([data-covered])[data-cue-focus='order'] .commandOpen,
+.app:not([data-covered])[data-cue-focus='draft'] .powerControl .send,
+.record[data-coach-target] .secondary {
+  outline: 1px solid #7cddd2;
+  outline-offset: 2px;
+  box-shadow: 0 0 13px #4efacc47;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app:not(.quiet) .coachDock .coachBadge svg {
+    animation: coachIn 0.7s ease 2 alternate;
+  }
+  @keyframes coachIn {
+    from {
+      transform: translateY(2px);
+      opacity: 0.65;
+    }
+    to {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 1120px), (max-height: 720px) {
+  .coachDock {
+    min-height: 40px;
+    gap: 7px;
+    padding: 4px 8px;
+  }
+  .coachDock .coachBadge span,
+  .coachDock .coachSpeech strong {
+    display: none;
+  }
+  .coachDock button {
+    font-size: 12px;
+    min-height: 30px;
+  }
+  .coachDock .coachAct {
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 640px) {
+  .coachDock {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .coachDock .coachSpeech {
+    gap: 2px;
+  }
+  .coachDock .coachBadge {
+    padding: 2px;
+  }
+  .coachDock .coachAct {
+    padding: 3px 6px;
+  }
+  .coachDock .coachAct svg,
+  .coachDock .coachSpeech svg {
+    display: none;
+  }
+  .coachDock button {
+    font-size: 11.5px;
+  }
+  .coachSpeech span {
+    -webkit-line-clamp: 3;
+  }
+}
+@media (max-height: 540px) {
+  .coachDock {
+    padding-block: 1px;
+    min-height: 30px;
+  }
+  .coachDock button {
+    min-height: 26px;
+    font-size: 11px;
+  }
+  .coachSpeech span {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+@media print {
+  .coachDock {
+    display: none;
+  }
+}
+
+.coachInline {
+  display: block;
+  padding: 10px 13px;
+  margin-block: 8px;
+  border-radius: 6px;
+  color: #b7daee;
+  border-left: 2px solid #82d2eb;
+  line-height: 1.55;
+  background: #132e40;
+  font-size: 13px;
+}
+.tierSelect .autoTier {
+  --tone: var(--mint);
+}
+.tierSelect button[data-suggested='true'] {
+  color: var(--tone);
+  background: #173041;
+}
+.tierField > small b {
+  color: #81d6ff;
+  margin-right: 6px;
+}
+.trainingModes [data-page='judgment'] {
+  --tone: #7edcff;
+}
+.judgment .crisisRadio svg,
+.judgment .crisisCards svg,
+.judgment .crisisTop b,
+.judgment .crisisSeed svg {
+  color: #8ad6ff;
+}
+.judgment .crisisCards button[aria-pressed='true'] {
+  outline-color: #8adaff;
+  border-color: #8adaff;
+}
+@media (max-width: 1100px) {
+  .trainingCenter .trainingModes button {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 950px) {
+  .trainingCenter .trainingModes button {
+    padding-inline: 6px;
+  }
+  .trainingCenter .trainingModes button b {
+    display: none;
+  }
+}
+@media (max-width: 750px) {
+  .trainingCenter .trainingModes button {
+    padding-inline: 4px;
+    min-width: 0;
+  }
+}
+@media (max-width: 540px) {
+  .trainingCenter .trainingModes button {
+    font-size: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+  .trainingCenter .trainingModes button svg,
+  .tierSelect button span {
+    display: none;
+  }
+  .tierSelect button {
+    font-size: 12px;
+    gap: 3px;
+  }
+}
+@media (max-width: 390px) {
+  .trainingCenter .trainingModes button {
+    font-size: 11.5px;
+    padding-inline: 1px;
+  }
+  .tierSelect .autoTier svg {
+    display: none;
+  }
+}
+
+.coachPrefs h3 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 8px 0;
+  color: #def4fb;
+  font-size: 14px;
+}
+.coachPrefs p {
+  font-size: 13px;
+  color: #a7c1d3;
+  line-height: 1.55;
+  margin: 6px 0 12px;
+  white-space: normal;
+}
+.coachPrefs p b {
+  color: var(--mint);
+}
+.coachPrefs {
+  padding: 6px 12px 2px;
+  background: #0b1d2a;
+  border: 1px solid #254254;
+  border-radius: 8px;
+  margin-block: 6px 14px;
+}

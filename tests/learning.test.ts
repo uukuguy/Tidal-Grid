@@ -1,0 +1,147 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { Episode } from '../engine/episode'
+import { CreateSchema, generate } from '../engine/scenario'
+import { mission } from '../engine/mission'
+import { trend, type Listing, type Live } from '../engine/runtime'
+import { watch } from '../engine/watch'
+import { reproduce } from '../server/reproduce'
+import { cueFor, importantAlarm } from '../web/src/coach'
+import {
+  progress,
+  suggestedLesson,
+  readChoice,
+  coachingKey,
+  preferenceKey,
+  storedCoaching,
+} from '../web/src/learning'
+
+function clear(lessonId: string, overrides: Partial<Listing> = {}): Listing {
+  return {
+    id: crypto.randomUUID(),
+    lessonId,
+    owner: 'me',
+    model: 'grid',
+    course: 'Title',
+    version: 1,
+    mode: 'practice',
+    phase: 'truncated',
+    time: 100,
+    updated: '',
+    stars: 3,
+    tier: 'guided',
+    ...overrides,
+  }
+}
+test('adaptive difficulty uses separate three-star missions by this player and requires independent clears', () => {
+  const rows = [
+    clear('intertie'),
+    clear('intertie', { parent: 'original' }),
+    clear('a', { owner: 'other' }),
+    clear('b', { mode: 'exam' }),
+    clear('c', { stars: 2 }),
+    clear('d', { phase: 'finished' }),
+    clear('e', { phase: 'paused' }),
+    clear('f', { lessonId: undefined }),
+  ]
+  assert.equal(progress(rows, 'me').count, 1)
+  assert.equal(suggestedLesson(progress(rows, 'me'), 'intertie'), 'dispatch-flex')
+  rows.push(clear('dispatch-flex'))
+  assert.equal(progress(rows, 'me').tier, 'guided')
+  rows.push(clear('dispatch-metro'))
+  assert.equal(progress(rows, 'me').tier, 'standard')
+  for (const name of ['g', 'h', 'i']) rows.push(clear(name))
+  assert.equal(progress(rows, 'me').tier, 'standard')
+  for (const name of ['g', 'h', 'h']) rows.push(clear(name, { tier: 'standard' }))
+  assert.equal(progress(rows, 'me').tier, 'standard')
+  rows.push(clear('i', { tier: 'expert' }))
+  assert.equal(progress(rows, 'me').count, 6)
+  assert.equal(progress(rows, 'me').tier, 'expert')
+})
+test('a returning player keeps the tier of their own shift until opting in, separately from mute', () => {
+  const saved = new Map<string, string>()
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: {
+      setItem: (k: string, v: string) => saved.set(k, v),
+      getItem: (k: string) => saved.get(k) ?? null,
+    },
+    configurable: true,
+  })
+  try {
+    assert.equal(readChoice('file'), 'auto')
+    assert.equal(readChoice('file', clear('a')), 'auto')
+    assert.equal(readChoice('old', clear('h', { tier: 'expert' })), 'expert')
+    saved.set(coachingKey('old'), 'off')
+    assert.equal(storedCoaching('file'), 'adaptive')
+    saved.set(preferenceKey('old'), 'auto')
+    assert.equal(readChoice('old', clear('h')), 'auto')
+    assert.equal(storedCoaching('old'), 'off')
+  } finally {
+    if (old) Object.defineProperty(globalThis, 'localStorage', old)
+    else Reflect.deleteProperty(globalThis, 'localStorage')
+  }
+})
+const intro = CreateSchema.parse({
+  course: 'intertie',
+  model: 'union',
+  snapshot: 'evening',
+  tier: 'guided',
+  intro: 'first-watch-1',
+})
+const live = (ep: Episode): Live => ({ ...ep.observe(), trends: trend(ep), mission: mission(ep) })
+const board = {
+  area: '',
+  view: 'national',
+  selected: 'EAST',
+  plans: {
+    pair: undefined,
+    prediction: undefined,
+    active: true,
+    editing: false,
+    draft: { steps: [] },
+    lane: 0,
+  },
+} as const
+function suggestion(o: Live) {
+  return cueFor(o, { ...board, plans: { ...board.plans, draft: { steps: [] } } }, { coaching: 'adaptive' })
+}
+test('an explicit single-incident watch preserves the old campaign, pauses on a real trip and never signs an order', () => {
+  const old = generate({ ...intro, intro: undefined })
+  assert.equal(old.events.length, 4)
+  assert.equal(old.config.duration, 480)
+  assert.throws(() => generate({ ...intro, tier: 'standard' }), /入门班次/)
+  assert.throws(() => generate({ ...intro, mode: 'exam' }), /入门班次/)
+  assert.throws(() => generate(intro, { events: [] }), /入门班次/)
+  const ep = Episode.reset(intro)
+  assert.equal(ep.scenario.events.length, 1)
+  assert.equal(ep.scenario.config.duration, 150)
+  assert.equal(suggestion(live(ep))?.action, 'watch')
+  watch(ep)
+  assert.equal(ep.s.t, 30)
+  const o = live(ep)
+  assert.equal(suggestion(o)?.action, 'ledger')
+  assert.equal(
+    cueFor(o, { ...board, plans: { ...board.plans, draft: { steps: [] } } }, { coaching: 'off' }),
+    undefined
+  )
+  const a = importantAlarm(o)!
+  assert.equal(a.acked, null)
+  assert.equal(a.target, 'D10')
+  ep.command({ intent: { kind: 'ack', target: a.id }, id: 'a', version: ep.s.v, ticket: '', reason: '' })
+  assert.equal(suggestion(live(ep))?.action, 'port')
+  const order = ep.command({
+    intent: { kind: 'generator', target: 'G2', mw: 1292 },
+    id: 'b',
+    version: ep.s.v,
+    ticket: '',
+    reason: '受端增发',
+  })
+  assert.equal(suggestion(live(ep))?.key, 'pending')
+  ep.advance(order.due! - ep.s.t)
+  assert.equal(suggestion(live(ep))?.key, 'ramp-G2')
+  while (!ep.end) watch(ep)
+  assert.equal(mission(ep)?.stars, 3)
+  assert.equal(suggestion(live(ep))?.action, 'report')
+  assert.equal(reproduce(ep.archive()).checked, ep.frames.length)
+})

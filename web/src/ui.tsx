@@ -399,6 +399,7 @@ export type Panel =
   | 'dispatch'
   | 'library'
   | 'emergency'
+  | 'judgment'
   | 'quick'
   | 'archive'
   | 'guide'

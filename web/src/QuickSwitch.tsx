@@ -10,7 +10,7 @@ import { TaskBrief, useDockedBrief } from './TaskBrief'
 import { NewShift } from './NewShift'
 import { archiveCaption } from './i18n/archiveCaptions'
 
-const categories = ['专属', '共训', '进阶', '挑战']
+const categories = ['专属', '共训', '进阶', '挑战', '研判']
 
 export function QuickSwitch(p: DialogProps) {
   const { o, catalog, view, busy, open, start } = p
@@ -26,7 +26,7 @@ export function QuickSwitch(p: DialogProps) {
     .sort((a, b) => categories.indexOf(a.kind) - categories.indexOf(b.kind))
   const [selected, choose] = useState('')
   const [seed] = useState(() => crypto.getRandomValues(new Uint32Array(1))[0])
-  const tier = o.mission?.training.tier ?? 'standard'
+  const tier = p.learning.next
   const best = useRecords(catalog.actor.id, tier)
   const c = available.find((c) => c.id === selected)
   const snap =

@@ -94,6 +94,7 @@ export const CreateSchema = z
     snapshot: z.string().default('evening'),
     course: z.string().optional(),
     tier: z.enum(tiers).optional(),
+    intro: z.literal('first-watch-1').optional(),
     program: ProgramSchema.optional(),
     mode: z.enum(['practice', 'exam']).default('practice'),
     seed: z.number().int().min(0).max(4294967295).default(20261224),
@@ -189,6 +190,19 @@ export function validateEvent(g: Grid, d: Disturbance, duration: number) {
   if (!valid[d.type] || d.at > duration) throw Error('事件目标、时刻或参数与模型不匹配')
 }
 export function generate(opts: Create, director: Director = {}, grid = demoGrid(opts.model, opts.snapshot)) {
+  // Explicit and versioned, so existing intertie tapes (including Guided)
+  // always replay their original queue and duration.
+  if (
+    opts.intro &&
+    (opts.mode !== 'practice' ||
+      opts.tier !== 'guided' ||
+      opts.model !== 'union' ||
+      opts.course !== 'intertie' ||
+      opts.snapshot !== 'evening' ||
+      opts.program ||
+      Object.keys(director).length)
+  )
+    throw Error('入门班次仅用于经营区晚峰跟班练习')
   const lesson = lessons.find((x) => x.id === opts.course)
   const entry = courses.find((c) => c.id === opts.course)
   if (
@@ -229,7 +243,7 @@ export function generate(opts: Create, director: Director = {}, grid = demoGrid(
     control: { state: (opts.seed ^ 0x53b9) >>> 0 },
   }
   const config = ConfigSchema.parse(settings)
-  config.duration = director.duration ?? lesson.duration
+  config.duration = opts.intro ? 150 : (director.duration ?? lesson.duration)
   config.step = director.step ?? config.step
   config.exam.allowPause = director.allowPause ?? config.exam.allowPause
   const course = {
@@ -273,6 +287,11 @@ export function generate(opts: Create, director: Director = {}, grid = demoGrid(
     source = '合成应急挑战'
     sample = lesson.id
     probability = dispatch.probability
+  }
+  if (opts.intro) {
+    events = [{ at: 30, type: 'trip', target: 'D10' }]
+    course.brief =
+      '首次值班，从经营区进入云港。确认第一条退出告警，用云港电源分担受入压力，保持供电至自动交班。'
   }
   const storm = lesson.id === 'storm'
   const weatherStation = area?.name ?? grid.model.areas[0]?.name ?? grid.profile.short

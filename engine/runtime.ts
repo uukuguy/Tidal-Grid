@@ -206,7 +206,21 @@ export class Runtime {
         this.serial(async () => {
           if (this.timers.get(e.id) !== tick || e.s.phase !== 'running') return
           const start = performance.now()
-          e.advance(dt)
+          const at = e.s.v
+          e.advance(
+            dt,
+            e.scenario.opts.intro
+              ? () => e.s.alarms.some((a) => a.origin > at && a.id.startsWith('trip:'))
+              : undefined
+          )
+          // The first-watch fault pauses at the same measured boundary
+          // whether the player chose 1× or 30×. The clock action is recorded.
+          if (
+            e.scenario.opts.intro &&
+            e.s.phase === 'running' &&
+            e.s.alarms.some((a) => a.origin > at && a.id.startsWith('trip:'))
+          )
+            e.setClock(false)
           await this.save(room)
           this.publish(observe(e))
           this.run(room, performance.now() - start)
@@ -276,7 +290,12 @@ export class Runtime {
       const ep = new Episode(sc)
       // A challenge opens on the first disturbance. The whole prelude stays
       // in the archive. Never skip ahead in an exam or a custom script.
-      if (!ep.exam && (sc.source === '合成应急挑战' || sc.training?.tier === 'guided') && sc.events.length)
+      if (
+        !ep.exam &&
+        !sc.opts.intro &&
+        (sc.source === '合成应急挑战' || sc.training?.tier === 'guided') &&
+        sc.events.length
+      )
         ep.advance(sc.events[0].at)
       return this.start(ep, owner)
     }

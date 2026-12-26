@@ -121,7 +121,11 @@ function focusedLines(o: Live, selected: string, paths: Path[]) {
   const hubs = new Set(o.authority?.desks.filter((d) => /^A\d+$/.test(d)).map((d) => 'U' + d.slice(1)))
   const hub = selected.match(/^T?(U\d+)$/)
   if (hub) hubs.add(hub[1])
-  const watch = new Set([selected, o.mission?.detail?.focus, ...o.alarms.map((a) => a.target)])
+  const watch = new Set([
+    selected,
+    o.mission?.training.tier === 'guided' ? o.mission.detail?.focus : undefined,
+    ...o.alarms.map((a) => a.target),
+  ])
   for (const s of o.sections) {
     if (watch.has(s.id) || s.flow == null || Math.abs(s.flow) > s.limit) {
       for (const term of s.terms) watch.add(term.edge)

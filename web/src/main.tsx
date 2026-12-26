@@ -44,6 +44,18 @@ import { Brand, Modal, IconButton, type Panel, type View, splitId, prefix, nameO
 import { Dialogs } from './Dialogs'
 import { sound } from './audio'
 
+import { Coach } from './Coach'
+import { cueFor } from './coach'
+import {
+  progress,
+  preferenceKey,
+  readChoice,
+  storedCoaching,
+  coachingKey,
+  type Learning,
+  type Choice,
+  type Coaching,
+} from './learning'
 import { scopeKey, save, read, restoreWorkspace, resumeTarget, saveWorkspace, type Lens } from './progress'
 const defaultOptions: Create = {
   model: 'union',
@@ -65,6 +77,9 @@ function App() {
   const [catalog, setCatalog] = useState<Catalog>()
   const [live, setLive] = useState<Live>(),
     [past, setPast] = useState<Live>()
+  const [record, setRecord] = useState(() => progress([], ''))
+  const [choice, setChoice] = useState<Choice>('auto')
+  const [coaching, coach] = useState<Coaching>('adaptive')
   const [report, setReport] = useState<Report>()
   const [selected, setSelected] = useState('G2'),
     [area, setArea] = useState(''),
@@ -205,7 +220,11 @@ function App() {
       next.alarms.find((a) => a.acked === null && /^(trip|derate):/.test(a.id))
     setSelected(
       saved?.selected ??
-        (incident ? incident.target : region + (defaultAsset[next.course.id] ?? (national ? 'D10' : 'G2')))
+        (incident
+          ? incident.target
+          : region +
+            ((next.mission?.training.tier === 'guided' ? defaultAsset[next.course.id] : undefined) ??
+              (national ? 'EAST' : 'G2')))
     )
     setArea(saved?.area ?? region)
     setLibraryDesk(undefined)
@@ -225,6 +244,18 @@ function App() {
         setCatalog(c)
         const list = await call<Listing[]>('list')
         const last = resumeTarget(list, c.actor.id, offline)
+        const key = scopeKey(c.actor.id, offline)
+        const nextChoice = readChoice(key, last)
+        const earned = progress(list, c.actor.id)
+        setChoice(nextChoice)
+        setRecord(earned)
+        coach(storedCoaching(key))
+        const tier = nextChoice === 'auto' ? earned.tier : nextChoice
+        const first: Create = {
+          ...defaultOptions,
+          tier,
+          ...(tier === 'guided' && nextChoice === 'auto' ? { intro: 'first-watch-1' as const } : {}),
+        }
         // Overlap the first national solve with its terrain download. A returning province needs no atlas.
         showStartup(3, last ? '正在恢复上次演练' : '正在计算 50,000 母线初始潮流')
         if (hosted && !last) {
@@ -233,14 +264,19 @@ function App() {
         }
         let res = last
           ? await call<Live>('observation', last.id)
-          : await call<Live>('new', undefined, { options: defaultOptions })
+          : await call<Live>('new', undefined, { options: first })
         if (res.mode === 'practice' && res.phase === 'running' && res.canPause)
           res = await call<Live>('pause', res.id, {})
         enter(res, undefined, c.actor.id)
         // A shared link opens the picker once. It never starts or replaces a shift.
         const link = new URL(location.href)
-        if (hosted && res.mode === 'practice' && link.searchParams.get('view') === 'emergency') {
-          setPanel('emergency')
+        const requestedView = link.searchParams.get('view')
+        if (
+          offline &&
+          res.mode === 'practice' &&
+          (requestedView === 'emergency' || requestedView === 'judgment')
+        ) {
+          setPanel(requestedView)
           link.searchParams.delete('view')
           window.history.replaceState(window.history.state, '', link)
         }
@@ -270,6 +306,20 @@ function App() {
         status
       )
   }, [live?.id])
+  // A completed shift may advance the suggested tier. It never changes
+  // the rules, speed or guidance attached to the current episode.
+  useEffect(() => {
+    if (!catalog || !live || !['truncated', 'finished'].includes(live.phase)) return
+    let active = true
+    void call<Listing[]>('list')
+      .then((rows) => {
+        if (active) setRecord(progress(rows, catalog.actor.id))
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [live?.id, live?.phase, catalog?.actor.id])
   const o = past ?? live
   const ended = !!o && ['finished', 'truncated'].includes(o.phase),
     readOnly = ended || !!past || busy || !up
@@ -335,6 +385,10 @@ function App() {
         p === 'library' ||
         p === 'quick' ||
         p === 'guide' ||
+        p === 'settings' ||
+        p === 'emergency' ||
+        p === 'judgment' ||
+        p === 'ledger' ||
         p === 'archive' ||
         p === 'finish') &&
       !past &&
@@ -509,6 +563,10 @@ function App() {
         changeView(view === 'all' ? (o?.areas.length ? 'national' : 'scene') : 'all')
       if (e.code === 'KeyO' && !e.repeat) open('waves')
       if (e.code === 'KeyC' && !e.repeat) open('dispatch')
+      if (e.key === '?' || e.key === 'F1') {
+        e.preventDefault()
+        if (!e.repeat) open('settings')
+      }
       if (e.key === '/') {
         e.preventDefault()
         open('search')
@@ -663,6 +721,21 @@ function App() {
       </div>
     ) : null
   const shared = { o, catalog, open, notify }
+  const scope = scopeKey(catalog.actor.id, offline)
+  const learning: Learning = {
+    ...record,
+    choice,
+    next: choice === 'auto' ? record.tier : choice,
+    coaching,
+    setCoaching: (v) => {
+      coach(v)
+      save(coachingKey(scope), v)
+    },
+    choose: (v) => {
+      setChoice(v)
+      save(preferenceKey(scope), v)
+    },
+  }
   function toggleAudio() {
     if (!audio) sound('tap')
     setAudio(!audio)
@@ -677,10 +750,48 @@ function App() {
     )
   const modal = panel && document.querySelector('dialog[open]')
   const covered = !!panel || plans.reviewing
+  const cue = !past ? cueFor(o, { area, view, plans, selected }, learning) : undefined
+  function coachAction() {
+    if (!cue || busy || !o) return
+    switch (cue.action) {
+      case 'watch':
+        if (o.phase === 'running') run('pause')
+        else if (o.canWatch) run('watch', { version: o.version })
+        else run('advance', { seconds: 30 })
+        break
+      case 'pause':
+        run('pause')
+        break
+      case 'port':
+        showProvince(0)
+        break
+      case 'unit':
+        select('G2')
+        break
+      case 'edit':
+        plans.edit(true)
+        break
+      case 'study':
+        study()
+        break
+      case 'review':
+        plans.review(true)
+        break
+      case 'field':
+        open('guide')
+        break
+      case 'help':
+        open('settings')
+        break
+      default:
+        open(cue.action)
+    }
+  }
   return (
     <div
       className={'app ' + (motion ? '' : 'quiet ') + (past ? 'past ' : '') + (mobile ? 'mobileOpen' : '')}
       data-covered={covered || undefined}
+      data-cue-focus={cue?.focus}
     >
       <Header
         {...shared}
@@ -762,6 +873,18 @@ function App() {
               </button>
             )}
           </div>
+          {cue && (
+            <Coach
+              key={o.id + cue.key}
+              cue={cue}
+              learning={learning}
+              o={o}
+              busy={busy}
+              covered={covered}
+              act={coachAction}
+              showSettings={() => open('settings')}
+            />
+          )}
           {o.mission && <MissionRibbon goal={o.mission} open={open} objective={o.course.goal} />}
         </div>
         {mobile && (
@@ -818,6 +941,7 @@ function App() {
           {...shared}
           {...{
             panel,
+            learning,
             view,
             area,
             showGeography,

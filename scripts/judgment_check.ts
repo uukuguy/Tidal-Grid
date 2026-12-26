@@ -2,7 +2,8 @@
  * exercise every combination of the independent line and timing draws. */
 import assert from 'node:assert/strict'
 import settings from '../data/difficulty.json'
-import { dispatchDraw, judgments } from '../engine/judgment'
+import { dispatchDraw } from '../engine/dispatchDraw'
+import { judgments } from '../engine/judgment'
 import { secondaryDraw, tiers, type Tier } from '../engine/difficulty'
 import { evaluate } from '../engine/evaluation'
 import { drill } from './drill'

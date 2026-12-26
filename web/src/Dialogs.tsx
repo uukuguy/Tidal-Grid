@@ -1,3 +1,4 @@
+import { CoachingPrefs } from './Coach'
 import { locale } from './i18n/locale'
 import { Repository } from './i18n/Links'
 import { ProvincePicker } from './ProvincePicker'
@@ -82,6 +83,7 @@ import { Detail, SearchBox, Charts } from './Explore'
 
 type Filter = { region: string; kv: string; flows: boolean; labels: boolean }
 export type DialogProps = BaseProps & {
+  learning: import('./learning').Learning
   panel: Panel
   area: string
   showGeography: (id: string) => void
@@ -454,6 +456,7 @@ export function Dialogs(p: DialogProps) {
       return <AGCPanel {...p} />
     case 'library':
     case 'emergency':
+    case 'judgment':
       return <TrainingCenter {...p} />
     case 'quick':
       return o.mode === 'practice' && !p.replay ? <QuickSwitch {...p} /> : null
@@ -582,6 +585,7 @@ export function Dialogs(p: DialogProps) {
     case 'settings':
       return (
         <Modal title="显示与帮助" kicker="TIDAL GRID / PUBLIC BETA 01" close={close}>
+          {o.mode === 'practice' && <CoachingPrefs learning={p.learning} />}
           <Repository full />
           <CheckField
             label={locale() === 'en' ? 'Sound effects' : '音效'}

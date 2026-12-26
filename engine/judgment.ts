@@ -1,3 +1,4 @@
+import { dispatchDraw } from './dispatchDraw'
 import { z } from 'zod'
 import profiles from '../data/judgments.json'
 import type { Tier } from './difficulty'
@@ -69,12 +70,6 @@ export function drawJudgment(p: Judgment, seed: number, tier: Tier) {
   if (first.cap != null) events.push({ at: 110, type: 'repair', target: first.target })
   if (changing) add(swing ? 155 : 145, next, swing ? -0.008 : 0.008, turnBlock)
   return { events, probability: changing ? 1 / 8 : 1 / 4 }
-}
-
-export function dispatchDraw(seed: number) {
-  // Adjacent keys should not behave like the first samples of the LCG.
-  const n = Math.imul(seed ^ (seed >>> 16), 2654435761) >>> 0
-  return { opening: n >>> 31, turn: (n >>> 30) & 1, swing: (n >>> 29) & 1 }
 }
 
 type Metric = Pick<Meter, 'sections' | 'summary'>

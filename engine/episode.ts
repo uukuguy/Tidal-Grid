@@ -533,6 +533,7 @@ export class Episode {
             goal: '保障供电，遵守调度流程',
           }
         : sc.course,
+      intro: this.exam ? undefined : sc.opts.intro,
       hint: this.exam ? undefined : sc.hint,
       canPause: this.canPause,
       canWatch: this.canWatch,

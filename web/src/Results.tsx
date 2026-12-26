@@ -31,6 +31,7 @@ import type { LogItem } from '../../engine/episode'
 import type { Report, Finding, Verdict } from '../../engine/evaluation'
 import { call, offline } from './client'
 import { LocalFiles } from './LocalFiles'
+import { importantAlarm, tr } from './coach'
 import { priorityAlarms } from './ui'
 import { tierNames } from '../../engine/difficulty'
 import { Stars, Milestones } from './Milestones'
@@ -137,7 +138,7 @@ export function Archive({ open, archive, o, busy, catalog }: DialogProps) {
   )
 }
 const actionStatus = { pending: '待执行', executed: '已生效', rejected: '已拒绝', failed: '执行失败' }
-export function Ledger({ o, panel, open, select, order, readOnly }: DialogProps) {
+export function Ledger({ o, panel, open, select, order, readOnly, learning, replay }: DialogProps) {
   const [log, set] = useState<LogItem[]>([]),
     [err, fail] = useState('')
   useEffect(() => {
@@ -167,10 +168,28 @@ export function Ledger({ o, panel, open, select, order, readOnly }: DialogProps)
         ))}
       </div>
       {err && <p className="red">{err}</p>}
+      {tab === 0 &&
+        learning.coaching !== 'off' &&
+        !replay &&
+        o.mission?.training.tier === 'guided' &&
+        importantAlarm(o) && (
+          <div className="coachInline">
+            {tr(
+              '先确认高亮的故障告警。确认只记录接报，随后还要处理供电问题。',
+              'Acknowledge the highlighted alarm first. It records receipt. Restoring supply is a separate step.'
+            )}
+          </div>
+        )}
       {tab === 0 ? (
         <div className="list">
           {priorityAlarms(o).map((a) => (
-            <div key={a.id} className="record">
+            <div
+              key={a.id}
+              className="record"
+              data-coach-target={
+                (learning.coaching !== 'off' && !replay && importantAlarm(o)?.id === a.id) || undefined
+              }
+            >
               <TriangleAlert className={a.level === 'critical' ? 'red' : 'amber'} />
               <div>
                 <b>{a.text}</b>
