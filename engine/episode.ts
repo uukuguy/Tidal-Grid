@@ -512,7 +512,7 @@ export class Episode {
       authority: sc.authority,
       localFactor: f.s.physical.localFactor,
       snapshot: sc.initial.name,
-      stamp: sc.initial.timestamp,
+      stamp: sc.clockStart ?? sc.initial.timestamp,
       source: sc.model.source,
       version: now.v,
       t: now.t,

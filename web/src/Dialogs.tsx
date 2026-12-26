@@ -1,4 +1,6 @@
 import { FieldPanel, FieldLink, Balance } from './FieldReadings'
+import { practiceSky } from './watchScenes'
+import { SkyIcon } from './WatchLayer'
 import { tr, fullCoaching } from './coach'
 import { type Badge } from './dispatcher'
 import { DispatcherMenu, Nameplate } from './Dispatchers'
@@ -404,6 +406,7 @@ function AGCPanel({ o, order, readOnly, open, drafting, learning }: DialogProps)
 }
 function Guide(p: DialogProps) {
   const { o, area, open, run, busy, replay } = p
+  const sky = practiceSky(o)
   return (
     <Modal
       title={o.course.title}
@@ -413,6 +416,13 @@ function Guide(p: DialogProps) {
     >
       {o.authority?.lead !== 'N' && <Orientation name={localName(o, o.authority?.prefix ?? area)} />}
       {offline && !replay && <Nameplate badge={p.badge} o={o} />}
+      {sky && (
+        <div className="watchForecast">
+          <SkyIcon sky={sky} />
+          {clock(o).slice(0, 5)} · {sky.name[locale() === 'en' ? 1 : 0]}
+          <small>{tr('演出不改变评分', 'Visuals do not affect scoring')}</small>
+        </div>
+      )}
       <p>{o.course.brief}</p>
       <div className="brief">
         <span>
@@ -485,7 +495,7 @@ function Limits({ o, open }: DialogProps) {
         {o.profile.name} · {o.profile.type}
       </h3>
       <p>
-        {o.source} · {o.snapshot}
+        {o.source} · {tr('潮流基准', 'Base case')} {o.snapshot}
       </p>
       <div className="metrics">
         <Metric label="母线" value={num(o.profile.buses, 0)} />

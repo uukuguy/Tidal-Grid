@@ -8,6 +8,7 @@ import { deskCourses } from './Library'
 import { Stars } from './Milestones'
 import { TaskBrief, useDockedBrief } from './TaskBrief'
 import { NewShift } from './NewShift'
+import { conditions } from './watchScenes'
 import { archiveCaption } from './i18n/archiveCaptions'
 
 const categories = ['专属', '共训', '进阶', '挑战', '研判']
@@ -109,7 +110,13 @@ export function QuickSwitch(p: DialogProps) {
       {c ? (
         <TaskBrief
           course={c}
-          preset={{ model, snapshot: snap.id, tier, context: label + ' · ' + snap.name, launch }}
+          preset={{
+            model,
+            snapshot: snap.id,
+            tier,
+            context: label + ' · ' + (conditions(c.id) || snap.name),
+            launch,
+          }}
         />
       ) : (
         <div className="quickGoal">

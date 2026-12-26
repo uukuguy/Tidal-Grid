@@ -26,6 +26,7 @@ import type { Study } from '../../engine/planning'
 import type { Command, Intent, Receipt } from '../../engine/commands'
 import type { Report } from '../../engine/evaluation'
 import type { Create, Director } from '../../engine/scenario'
+import { startOnWatch } from '../../engine/watchHours'
 import type { NetworkPage } from '../../engine/instruments'
 import { call, subscribe, hosted, offline } from './client'
 import GridMap from './Map'
@@ -110,6 +111,12 @@ function App() {
   const [filter, setFilter] = useState({ region: '', kv: '', flows: true, labels: true })
   const [mobile, setMobile] = useState(false)
   const [lens, remember] = useState<Lens>()
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setMotion(!media.matches && read('tide-motion') !== 'off')
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
   const preferenceFailure = useRef(false)
   const latest = useRef<Live | undefined>(undefined),
     audioEnabled = useRef(audio),
@@ -621,7 +628,10 @@ function App() {
     if (!live) return
     void work(async () => {
       if (live.phase === 'running' && live.canPause) await call('pause', live.id, {})
-      const next = await call<Live>('new', undefined, { options, director })
+      const next = await call<Live>('new', undefined, {
+        options: director ? options : startOnWatch(options),
+        director,
+      })
       enter(next, initial)
       if (next.intro) plans.direct(false)
       if (next.mission?.budget || (next.mission?.training.tier === 'guided' && next.t > 0)) {

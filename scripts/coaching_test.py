@@ -139,7 +139,7 @@ with sync_playwright() as pw:
         entry = dialog.locator(".crisisSeed:visible input")
         entry.fill(str(seed))
         click("接管现场")
-        expect(clock).to_have_text("19:30:30")
+        expect(clock).to_have_text({"metro": "23:32:30", "flex": "19:30:30"}[model])
         return alarm()
 
     def language():

@@ -12,6 +12,9 @@ import { Stars } from './Milestones'
 import './emergency.css'
 
 import { sceneCard } from './sceneCards'
+import { conditions, setting } from './watchScenes'
+import { SkyIcon, skyStyle } from './WatchLayer'
+import { hasWatch, watchHour } from '../../engine/watchHours'
 
 function nextSeed() {
   return crypto.getRandomValues(new Uint32Array(1))[0]
@@ -31,6 +34,7 @@ export function Emergency(p: DialogProps & { judgment?: boolean }) {
     alerts[0]
   const model = (key: string) => catalog.models.find((m) => m.id === key)!
   const current = model(c.model)
+  const sky = setting(c.id)
   const label = (id: string) => (id === 'union' ? '总调度席' : model(id).short + '区域调度席')
   const location = (id: string) => (id === 'union' ? '总控席' : model(id).short)
   const duty = difficulty(c, tier)
@@ -56,7 +60,13 @@ export function Emergency(p: DialogProps & { judgment?: boolean }) {
   const preview = (
     <TaskBrief
       course={c}
-      preset={{ model: c.model, snapshot: 'evening', tier, context: label(c.model) + ' · 晚高峰', launch }}
+      preset={{
+        model: c.model,
+        snapshot: 'evening',
+        tier,
+        context: label(c.model) + ' · ' + conditions(c.id),
+        launch,
+      }}
     />
   )
   const mastered = alerts.filter((a) => best[a.id] === 3).length
@@ -91,6 +101,9 @@ export function Emergency(p: DialogProps & { judgment?: boolean }) {
             {alerts.map((a, i) => (
               <button
                 data-incident={judgment ? undefined : a.id}
+                data-sky={setting(a.id)?.effect}
+                style={hasWatch(a.id) ? skyStyle(setting(a.id)!) : undefined}
+                aria-description={conditions(a.id)}
                 data-judgment={judgment ? a.id : undefined}
                 key={a.id}
                 aria-pressed={a.id === c.id}
@@ -100,17 +113,11 @@ export function Emergency(p: DialogProps & { judgment?: boolean }) {
                   <span title={label(a.model)}>
                     <b>{String(i + 1).padStart(2, '0')}</b> {location(a.model)}
                   </span>
-                  {a === c ? (
-                    <Check />
-                  ) : (
-                    <small
-                      title={tr(
-                        '任务复杂度。练习难度另选。',
-                        'Mission complexity. Select the practice tier separately.'
-                      )}
-                    >
-                      Lv.{a.level}
-                    </small>
+                  {hasWatch(a.id) && (
+                    <time className="cardHour" title={conditions(a.id)}>
+                      {a === c ? <Check size={14} /> : <SkyIcon sky={setting(a.id)!} size={14} />}
+                      {watchHour(a.id)}
+                    </time>
                   )}
                 </div>
                 <strong>{a.title}</strong>
@@ -130,6 +137,13 @@ export function Emergency(p: DialogProps & { judgment?: boolean }) {
               <i /> {c.tag}
               <Stars value={best[c.id] ?? 0} />
             </div>
+            {sky && (
+              <div className="watchForecast" style={skyStyle(sky)}>
+                <SkyIcon sky={sky} />
+                {conditions(c.id)}
+                <small>{tr('合成场景', 'Synthetic setting')}</small>
+              </div>
+            )}
             {!docked && preview}
             <div className="crisisLimits">
               <div>

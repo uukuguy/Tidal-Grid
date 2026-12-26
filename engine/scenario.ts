@@ -1,6 +1,7 @@
 import { tiers, difficulty, secondaryFault } from './difficulty'
 import { ProgramSchema, compileProgram } from './program'
 import { stationWeather } from './weather'
+import { supportsWatch, watchStart } from './watchHours'
 import { z } from 'zod'
 import { Grid, demoGrid, draw, portfolio } from './model'
 import type { Authority } from './authority'
@@ -95,6 +96,7 @@ export const CreateSchema = z
     course: z.string().optional(),
     tier: z.enum(tiers).optional(),
     intro: z.literal('first-watch-1').optional(),
+    clock: z.literal('watch-1').optional(),
     program: ProgramSchema.optional(),
     mode: z.enum(['practice', 'exam']).default('practice'),
     seed: z.number().int().min(0).max(4294967295).default(20261224),
@@ -203,6 +205,8 @@ export function generate(opts: Create, director: Director = {}, grid = demoGrid(
       Object.keys(director).length)
   )
     throw Error('入门班次仅用于经营区晚峰跟班练习')
+  if (opts.clock && (!supportsWatch(opts) || Object.keys(director).length))
+    throw Error('任务时钟仅用于预设现场练习')
   const lesson = lessons.find((x) => x.id === opts.course)
   const entry = courses.find((c) => c.id === opts.course)
   if (
@@ -414,6 +418,7 @@ export function generate(opts: Create, director: Director = {}, grid = demoGrid(
     profile: grid.profile,
     model: grid.model,
     initial: grid.initial,
+    ...(opts.clock ? { clockStart: watchStart(opts.course, grid.initial.timestamp) } : {}),
     config,
     course,
     hint: opts.program ? '留意设备退出和恢复回报。线路闭锁解除后仍须核实两端开关位置。' : lesson.hint,

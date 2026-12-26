@@ -19,7 +19,7 @@ export function placeLabels(map: HTMLElement, lines: Map<string, LabelPath>) {
   const sy = m.d * parseFloat(world.style.getPropertyValue('--label-scale'))
   const frame = map.getBoundingClientRect()
   const blockers =
-    '.mapTools,.mapModes,.incident,.mobileTab,.stat,.pocketMission,.pocketSelection,.pocketStep'
+    '.mapTools,.mapModes,.incident,.watchBadge,.mobileTab,.stat,.pocketMission,.pocketSelection,.pocketStep'
   const occupied: Rect[] = []
   for (const el of (map.closest('.board') ?? map).querySelectorAll<HTMLElement>(blockers)) {
     const b = el.getBoundingClientRect()

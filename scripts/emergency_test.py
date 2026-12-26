@@ -72,6 +72,7 @@ with sync_playwright() as pw:
         resize(1440, 900)
         shot("gallery")
         cards = json.loads(Path("data/incidents.json").read_text())
+        hours = json.loads(Path("data/watch-hours.json").read_text())
         for n, card in enumerate(cards):
             if n:
                 btn("演练中心")
@@ -81,7 +82,9 @@ with sync_playwright() as pw:
             expect(page.locator("dialog")).to_have_count(0)
             expect(page.locator(".missionMain h2")).to_have_text(card["title"])
             expect(page.locator(".riskClock")).to_contain_text("0/" + str(card["orders"]))
-            expect(page.locator(".simClock strong")).to_have_text(f"19:30:{card['events'][0]['at']:02d}")
+            expect(page.locator(".simClock strong")).to_have_text(
+                f"{hours[card['id']]}:{card['events'][0]['at']:02d}"
+            )
             expect(page.locator(".planCard")).to_have_count(0)
             expect(page.get_by_role("button", name="开始运行", exact=True)).to_be_visible()
             assert not errors, errors

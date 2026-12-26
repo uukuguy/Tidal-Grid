@@ -37,6 +37,8 @@ import { Modes } from './MapModes'
 import type { Lens } from './progress'
 import { hosted } from './client'
 import { sceneCard } from './sceneCards'
+import { observedEvent, practiceSky } from './watchScenes'
+import { WatchLayer, SceneReadout, FieldSignal, SkyIcon, skyStyle } from './WatchLayer'
 import harbor from './art/harbor.webp'
 import atlas from './art/atlas.webp'
 import harborMotion from './scene.json'
@@ -428,10 +430,13 @@ function Motion({
 }
 // All artwork is drawn in the same 1200 × 720 projection as data/layout.json.
 type SceneMotion = typeof harborMotion & { windIDs?: string[]; steamIDs?: string[] }
-const landscapes = import.meta.glob<string>(['./art/*.webp', '!./art/B*.webp', '!./art/atlas.webp', '!./art/crew*.webp'], {
-  eager: true,
-  import: 'default',
-})
+const landscapes = import.meta.glob<string>(
+  ['./art/*.webp', '!./art/B*.webp', '!./art/atlas.webp', '!./art/crew*.webp'],
+  {
+    eager: true,
+    import: 'default',
+  }
+)
 const tracks = import.meta.glob<SceneMotion>('./scenes/*.json', { eager: true, import: 'default' })
 export function scenery(o: Live, area: string) {
   const key = places[localName(o, area)]?.model ?? 'harbor'
@@ -487,6 +492,27 @@ function ChannelKey({ active, total, expanded }: { active: Path[]; total: number
       )}
     </div>
   )
+}
+function signalPosition(
+  o: Live,
+  target: string,
+  points: Record<string, XY>,
+  lines: Path[],
+  national: boolean,
+  area: string
+) {
+  const id = target.split(':')[0]
+  const line = lines.find((l) => l.id === id)
+  if (line) return at(line, 0.5)
+  // A regional device appears at the corresponding hub on the overview.
+  // Never paint it on a similarly numbered unit in another area.
+  const bus = o.units.find((u) => u.id === id)?.bus ?? id
+  if (national) {
+    if (points[id]) return points[id]
+    if (!/^(B|G|L|T57|C45)/.test(splitId(bus))) return
+    return points['U' + (prefix(bus).slice(1, 2) || '0')]
+  }
+  if (prefix(bus) === area) return points[splitId(bus)]
 }
 function LocalMap(props: MapProps) {
   const language = useLocale()
@@ -669,6 +695,10 @@ function LocalMap(props: MapProps) {
   }, [plan, allLines])
   const scene = view === 'scene',
     national = view === 'national'
+  const sky = scene || national ? practiceSky(o) : undefined
+  const activity = sky && !plan ? observedEvent(o) : undefined
+  const motion = props.motionOn && (!sky || o.phase === 'running')
+  const position = activity && signalPosition(o, activity.target, points, lines, national, area)
   const provinceIndex = area ? Number(area[1]) : 0
   const environment = scenery(o, area)
   const weather = o.areaWeather?.[localName(o, area)] ?? o.weather
@@ -704,7 +734,7 @@ function LocalMap(props: MapProps) {
       document.fonts.addEventListener('loadingdone', arrange)
       return () => document.fonts.removeEventListener('loadingdone', arrange)
     }
-  }, [dim, view, lines, dragging, camera, filter, expanded, hover, language])
+  }, [dim, view, lines, dragging, camera, filter, expanded, hover, language, sky, plan])
   const source = ribbon?.source ?? props.redispatch?.pair?.from
   const sink = ribbon?.to ?? props.redispatch?.pair?.to
   const allowed = (k: string) => {
@@ -718,6 +748,9 @@ function LocalMap(props: MapProps) {
     <div
       ref={el}
       className={'map ' + view + ' ' + (dragging ? 'isDragging' : '')}
+      style={sky && skyStyle(sky)}
+      data-watch={sky?.effect}
+      data-watch-motion={sky && motion}
       onWheel={(e) => {
         const r = el.current!.getBoundingClientRect()
         zoom(
@@ -823,6 +856,16 @@ function LocalMap(props: MapProps) {
               />
             </>
           )}
+          {sky && (
+            <WatchLayer
+              key={o.id}
+              sky={sky}
+              o={o}
+              wind={weather.wind}
+              enabled={motion}
+              compact={width < 670}
+            />
+          )}
           {scene &&
             Object.entries(points).map(([id, [x, y]]) => {
               const zone = o.zones[area + id]
@@ -850,6 +893,15 @@ function LocalMap(props: MapProps) {
               )
             })}
           <svg className="worldSvg" viewBox="0 0 1200 720">
+            {position && activity && (
+              <FieldSignal
+                point={position}
+                event={activity}
+                running={motion}
+                analysis={!!o.mission?.dispatch}
+              />
+            )}
+
             {lines.map((l) => {
               const hit = l.id === hover || l.selected
               const muted = national && !expanded && !lit.has(l.id)
@@ -980,7 +1032,7 @@ function LocalMap(props: MapProps) {
               )
             })}
           </svg>
-          <Motion {...props} lines={activeLines} allCorridors={national && expanded} />
+          <Motion {...props} motionOn={motion} lines={activeLines} allCorridors={national && expanded} />
           {(plan ? allLines : activeLines).map((l) => {
             if (plan && !impact.has(l.id) && !activeLines.includes(l)) return null
             if (!filter.flows && !l.selected && !l.open && !l.e?.unavailable && !impact.has(l.id)) return null
@@ -1253,6 +1305,9 @@ function LocalMap(props: MapProps) {
           />
         </svg>
       )}
+      {sky && !plan && height >= 348 && (
+        <SceneReadout sky={sky} o={o} open={open} small={width < 1000 || height < 420} />
+      )}
       <div className="mapTools">
         <IconButton title="搜索设备 ( / )" onClick={() => open('search')}>
           <Search />
@@ -1338,7 +1393,9 @@ function LocalMap(props: MapProps) {
           </span>
         </div>
         <div className="weather">
-          {environment.key === 'ridge' && weather.temp < 0 ? (
+          {sky && sky.effect !== 'ice' ? (
+            <SkyIcon sky={sky} />
+          ) : environment.key === 'ridge' && weather.temp < 0 ? (
             <Snowflake aria-label="雪原山口风雪" />
           ) : (
             <CloudSun />

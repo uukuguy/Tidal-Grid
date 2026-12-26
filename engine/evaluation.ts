@@ -316,6 +316,7 @@ export function evaluate(ep: Episode, reviews: Review[] = []) {
     model: publicProfile(sc.profile),
     modelVersion: sc.model.version,
     snapshot: { name: sc.initial.name, version: sc.initial.version, timestamp: sc.initial.timestamp },
+    ...(sc.clockStart ? { clockStart: sc.clockStart } : {}),
     ruleVersion: sc.config.version,
     course: sc.course,
     source: sc.source,

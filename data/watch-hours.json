@@ -1,0 +1,20 @@
+{
+  "alert-isles": "19:30",
+  "alert-metro": "23:58",
+  "alert-harbor": "21:05",
+  "alert-ridge": "17:48",
+  "alert-works": "03:20",
+  "alert-plains": "15:40",
+  "alert-valley": "02:15",
+  "alert-flex": "18:45",
+  "alert-union": "18:12",
+  "dispatch-harbor": "05:38",
+  "dispatch-union": "07:52",
+  "dispatch-isles": "20:40",
+  "dispatch-valley": "06:18",
+  "dispatch-plains": "16:35",
+  "dispatch-metro": "23:32",
+  "dispatch-works": "14:20",
+  "dispatch-ridge": "17:12",
+  "dispatch-flex": "19:30"
+}
