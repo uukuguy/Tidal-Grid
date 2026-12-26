@@ -1,0 +1,24 @@
+{
+  "title": [
+    "风起值班台",
+    "A change in the weather"
+  ],
+  "changes": [
+    [
+      "演练中心先列应急挑战，再列进阶的临场研判。选关时就能看懂事故处置与双重约束的区别。",
+      "Emergency now precedes advanced Field calls. Compare incident response with the two limits you must meet in Field calls before starting."
+    ],
+    [
+      "18 个现场各有光照和天气。沙盘跟随模拟时钟与已发生的事件变化，可在显示与帮助里关闭动效。",
+      "All 18 incidents and field calls have distinct lighting and weather. The map follows the simulated clock and reported events. Turn motion off in Help."
+    ],
+    [
+      "点击头像，从六位调度员中选一位，或保留默认身份。可自定义本机显示名。",
+      "Choose one of six dispatchers from the portrait menu or keep the default. Set a local display name."
+    ],
+    [
+      "点击试玩版标记查看更新说明。网页版发现新版时会提醒，何时更新由你决定。旧班次和草案可以继续使用。",
+      "Open the trial badge for release notes. The web edition tells you when an update is available. You decide when to reload. Your shifts and drafts carry over."
+    ]
+  ]
+}

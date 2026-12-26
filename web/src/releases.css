@@ -1,0 +1,173 @@
+/* The trial label remains visible at all widths. Touch the badge for the full version. */
+.brand .versionBadge {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  color: #ffda99;
+  background: linear-gradient(115deg, #332d23, #27251d);
+  border: 1px solid #bf955268;
+  border-radius: 6px;
+  margin-left: 8px;
+  padding: 3px 5px;
+  min-height: 33px;
+  line-height: 1.12;
+}
+.brand .versionBadge .trialMark {
+  grid-area: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+}
+.releaseNumber {
+  font: 600 11px/1.1 var(--num);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.brand .versionBadge[data-update] {
+  color: #80ffe2;
+  background: #104341;
+  border-color: #5df1ca9c;
+}
+.versionBadge[data-update] .releaseNumber {
+  font-weight: 650;
+  color: #fff;
+}
+.versionBadge:hover {
+  border-color: currentColor;
+}
+.shortVersion {
+  display: none;
+}
+.modal.releaseNotes {
+  width: min(650px, 95vw);
+}
+.releaseNotes :is(p, li, dd) {
+  color: #bfd0df;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.releaseNotes dl {
+  margin: 6px 0 0;
+}
+.releaseNotes dt {
+  font: 600 14px var(--font, sans-serif);
+  color: #aad4e6;
+  margin-top: 14px;
+}
+.releaseNotes dd {
+  margin: 4px 0 0;
+}
+.releaseNotes .updateState,
+.releaseNotes .applyUpdate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  background: #122a38;
+  border: 1px solid #325166;
+  border-radius: 10px;
+  padding: 13px;
+}
+.releaseNotes .updateState div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mint);
+  font-weight: 600;
+}
+.releaseNotes .updateState[data-state='error'] div,
+.releaseNotes [role='alert'] {
+  color: #ffcd8a;
+}
+.releaseNotes .updateState button {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.releaseNotes .updateState p,
+.releaseNotes .applyUpdate p {
+  margin: 0;
+  font-size: 13px;
+}
+.releaseNotes .applyUpdate p {
+  flex: 1 1 215px;
+}
+.releaseNotes .releaseEntry {
+  margin: 19px 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.releaseNotes .releaseEntry > div {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.releaseNotes .releaseEntry b {
+  color: var(--mint);
+  font-size: 14px;
+}
+.releaseNotes ul {
+  margin: 10px 0 0;
+  padding-left: 19px;
+}
+.releaseNotes li + li {
+  margin-top: 6px;
+}
+.releaseNotes li::marker {
+  color: #64cfbe;
+}
+@media (max-width: 1370px) {
+  .shortVersion {
+    display: inline;
+  }
+  .longVersion {
+    display: none;
+  }
+}
+@media (max-width: 1180px) {
+  .brand .versionBadge {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 1px 0 0;
+    border: none;
+    min-height: 14px;
+    position: relative;
+    padding: 1px 0;
+    display: flex;
+    gap: 4px;
+    background: transparent;
+    justify-content: start;
+  }
+  .brand .versionBadge:before {
+    content: '';
+    position: absolute;
+    inset: -19px -2px -2px;
+  }
+  .versionBadge .releaseNumber {
+    font-size: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .releaseNotes :is(p, li, dd) {
+    font-size: 13px;
+  }
+  .releaseNotes .updateState {
+    padding: 10px;
+  }
+  .releaseNotes .updateState button {
+    padding: 6px 9px;
+  }
+  .brand .versionBadge[data-update] {
+    gap: 2px;
+    letter-spacing: 0;
+  }
+  .brand .versionBadge[data-update] > span {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}

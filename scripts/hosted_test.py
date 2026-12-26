@@ -42,7 +42,12 @@ headers = {
     for r in config["headers"]
 }
 assert "immutable" in headers["/assets/(.*)"] and "must-revalidate" in headers["/"]
-resources = {"/": root / "index.html", **{"/assets/" + f.name: f for f in (root / "assets").iterdir()}}
+assert "no-store" in headers["/version.json"]
+resources = {
+    "/": root / "index.html",
+    "/version.json": root / "version.json",
+    **{"/assets/" + f.name: f for f in (root / "assets").iterdir()},
+}
 requests = []
 errors = []
 # Test an intermittent network failure against an uncached map after the normal measurements.
@@ -74,7 +79,7 @@ class Static(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", mimetypes.guess_type(file.name)[0])
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", headers["/" if path == "/" else "/assets/(.*)"])
+        self.send_header("Cache-Control", headers.get(path, headers["/assets/(.*)"]))
         if use_gzip:
             self.send_header("Content-Encoding", "gzip")
             self.send_header("Vary", "Accept-Encoding")
@@ -199,7 +204,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Static) as server, sync_playwright() 
         expect(page.locator(".simClock strong")).to_have_text("19:30:05")
         loaded("harbor", 3900)
         warm = measure("revisitHarbor")
-        assert warm["files"] == ["index.html"]
+        assert warm["files"] == ["index.html", "version.json"]
         # Opening a shared link takes the user to the nine cards, not a new shift.
         page.goto(url + "?view=emergency&v=smoke")
         expect(page.locator(".trainingCenter.emergency")).to_be_visible()

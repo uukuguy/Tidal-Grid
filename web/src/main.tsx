@@ -42,6 +42,8 @@ import { display } from './i18n/english'
 import { locale, useLocale } from './i18n/locale'
 import { Brand, Modal, IconButton, type Panel, type View, splitId, prefix, nameOf, intentText } from './ui'
 import { Dialogs } from './Dialogs'
+import { ReleaseNotes } from './ReleaseNotes'
+import { useUpdates } from './useUpdates'
 import { sound } from './audio'
 
 import { Coach } from './Coach'
@@ -78,6 +80,7 @@ function App() {
   const [catalog, setCatalog] = useState<Catalog>()
   const [live, setLive] = useState<Live>(),
     [past, setPast] = useState<Live>()
+  const updates = useUpdates(hosted && !!live && !!catalog)
   const [record, setRecord] = useState(() => progress([], ''))
   const [choice, setChoice] = useState<Choice>('auto')
   const [coaching, coach] = useState<Coaching>('adaptive')
@@ -392,6 +395,7 @@ function App() {
         p === 'guide' ||
         p === 'field' ||
         p === 'settings' ||
+        p === 'release' ||
         p === 'preferences' ||
         p === 'emergency' ||
         p === 'judgment' ||
@@ -809,6 +813,7 @@ function App() {
     >
       <Header
         {...shared}
+        update={updates.next?.version}
         up={up}
         audio={audio}
         toggleAudio={toggleAudio}
@@ -951,51 +956,61 @@ function App() {
       {plans.reviewing && !panel && (
         <ReviewPlans coaching={coaching} {...{ o, plans, busy, open, select, study, issue }} />
       )}
-      {panel && (
-        <Dialogs
-          drafting={plans.active}
-          {...shared}
-          {...{
-            panel,
-            cue,
-            learning,
-            view,
-            area,
-            showGeography,
-            showProvince,
-            provinceTask,
-            libraryDesk,
-            busy,
-            selected,
-            readOnly,
-            start,
-            archive,
-            run,
-            send,
-            order,
-            select,
-            net,
-            zone,
-            group,
-            focusedAsset,
-            branch,
-            seek,
-            report,
-            intent,
-            filter,
-            setFilter,
-            audio,
-            toggleAudio,
-            motion,
-            setMotion: (x: boolean) => {
-              setMotion(x)
-              save('tide-motion', x ? 'on' : 'off')
-            },
-            refresh: () => getReport(live),
-            replay: !!past,
-            home: () => home((v) => v + 1),
-          }}
+      {panel === 'release' ? (
+        <ReleaseNotes
+          live={live}
+          updates={updates}
+          persistent={catalog.persistent && !preferenceFailure.current}
+          ready={up && !past && !busy && !['running', 'exception'].includes(live.phase)}
+          close={() => open(null)}
         />
+      ) : (
+        panel && (
+          <Dialogs
+            drafting={plans.active}
+            {...shared}
+            {...{
+              panel,
+              cue,
+              learning,
+              view,
+              area,
+              showGeography,
+              showProvince,
+              provinceTask,
+              libraryDesk,
+              busy,
+              selected,
+              readOnly,
+              start,
+              archive,
+              run,
+              send,
+              order,
+              select,
+              net,
+              zone,
+              group,
+              focusedAsset,
+              branch,
+              seek,
+              report,
+              intent,
+              filter,
+              setFilter,
+              audio,
+              toggleAudio,
+              motion,
+              setMotion: (x: boolean) => {
+                setMotion(x)
+                save('tide-motion', x ? 'on' : 'off')
+              },
+              refresh: () => getReport(live),
+              replay: !!past,
+              home: () => home((v) => v + 1),
+            }}
+          />
+        )
       )}
       {notice && modal && createPortal(notice, modal)}
     </div>

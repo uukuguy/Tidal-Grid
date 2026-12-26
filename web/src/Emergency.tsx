@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { tr } from './coach'
 import { contrastKey } from '../../engine/dispatchDraw'
 import { Radar, Check, ChevronRight, Clock3, Flame, Shuffle, Siren, Timer, Zap } from 'lucide-react'
 import type { DialogProps } from './Dialogs'
@@ -63,11 +64,24 @@ export function Emergency(p: DialogProps & { judgment?: boolean }) {
     <>
       <div className="centerScroll">
         <div className="crisisTop">
-          <span>
-            {judgment
-              ? '同一目标，多种工况。看量测选方案，换一局再试。'
-              : '总调度席与八区 · 直接接管首个故障，分档记录星级'}
-          </span>
+          <div className="modeIntro">
+            <strong>
+              {judgment
+                ? tr('进阶 · 双重约束', 'Advanced · Two limits')
+                : tr('应急响应 · 现场处置', 'Incident response')}
+            </strong>
+            <p>
+              {judgment
+                ? tr(
+                    '建议先玩应急挑战。对照事故前后的量测，同时守住交换计划和线路或断面限值。标准、极限档还要应对第二轮变化。',
+                    'Try an emergency first. Compare readings before and after the incident. Meet both the interchange schedule and the line or corridor limit. Standard and Expert add a second disturbance.'
+                  )
+                : tr(
+                    '从首个事故接手。及时确认告警，在令数和风险时限内恢复供电，守住本关目标直到交班。',
+                    'Take over at the first incident. Acknowledge alarms, restore service within the order and risk limits and hold the mission target through handover.'
+                  )}
+            </p>
+          </div>
           <b>
             三星 {mastered} / {alerts.length}
           </b>
@@ -86,7 +100,18 @@ export function Emergency(p: DialogProps & { judgment?: boolean }) {
                   <span title={label(a.model)}>
                     <b>{String(i + 1).padStart(2, '0')}</b> {location(a.model)}
                   </span>
-                  {a === c ? <Check /> : <small>Lv.{a.level}</small>}
+                  {a === c ? (
+                    <Check />
+                  ) : (
+                    <small
+                      title={tr(
+                        '任务复杂度。练习难度另选。',
+                        'Mission complexity. Select the practice tier separately.'
+                      )}
+                    >
+                      Lv.{a.level}
+                    </small>
+                  )}
                 </div>
                 <strong>{a.title}</strong>
                 <div>

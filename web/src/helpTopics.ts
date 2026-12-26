@@ -311,8 +311,8 @@ export const topics = [
         'Read the brief and stages before starting. Specialties use the local grid. Shared drills compare regions. Advanced scenarios combine objectives that interact.',
       ],
       [
-        '应急挑战直接接管事故现场，注意用令和风险上限。临场研判额外要求守住交换计划与通道约束，换局后要重新看表。',
-        'Emergencies start on the incident. Watch the order and risk limits. Field calls also require the interchange schedule and corridor target. Check readings anew each run.',
+        '建议先玩应急挑战，练习接警、复电与复稳。进阶的临场研判还要同时守住交换计划和通道约束，第二轮可能需要反向调整。Lv. 表示任务复杂度，跟班、标准、极限决定本局规则。',
+        'Try an emergency first to practice alarms and recovery. Advanced field calls also require the interchange schedule and corridor target. A second disturbance can reverse your decision. Lv. rates the mission. Guided, Standard and Expert set the rules for this run.',
       ],
       [
         '故障编排可以替换或叠加事件。时间从开局算起，释放晚于触发。相同种子和偏移设置可以重演。自编练习不计星。',

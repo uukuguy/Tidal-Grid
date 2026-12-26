@@ -65,6 +65,24 @@
   --tint: #432b26;
   --outline: #9d6140;
 }
+.trainingModes [data-page='judgment'] {
+  --accent: #8adaff;
+  --tint: #153347;
+  --outline: #397597;
+}
+.trainingModes .advancedMark {
+  background: #173a50;
+  color: #95ddff;
+  font-size: 11px;
+  font-style: normal;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+@media (max-width: 1050px) {
+  .trainingModes .advancedMark {
+    display: none;
+  }
+}
 .trainingModes [data-page='composer'] {
   --accent: #9acfff;
   --tint: #162d47;

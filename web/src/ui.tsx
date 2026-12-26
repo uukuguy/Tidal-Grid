@@ -1,6 +1,7 @@
 import type { Topic } from './helpTopics'
 import { Handbook } from './Handbook'
 import { tr } from './coach'
+import { currentRelease, shortVersion } from './versioning'
 import { LanguageSwitch } from './i18n/Links'
 import { locale } from './i18n/locale'
 import { useState, useLayoutEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react'
@@ -124,7 +125,12 @@ export const lineStatus = (e: EdgeView) =>
             : '运行中'
 export const toneFor = (n: number | null, trigger = 100) =>
   n == null ? 'muted' : n > trigger ? 'red' : n > trigger * 0.8 ? 'amber' : 'mint'
-export function Brand() {
+export function Brand({ open, update }: { open?: () => void; update?: string }) {
+  const caption =
+    (update ? tr('有新版本', 'Update available') + ' v' + update + ' · ' : '') +
+    tr('版本与更新', 'Release notes') +
+    ' · v' +
+    currentRelease.version
   return (
     <div className="brand">
       <svg width="43" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -137,7 +143,30 @@ export function Brand() {
       <div>
         <b>潮境</b>
         <small>{locale() === 'en' ? 'DISPATCH' : 'TIDAL GRID'}</small>
-        <span className="trialMark">试玩版</span>
+        {open ? (
+          <button
+            className="versionBadge"
+            aria-label={caption}
+            title={caption}
+            aria-haspopup="dialog"
+            onClick={open}
+            data-update={update}
+          >
+            <span className="trialMark">试玩版</span>
+            <span aria-live="polite" className="releaseNumber">
+              {update ? (
+                tr('有更新', 'Update')
+              ) : (
+                <>
+                  <span className="longVersion">v{currentRelease.version}</span>
+                  <span className="shortVersion">{shortVersion}</span>
+                </>
+              )}
+            </span>
+          </button>
+        ) : (
+          <span className="trialMark">试玩版</span>
+        )}
       </div>
     </div>
   )
@@ -443,6 +472,7 @@ export const fallbackIcon = Factory
 export const loadIcon = ArrowDownToLine
 export type View = 'scene' | 'wiring' | 'national' | 'all'
 export type Panel =
+  | 'release'
   | 'waves'
   | 'dispatch'
   | 'library'

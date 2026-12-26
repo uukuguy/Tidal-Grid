@@ -793,6 +793,10 @@ function HelpCenter(p: DialogProps) {
               无生产控制通道。
             </p>
 
+            <button className="helpJump" onClick={() => open('release')}>
+              {tr('版本与更新', 'Release notes')}
+              <ChevronRight size={15} />
+            </button>
             <Repository full />
           </section>
         </div>

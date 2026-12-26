@@ -30,9 +30,32 @@
   margin-bottom: 16px;
   font-size: 13px;
 }
-.crisisTop span {
-  margin-right: auto;
-  color: #a4b9ce;
+.crisisTop .modeIntro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+.crisisTop .modeIntro strong {
+  display: block;
+  padding: 5px 9px;
+  border-left: 2px solid;
+  background: #422c25a8;
+  color: #ffbe8c;
+  white-space: nowrap;
+}
+.judgment .modeIntro strong {
+  color: #8adaff;
+  background: #16374e;
+}
+.crisisTop .modeIntro p {
+  margin: 0;
+  color: #c0d3e1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.crisisTop b {
+  white-space: nowrap;
 }
 .crisisTop b {
   color: #f5c572;
@@ -318,8 +341,27 @@
   .crisisCards strong {
     font-size: 16px;
   }
-  .crisisTop span {
-    display: none;
+  .crisisTop {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .crisisTop .modeIntro {
+    display: contents;
+  }
+  .crisisTop .modeIntro strong {
+    justify-self: start;
+    padding: 2px 7px;
+  }
+  .crisisTop .modeIntro p {
+    grid-column: 1/-1;
+    grid-row: 2;
+    font-size: 12px;
+  }
+  .crisisTop b {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 12px;
   }
   .emergency .modalBody {
     padding: 15px;

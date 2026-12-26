@@ -6,7 +6,19 @@ import { gzipSync } from 'node:zlib'
 const config = JSON.parse(readFileSync('vercel.json', 'utf8'))
 const root = config.outputDirectory
 assert.equal(root, 'dist-vercel')
-assert.deepEqual(readdirSync(root).sort(), ['assets', 'index.html'])
+assert.deepEqual(readdirSync(root).sort(), ['assets', 'index.html', 'version.json'])
+const manifest = readFileSync(root + '/version.json', 'utf8')
+const version = JSON.parse(readFileSync('package.json', 'utf8')).version
+assert.deepEqual(JSON.parse(manifest), {
+  version,
+  ...JSON.parse(readFileSync('data/release-notes.json', 'utf8')),
+})
+assert.ok(Buffer.byteLength(manifest) < 8192)
+assert.ok(
+  config.headers
+    .find((r) => r.source === '/version.json')
+    ?.headers.some((h) => h.key === 'Cache-Control' && h.value.includes('no-store'))
+)
 const html = readFileSync(root + '/index.html', 'utf8')
 assert.ok(Buffer.byteLength(html) < 64_000, 'Keep the entry independent of maps and the simulation')
 assert.match(html, /id="third-party-licenses"/)
@@ -32,6 +44,7 @@ const worker = [...files].find(
   ([name, bytes]) => /^local\.worker-.*\.js$/.test(name) && bytes.length > 10_000
 )
 assert.ok(worker && entry && entry[1].includes(worker[0]), 'No independently downloadable browser solver')
+assert.ok(entry[1].includes(version), 'The visible trial version must match the update notice')
 assert.ok(worker[1].includes('tide-training-v1'), 'Missing IndexedDB storage')
 let compressed = gzipSync(html).length
 for (const [name, bytes] of files) {

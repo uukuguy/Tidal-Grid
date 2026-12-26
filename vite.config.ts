@@ -1,9 +1,26 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
+import { version } from './package.json'
+import notes from './data/release-notes.json'
 import { compileBriefings } from './scripts/briefings'
 import react from '@vitejs/plugin-react'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 import { resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
+
+// Only the hosted trial needs a non-hashed, same-origin announcement.
+function releaseNotice(): Plugin {
+  return {
+    name: 'tidal-release-notice',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: JSON.stringify({ version, ...notes }),
+      })
+    },
+  }
+}
 
 // Let a slow connection paint the first frame before the main styles arrive.
 // A body stylesheet applies before #root, without blocking the preceding loading shell.
@@ -86,7 +103,7 @@ export default defineConfig(({ mode }) => {
           if (id === '\0virtual:briefings') return 'export default ' + JSON.stringify(compileBriefings())
         },
       },
-      ...(hosted ? [earlyPaint()] : []),
+      ...(hosted ? [earlyPaint(), releaseNotice()] : []),
       distributionNotices(hosted),
       ...(offline ? [viteSingleFile({ useRecommendedBuildConfig: false })] : []),
     ],

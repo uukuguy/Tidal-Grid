@@ -58,13 +58,25 @@ import type { Intent } from '../../engine/commands'
 export type Notice = (msg: string, type?: 'ok' | 'error' | 'normal') => void
 export type BaseProps = { o: Live; catalog: Catalog; open: (p: Panel) => void; notify: Notice }
 type HeaderProps = BaseProps & {
+  update?: string
   audio: boolean
   toggleAudio: () => void
   up: boolean
   replay: boolean
   leave: () => void
 }
-export function Header({ o, catalog, open, audio, toggleAudio, up, replay, leave, notify }: HeaderProps) {
+export function Header({
+  o,
+  catalog,
+  open,
+  audio,
+  toggleAudio,
+  up,
+  replay,
+  leave,
+  notify,
+  update,
+}: HeaderProps) {
   const [full, setFull] = useState(false)
   const online = catalog.actor.role !== 'local'
   const status = !up
@@ -76,7 +88,7 @@ export function Header({ o, catalog, open, audio, toggleAudio, up, replay, leave
         : '交流潮流收敛'
   return (
     <header className="topbar">
-      <Brand />
+      <Brand open={() => open('release')} update={update} />
       <div className="gridIdentity" title={o.profile.name + ' · ' + o.authority.label}>
         <strong>{o.profile.name}</strong>
         <span>
@@ -93,7 +105,15 @@ export function Header({ o, catalog, open, audio, toggleAudio, up, replay, leave
           <LayoutDashboard />
           调度驾驶舱
         </button>
-        <button onClick={() => open('library')} aria-haspopup="dialog" title="选择席位、应急挑战或编排故障">
+        <button
+          onClick={() => open('library')}
+          aria-haspopup="dialog"
+          title={
+            locale() === 'en'
+              ? 'Desk missions, emergencies, advanced field calls and event editor'
+              : '席位任务、应急挑战、进阶临场研判与故障编排'
+          }
+        >
           <Gamepad2 />
           演练中心
         </button>
@@ -441,7 +461,8 @@ export function Footer({ o, busy, open, run, replay, seek, last, branch, replayi
           <button className="modelInfo" onClick={() => open('limits')}>
             <span>合成教学 · 准静态 AC</span>
             <small>
-              {o.profile.buses.toLocaleString()} 母线 <i /> v{o.version}
+              {o.profile.buses.toLocaleString()} 母线 <i /> {locale() === 'en' ? 'Frame ' : '帧 '}
+              {o.version}
             </small>
           </button>
           <div className="endButtons">
