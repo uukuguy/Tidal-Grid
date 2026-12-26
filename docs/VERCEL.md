@@ -15,6 +15,14 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 浏览器按来源隔离数据。试玩版在 IndexedDB 的 `tide-training-v1` 保存班次与回放，在 localStorage 的 `tide-file` 及其班次键下保存当前进度指针和方案草案。仓库改名无需更改这些键。正式版上线前应在独立环境验证试玩版 JSON 备份的导入和去重，跨域跳转无法自动带走存档。
 
+## 临场研判与带教
+
+[中文临场研判](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment) · [English field calls](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment)
+
+`view=judgment` 和 `view=emergency` 打开各自的任务选择页，查看条件不会覆盖进行中的班次。初次访问的短班从 19:30:00 开始。持有旧档的玩家优先续玩，可在帮助中另开入门班次。沿用原域名、数据库和存档版本。
+
+[本地传输记录](validation/hosted-field-calls.json)以 Chromium 空白档案和 gzip 统计响应体，含 Worker、字体和经营区高清地图。首屏传输 1,512,286 B。首次进云港另取 3,576,658 B，再次打开已缓存的班次传输 6,318 B。单文件版原始 24,859,615 B，适合完整下载后离线运行。站点实际速度还取决于网络、浏览器缓存和本机计算能力。
+
 ## 双语试玩版
 
 [中文调度席](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [English](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [英文应急挑战](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency)

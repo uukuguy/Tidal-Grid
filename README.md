@@ -4,6 +4,7 @@
 
 <p align="center">
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en">Play in your browser</a></strong>　/　
+  <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment">Field calls</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency">Open emergency challenges</a>　/　
   <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html">Download the offline HTML</a>
 </p>
@@ -16,36 +17,63 @@ Coordinate all eight regions from System Dispatch or run one regional grid. Time
 
 **Public Beta 01** · Single player · English and Simplified Chinese · Synthetic training data · No account required
 
-[![System Dispatch across all eight regions. Bright paths mark priority corridors.](docs/images/national-en.webp)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+[![System Dispatch across all eight regions. Bright paths mark priority corridors.](docs/images/first-watch-en.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
 Use **EN** or **中文** in the top bar or an open dialog to switch languages. The map, charts and mission brief change together. Your browser remembers the choice. The **GitHub** icon opens [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-Grid) in a new tab.
 
 ## Start a shift
 
-A new profile opens **Regional Relief** at System Dispatch, paused at 19:30:00. A returning player resumes the last shift. The control deck is below the map. The panel on the right shows the selected device, measurements and alarms.
+A new profile starts **Regional Relief** at System Dispatch, paused at 19:30:00. Find live coaching and the control deck below the map. The right panel shows measurements, devices and alarms. One shift is one run. Returning players resume their latest shift and can open **Display and help → Handbook → Your first shift** to start the guided opening separately.
 
 | To do this | Use these controls |
 | --- | --- |
 | Inspect a region from System Dispatch | Click its name on the map or use **Regions**. Your assignment and clock stay with you. |
 | Take a Regional Dispatch assignment | Open **Training → Desk missions**, choose a region and pick a mission. **Standalone** runs that region alone. **Interconnected** runs the 50,000-bus system with your authority limited to that region. |
 | Compare options | Pause and select devices, or drag between controllable plants to propose a balanced output transfer. Stage up to four orders in each of plans **A** and **B**. Preview up to 30 seconds before issuing orders individually. Scheduled surprises stay hidden. |
+| Read the grid and decide | Open [**Field calls**](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment) to compare supply, interchange and corridor margins before and after an incident. |
 | Work an incident | Open [**Emergencies**](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency). Read the budget, choose a seed, then select **Take over**. Opening the link alone keeps your shift intact. |
 
 ### How to win your first shift
 
-Open [**How to win · 3 stars**](docs/images/guide-en.webp) below the map to check your progress. In **Regional Relief** on Standard at the evening peak, **hold all three stars when the clock runs out**.
+The opening **Guided** shift lasts **2 minutes 30 seconds** of grid time. The clock pauses at the 19:30:30 trip. Select **How to win · 3 stars** under the map for the live checklist. Hold all three stars at handover to clear the shift.
 
 | Star | What counts in this shift |
 | --- | --- |
 | Respond in time | Acknowledge the first alarm within 60 seconds of its arrival. You also need an order that changes the grid to start the stability clock. |
-| Stability | Raise the combined measured output of Yungang units G1, G2 and G3 by at least **180 MW** from the start. Keep the magnitude of AC interchange at or below **340 MW**. After an effective order, hold those targets with full supply, live telemetry, no violations or control shortfalls and no pending orders for **30 continuous seconds**. An interruption resets that timer. |
-| Handover | Reach **8 minutes** with both earlier stars, no confirmed rule breaches, no unknown electrical states and at most **90 seconds** of cumulative risk. |
+| Stability | Raise the combined measured output of Yungang units G1, G2 and G3 by at least **180 MW** from the start. Keep the magnitude of AC interchange at or below **340 MW**. After an effective order, hold those targets with full supply, live telemetry, no violations or control shortfalls and no pending orders for **15 continuous seconds**. An interruption resets that timer. |
+| Handover | Stay on duty until **19:32:30** with both earlier stars, no confirmed rule breaches, no unknown electrical states and at most **120 seconds** of cumulative risk. |
 
 Ending early or missing a star leaves the mission uncleared. Your earned stars stay on record. Use **See why** to replay a missed condition or **Retry mission** to start a separate run.
+
+Training still offers the [full Standard shift](docs/images/guide-en.webp) with eight minutes on the clock, a 30-second continuous hold and a 90-second risk budget. Earlier saves keep their original rules.
 
 **Why did a three-star run score 98?** In this run of Nanyu’s **Beacon Down**, supply was interrupted for two seconds and fully restored by handover. Safety scored 98, compliance 100, restoration 100% and efficiency 98. The four scores measure performance independently. Stars decide the outcome. Open **How scoring works** to trace each deduction. A dash means the item was unscored. [Rules and formulas](docs/RULES.md)
 
 [![Three stars in Beacon Down with the safety deduction and first response time expanded](docs/images/scores-en.webp)](docs/images/clear-en.webp)
+
+### A coach that follows the shift
+
+The strip below the map changes as you acknowledge an alarm, issue an order, wait for the plant to ramp and hold the grid steady. **Only measured output reduces the shortfall.** Pause to inspect the grid. Drafting an order or running a study costs no simulation time.
+
+- **Try a decision.** Select **Watch for alarm**, acknowledge the highlighted report and enter Yungang. Compare headroom and response times. Enter a **new total output** for one plant, or split the change between several.
+- **Get another clue.** Pause on Guided for about 18 seconds and a second clue appears in the strip. Tap the message for an explanation. The coach stays quiet while you type or read the handbook. You choose the response, acknowledge alarms and issue every order.
+- **Look it up in place.** Select `?` or press `F1` for the [handbook](docs/images/handbook-en.jpg). Search 16 topics in either language. Try “ramp”, “risk”, “frequency” or “switching ticket”. Press `Esc` to return to a review with your ticket number intact.
+
+| Auto progression | What changes on the next shift |
+| --- | --- |
+| 0–2 distinct three-star clears | Guided gives step-by-step cues. After your first shift, try sharing output in Beichen, then restore service in Xinglan. |
+| 3 distinct three-star clears | [Standard](docs/images/promotion-en.jpg) leaves more decisions to you. Field calls introduce a second disturbance. |
+| 6 distinct clears, at least 3 on Standard or Expert | Expert adds a trip and a telemetry gap. Check alternative routes and allow time for recovery. |
+
+New seeds and branches of the same mission count once. With Auto and Adaptive, two unsuccessful handovers on the same mission and tier bring extra coaching until you clear it. **Rules and scoring stay fixed during a shift.** In **Display and help → Coaching & settings**, choose Auto or a fixed tier. Set prompts separately to Adaptive, Detailed or Off.
+
+### The same first alarm can lead to opposite decisions
+
+Open [Field calls](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment) and pick **Twin Lakes** in Beichen. Guided gives you one wave. On Standard and Expert, use the report to replay the same opening with a different follow-up. **After the same first order, one run can call for a cut while the next needs more generation.**
+
+[![Two plans in Beichen. A lowers peak loading but misses the interchange schedule. B meets both targets.](docs/images/judgment-plans-en.jpg)](docs/images/meter-study-en.jpg)
+
+This Guided run uses seed **0** and a **55 ± 9 MW** interchange schedule. Both plans start from the [same measured state](docs/images/meter-study-en.jpg). After 30 simulated seconds, A has the lower peak loading but interchange is still **122.3 MW**. B reaches **51.1 MW** with **11.8 MW** on the monitored interface. Both readings are in range. After issuing an order, check the receipt, time at risk and stability hold.
 
 ### Know the objectives before committing
 
@@ -64,7 +92,7 @@ In Snowfield’s **Whiteout** at the evening peak, two plants must increase outp
 
 ## Eight regions, eight different problems
 
-The Hanhai operating area has **93 desk missions** and **nine emergency challenges**. System Dispatch has three missions. Each region has three regional missions, five shared drills and three combined scenarios. Linhai Local Dispatch adds two switching exercises.
+The Hanhai operating area has **111 missions** across 93 desk missions, nine field calls and nine emergency challenges. System Dispatch has three missions. Each region has three regional missions, five shared drills and three combined scenarios. Linhai Local Dispatch adds two switching exercises.
 
 <p align="center">
   <a href="docs/images/regions/harbor-en.webp"><img width="160" src="docs/images/regions/harbor-en.webp" alt="Yungang · Port ring · 2,304 buses"></a>
@@ -183,6 +211,8 @@ In **Source hunt** the source can be an energized load bus deep in a feeder. Fol
 
 **Returning players** can continue at the [original trial address](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) in the same browser profile. The GitHub rename to `Tidal-Grid` leaves your saves in place. The full release is planned for `tidal-grid.vercel.app`. Browsers keep each site's data separate.
 
+An existing profile keeps its saved difficulty on upgrade. Select **Auto** in Training to progress with your clears. The browser remembers coaching preferences separately.
+
 Changing language leaves your active shift, drafts and notes intact. The hosted trial and the single file save shifts, stars, commands, replay history, camera position and drafts in your browser. Open **Archive** to return to earlier runs. Older shifts retain their scoring rules. Temporary source-finding traces last only for the open session.
 
 Before changing device, browser, domain or file location, use **Archive → Export backup**. Import the JSON with **Import backup** at the destination. Duplicate shift IDs keep the local copy. A score report is for review. Use a backup to restore progress. Backups include ticket numbers and reasons. Browser privacy settings can disable persistent storage.
@@ -239,7 +269,8 @@ Run `reproduce` after finishing a service shift. [Full verification](docs/VALIDA
 The discrete-event engine recomputes topology and quasi-static AC power flow after electrical changes. Breaker delays, ramp limits, simplified AGC, reactive limits, interrupted supply and missing measurements feed the replay and evaluation.
 
 - **11 synthetic models** span a 9-bus reference, a 180-bus local grid, eight regional grids and the interconnected system. [59 operating points](docs/validation/pandapower.json) were checked independently against pandapower. [PyPSA and HiGHS](docs/validation/plan.json) provide a separate planning example.
-- **102 missions** have [reference runs](docs/validation/courses.json). All **88 regional assignments** also have [interconnected runs](docs/validation/joint.json). These establish feasible paths for the recorded settings. Different seeds and custom events can change the outcome.
+- The original **102 missions** have [reference runs](docs/validation/courses.json). All **88 regional assignments** also have [interconnected runs](docs/validation/joint.json). These establish feasible paths for the recorded settings. Different seeds and custom events can change the outcome.
+- **Nine field calls** have [3,300 tested combinations](docs/validation/field-calls.json) across the three tiers. A test policy responds to visible evidence. Each run checks three stars, milestones and execution. These results establish feasibility. They do not estimate player win rates.
 - The public beta uses synthetic data and teaching rules. Frequency stability, transients, protection coordination and N−1 security remain unassessed. The million-bus experiment covers directory lookup only. There is no control path to a live grid. Real data and procedures require independent validation.
 
 ### Technical documentation

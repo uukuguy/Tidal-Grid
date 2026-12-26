@@ -1,0 +1,195 @@
+{
+  "method": "One representative seed per distinct opening, swing, follow-up (Standard and Expert) and extra-trip path and timing (Expert only). Checks the synthetic simulation with a deterministic test-only policy. These are not player win rates.",
+  "command": "node_modules/.bin/tsx scripts/judgment_check.ts --all",
+  "checks": [
+    "3 stars and all milestones reached",
+    "0 lost milestones",
+    "coverage 1",
+    "all orders executed",
+    "no confirmed violations"
+  ],
+  "total": 3300,
+  "passed": 3300,
+  "models": {
+    "harbor": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 25,
+        "maxOrders": 3
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 60,
+        "maxOrders": 5
+      },
+      "expert": {
+        "runs": 504,
+        "passed": 504,
+        "maxExposureSeconds": 91,
+        "maxOrders": 7
+      }
+    },
+    "union": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 15,
+        "maxOrders": 2
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 50,
+        "maxOrders": 4
+      },
+      "expert": {
+        "runs": 336,
+        "passed": 336,
+        "maxExposureSeconds": 50,
+        "maxOrders": 6
+      }
+    },
+    "isles": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 15,
+        "maxOrders": 2
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 45,
+        "maxOrders": 4
+      },
+      "expert": {
+        "runs": 336,
+        "passed": 336,
+        "maxExposureSeconds": 76,
+        "maxOrders": 6
+      }
+    },
+    "valley": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 20,
+        "maxOrders": 1
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 50,
+        "maxOrders": 4
+      },
+      "expert": {
+        "runs": 336,
+        "passed": 336,
+        "maxExposureSeconds": 50,
+        "maxOrders": 6
+      }
+    },
+    "plains": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 25,
+        "maxOrders": 2
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 50,
+        "maxOrders": 3
+      },
+      "expert": {
+        "runs": 336,
+        "passed": 336,
+        "maxExposureSeconds": 50,
+        "maxOrders": 5
+      }
+    },
+    "metro": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 15,
+        "maxOrders": 3
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 40,
+        "maxOrders": 5
+      },
+      "expert": {
+        "runs": 336,
+        "passed": 336,
+        "maxExposureSeconds": 40,
+        "maxOrders": 7
+      }
+    },
+    "works": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 25,
+        "maxOrders": 3
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 50,
+        "maxOrders": 4
+      },
+      "expert": {
+        "runs": 336,
+        "passed": 336,
+        "maxExposureSeconds": 81,
+        "maxOrders": 6
+      }
+    },
+    "ridge": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 35,
+        "maxOrders": 1
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 60,
+        "maxOrders": 2
+      },
+      "expert": {
+        "runs": 336,
+        "passed": 336,
+        "maxExposureSeconds": 91,
+        "maxOrders": 4
+      }
+    },
+    "flex": {
+      "guided": {
+        "runs": 4,
+        "passed": 4,
+        "maxExposureSeconds": 20,
+        "maxOrders": 1
+      },
+      "standard": {
+        "runs": 8,
+        "passed": 8,
+        "maxExposureSeconds": 40,
+        "maxOrders": 3
+      },
+      "expert": {
+        "runs": 336,
+        "passed": 336,
+        "maxExposureSeconds": 40,
+        "maxOrders": 5
+      }
+    }
+  }
+}

@@ -4,6 +4,26 @@
 
 本记录使用合成输入。数据文件保留每次试验的对象、条件、统计量或逐项结果。命令在仓库根目录执行，输出放入 `var/`，便于与已提交样例比较。时延、墙钟和命令 ID 不要求逐位相同。
 
+## 主动带教和临场研判
+
+2026-12-26，使用 Chromium 和 Firefox 完成主动带教连续游玩。Firefox 直接打开本地文件。静态站从公开提交 `9918b79` 单独导出并重新安装依赖构建，结果与验收目录的 42 个文件逐字节相同。传输量见[本地实测](validation/hosted-field-calls.json)。
+
+- [研判矩阵](validation/field-calls.json)覆盖经营区与八区的 9 项新任务。每项跟班 4 种首警与负荷组合，标准 8 种含后续扰动的组合。极限再与候选线路和 21 个时刻组合。合计 36 + 72 + 3,192 = **3,300** 局。每局由测试策略读取当前证据，检查三星、所有阶段、完整电气覆盖、指令执行和已确认违规。统计采用每类组合的代表局号，不能推断真人通关率。
+- [手册回归](../tests/handbook.test.ts)检查 16 个主题的双语标题、步骤和提示，核对跨语言组合检索及全角输入。
+- [连续游玩](../scripts/coaching_test.py)从空白浏览器开始，检查暂停补充提示、静音和恢复、查手册保留操作票、首班交接、A/B 方案、两条路径复电和三关升档。同一首警和首令下，后续偏差分别为正和负。再让两次交班失败，检查同档带教加强，通关后自动收回。
+- [选关](../scripts/briefing_test.py)在两种语言下分别核对 93 项席位任务、9 个应急挑战和 9 个临场研判，复查 13 种布局。[总览与全网](../scripts/mobile_map_test.py)以 22 种尺寸分别检查带教可见和静音时控件的可点击区域。另用 [布局检查](../scripts/layout_test.py)覆盖各区域地图。
+- [旧档兼容](../scripts/upgrade_test.py)使用上一版站点构建，保留 4 个班次、历史成绩、分支、相机和方案 B，继续单步并重载。旧备份连续导入两次，再导出核对。静态站和单文件各自保存。
+
+```sh
+npm run build
+npm run build:vercel
+npm test
+node_modules/.bin/tsx scripts/judgment_check.ts --all
+.venv/bin/python scripts/coaching_test.py
+TRIAL_LANGUAGE=en .venv/bin/python scripts/briefing_test.py
+.venv/bin/python scripts/mobile_map_test.py
+```
+
 ## 任务判定与旧档验收
 
 2026-12-26 应用版本 `2083458` 通过 196 项自动化测试。增加安澜的[收支与分支核对](../tests/incidents.test.ts)和[外部交换越限检查](../tests/power.test.ts)后共通过 198 项。另以固定局号 9099 将 204 组可选任务与模型组合分别置于三种初始工况、三个难度，核对 1,836 份预览与 1,836 次实际开局的目标和星级条件。这里验证的是开局一致性。各难度通关可行性的验证范围见下方参考走查记录。
