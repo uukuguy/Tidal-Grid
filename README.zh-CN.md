@@ -1,11 +1,11 @@
 <p align="center"><a href="README.md">English</a>　·　<strong>简体中文</strong></p>
 
-<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh"><img width="100%" src="docs/images/cover-zh.webp" alt="潮境 · 电网调度模拟驾驶舱 · 首次公测试玩版。云港湾枢线于 19:30:45 跳闸。"></a>
+<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh"><img width="100%" src="docs/images/cover-zh.webp" alt="潮境 · 电网调度模拟驾驶舱 · 公测 02 · 试玩版。云港湾枢线于 19:30:45 跳闸。"></a>
 
 <p align="center">
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh">在线试玩</a></strong>　/　
-  <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment">临场研判</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=emergency">直达应急挑战</a>　/　
+  <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment">临场研判</a>　/　
   <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html">下载离线单页版</a>
 </p>
 
@@ -15,7 +15,9 @@
 
 坐上总调度席，协调八区之间的支援。也可以接手一个区域电网，从告警一路查到失电的母线。调度指令有执行回执。交班后可以回到下令的那一秒，试试另一种处置顺序。
 
-**首个公开测试版** · 单人演练 · 简体中文与英文 · 合成教学数据 · 无需注册
+**试玩版 v0.1.0-beta.2 · 风起值班台** · 单人演练 · 简体中文与英文 · 合成教学数据 · 无需注册
+
+[查看本版变化和旧档说明](docs/RELEASES.zh-CN.md) · [调度员名牌](docs/images/operators.jpg) · [实机版本说明](docs/images/release.jpg)
 
 [![瀚海互联经营区总览，八区的送受电方向与重点通道](docs/images/first-watch.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
 
@@ -30,8 +32,8 @@
 | 在总调度席查看某个区域 | 点地图上的区域名称，或从 **选择区域** 进入。可以查交换功率、站点和馈线，本班任务与时钟保持不变。 |
 | 接手区域任务 | 进入 **演练中心 → 席位任务**，选区域、选任务。**区域专项** 单独计算所选区域。**八区互联** 在 5 万母线模型中联算，操作权限限定在本区，可以查看操作对其他七区的影响。 |
 | 比较两个处置方案 | 暂停后从地图选设备，也可把一座可调电厂拖到另一座，拟定等量出力转移。A、B 两案各能排四条指令，最多推演 30 秒，核对后逐条签发。推演不会提前揭示未来故障。 |
-| 根据量测自己找策略 | 选择[**临场研判**](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment)，对照故障前后的供电、交换和通道余量。 |
 | 直接处理险情 | 进入 [**应急挑战**](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=emergency)，查看风险和用令限制，选择难度、局号，再点 **接管现场**。只打开链接可随时返回原局。 |
+| 根据量测自己找策略 | 选择[**临场研判**](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment)，对照故障前后的供电、交换和通道余量。 |
 
 ### 第一关怎样通关
 
@@ -68,6 +70,17 @@
 
 同一道题换局号或开分支，成长进度只算一次。自动难度配合「随进度」时，同题同档连续两次到时未通关，会暂时加强带教，通关后恢复。**不会中途改规则或扣星**。可在「显示与帮助 → 带教与设置」切换自动或固定难度，也可以单独选详细带教、随进度或静音。
 
+### 先应急，再研判
+
+**应急挑战**练现场处置。接班时事故已经发生，先确认告警，查清受影响的用户和通道，再在用令、风险和时间限制内守住本关目标。**临场研判**多一道判断。即使供电恢复，还得同时满足**交换计划带和线路或断面限值**。跟班先练一轮，标准和极限会再来一轮变化。
+
+| [雪原 · 极夜山口](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=emergency) | [云港 · 潮位之间](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment) |
+| --- | --- |
+| [![暴雪中接管山口故障，告警标在受影响设备上](docs/images/blizzard.jpg)](docs/images/blizzard.jpg) | [![拂晓的云港，研判牌同时显示交换计划和线路限值](docs/images/dawn.jpg)](docs/images/dawn.jpg) |
+| 17:48:45 · 核对覆冰线路和首警 | 05:38:30 · 对照两项量测，先推演再下令 |
+
+9 个应急现场和 9 个研判现场都有各自的时刻与天气。沙盘不提前标出下一次故障。按 **F1** 可关闭动态潮流与环境动效。
+
 ### 同一声告警，两种相反的决定
 
 打开[临场研判](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment)，选择北辰「双湖潮差」。跟班先练一轮，标准及以上在报告里可以保留首警、换掉后续。**相同首令在一局需要随后减发，在另一局却要继续增发。**
@@ -93,7 +106,7 @@
 
 ## 总调度席与八区，各有难题
 
-瀚海互联经营区共有 **111 项任务**，包含 93 项席位任务、9 个临场研判、9 个应急挑战。总调度席 3 项，每区 11 项，临海片区调度席另有 2 项。各区都有 **3 项本区专属、5 项八区共训、3 项综合处置**。
+瀚海互联经营区共有 **111 项任务**，包含 93 项席位任务、9 个应急挑战、9 个临场研判。总调度席 3 项，每区 11 项，临海片区调度席另有 2 项。各区都有 **3 项本区专属、5 项八区共训、3 项综合处置**。
 
 <p align="center">
   <a href="docs/images/regions/harbor-zh.webp"><img width="160" src="docs/images/regions/harbor-zh.webp" alt="云港 · 港城环网 · 2,304 条母线"></a>
@@ -133,18 +146,18 @@
 
 </details>
 
-[![九个应急挑战，当前选中雪原区域调度席的极夜山口](docs/images/challenges.webp)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=emergency)
+[![九个应急挑战，当前选中雪原区域调度席的极夜山口](docs/images/blizzard-preview.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=emergency)
 
 ## 安澜用电 648 MW，只发了 574 MW，为什么没有掉频？
 
 [**看一页图解 · 故障前后 30 秒**](docs/Anlan-zh-CN.pdf)　/　[English PDF](docs/Anlan-en.pdf)
 
-**还要看联络站。** 安澜「铁水未冷」的 19:30:00 分支里，三台机组发出 574 MW，曲江联络站从外部受入约 78.446 MW。其中 74 MW 补足本区用电，4.446 MW 补偿网损。点顶部的 [**交流潮流收敛**](docs/images/boundary.webp) 可核对外部交换和限额。正值为受入，负值为送出。
+**还要看联络站。** 安澜「铁水未冷」的 03:20:00 分支里，三台机组发出 574 MW，曲江联络站从外部受入约 78.446 MW。其中 74 MW 补足本区用电，4.446 MW 补偿网损。点顶部的 [**交流潮流收敛**](docs/images/boundary.webp) 可核对外部交换和限额。正值为受入，负值为送出。
 
 | 「铁水未冷」实机回放，单位 MW | 需求 | 失供 | 实际供电 | 本地发电 | 外部交换 | 网损 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [19:30:00 · 故障前](docs/images/balance.webp) | 648.000 | 0 | 648.000 | 574 | +78.446 | 4.446 |
-| [19:30:30 · 主变跳闸，接管现场](docs/images/transfer.webp) | 650.592 | 157.628 | 492.964 | 574 | −78.177 | 2.859 |
+| [03:20:00 · 故障前](docs/images/balance.webp) | 648.000 | 0 | 648.000 | 574 | +78.446 | 4.446 |
+| [03:20:30 · 主变跳闸，接管现场](docs/images/transfer.webp) | 650.592 | 157.628 | 492.964 | 574 | −78.177 | 2.859 |
 
 跳闸后，钢厂失去供电通道，剩余负荷用不完本地发电，曲江转为外送。**这时缺的是一条能把电送到钢厂的路径。** 比较两帧时都可用「本地发电 + 净受入 = 实际供电 + 网损」核对。
 
@@ -210,6 +223,10 @@
 
 ## 保存进度，换设备继续
 
+点击顶栏头像可沿用默认身份、选择六位调度员之一，或为各人分别起名。名字和头像只在这台设备的当前浏览器生效，与评分、权限和备份分开保存。
+
+点击 **试玩版** 查看版本号和更新说明。网页会自动检查更新，发现新版后由你决定何时载入。请等保存完成并暂停或交班，退出回放再更新。一直开着早期版本的玩家需要先手动刷新一次。
+
 **老玩家无需迁移存档。** GitHub 仓库更名为 `Tidal-Grid` 后，用原来的浏览器和用户配置打开[原试玩地址](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)即可继续。正式版计划使用 `tidal-grid.vercel.app`，浏览器会分别保存两个站点的数据。
 
 已有存档首次升级会保留原来的难度。想按成绩自动成长，可在演练中心选择 **自动**。同一浏览器的带教偏好单独保存。
@@ -220,7 +237,7 @@
 
 ## 在本机运行
 
-[离线单页试玩版](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) 约 24.9 MB，包含仿真内核、地形、字体和合成数据。保存完整文件后，用现代桌面浏览器打开即可离线练习。
+[离线单页试玩版](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) 约 25.5 MB，包含仿真内核、地形、字体和合成数据。保存完整文件后，用现代桌面浏览器打开即可离线练习。
 
 从源码构建使用 **Node.js 24**，保留开发依赖。美术成品已随仓库提供。
 

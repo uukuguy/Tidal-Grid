@@ -1,11 +1,11 @@
 <p align="center"><strong>English</strong>　·　<a href="README.zh-CN.md">简体中文</a></p>
 
-<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en"><img width="100%" src="docs/images/cover-en.webp" alt="Tidal Grid · Public Beta 01. A line trips in Yungang at 19:30:45."></a>
+<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en"><img width="100%" src="docs/images/cover-en.webp" alt="Tidal Grid · Public Beta 02. A line trips in Yungang at 19:30:45."></a>
 
 <p align="center">
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en">Play in your browser</a></strong>　/　
-  <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment">Field calls</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency">Open emergency challenges</a>　/　
+  <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment">Field calls</a>　/　
   <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html">Download the offline HTML</a>
 </p>
 
@@ -15,7 +15,9 @@ At 19:30:45, both breakers on Yungang’s Bay–Hub line trip. Two other lines a
 
 Coordinate all eight regions from System Dispatch or run one regional grid. Time keeps moving between orders. Replay a switching decision down to the second. A shift is one playthrough, from taking the desk to handing it over or ending early.
 
-**Public Beta 01** · Single player · English and Simplified Chinese · Synthetic training data · No account required
+**Trial v0.1.0-beta.2 · A change in the weather** · Single player · English and Simplified Chinese · Synthetic training data · No account required
+
+[Release notes and saved games](docs/RELEASES.md) · [Meet the dispatchers](docs/images/operators-en.jpg) · [In-game release notes](docs/images/release-en.jpg)
 
 [![System Dispatch across all eight regions. Bright paths mark priority corridors.](docs/images/first-watch-en.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
@@ -30,8 +32,8 @@ A new profile starts **Regional Relief** at System Dispatch, paused at 19:30:00.
 | Inspect a region from System Dispatch | Click its name on the map or use **Regions**. Your assignment and clock stay with you. |
 | Take a Regional Dispatch assignment | Open **Training → Desk missions**, choose a region and pick a mission. **Standalone** runs that region alone. **Interconnected** runs the 50,000-bus system with your authority limited to that region. |
 | Compare options | Pause and select devices, or drag between controllable plants to propose a balanced output transfer. Stage up to four orders in each of plans **A** and **B**. Preview up to 30 seconds before issuing orders individually. Scheduled surprises stay hidden. |
-| Read the grid and decide | Open [**Field calls**](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment) to compare supply, interchange and corridor margins before and after an incident. |
 | Work an incident | Open [**Emergencies**](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency). Read the budget, choose a seed, then select **Take over**. Opening the link alone keeps your shift intact. |
+| Read the grid and decide | Open [**Field calls**](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment) to compare supply, interchange and corridor margins before and after an incident. |
 
 ### How to win your first shift
 
@@ -68,6 +70,17 @@ The strip below the map changes as you acknowledge an alarm, issue an order, wai
 
 New seeds and branches of the same mission count once. With Auto and Adaptive, two unsuccessful handovers on the same mission and tier bring extra coaching until you clear it. **Rules and scoring stay fixed during a shift.** In **Display and help → Coaching & settings**, choose Auto or a fixed tier. Set prompts separately to Adaptive, Detailed or Off.
 
+### Start with an emergency, then try a field call
+
+**Emergencies** start at the first incident. Acknowledge the alarm, find the affected customers and corridors, and meet the mission goal within the order, risk and time limits. **Field calls** add a decision. Even after restoring service, keep **interchange inside its target band and the line or corridor within its limit**. Guided offers one wave. Standard and Expert add a second disturbance.
+
+| [Snowfield · Polar Night Pass](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency) | [Yungang · Between Tides](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment) |
+| --- | --- |
+| [![Blizzard at the pass, with an alarm on the affected equipment](docs/images/blizzard-en.jpg)](docs/images/blizzard-en.jpg) | [![Interchange and line readings on the map at dawn](docs/images/dawn-en.jpg)](docs/images/dawn-en.jpg) |
+| 17:48:45 · Check the iced line and first alarm | 05:38:30 · Study both readings before committing |
+
+Each of the nine emergencies and nine field calls has its own time and weather. Markers appear only for reported events. Press **F1** to turn off flow and scenery animations.
+
 ### The same first alarm can lead to opposite decisions
 
 Open [Field calls](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment) and pick **Twin Lakes** in Beichen. Guided gives you one wave. On Standard and Expert, use the report to replay the same opening with a different follow-up. **After the same first order, one run can call for a cut while the next needs more generation.**
@@ -93,7 +106,7 @@ In Snowfield’s **Whiteout** at the evening peak, two plants must increase outp
 
 ## Eight regions, eight different problems
 
-The Hanhai operating area has **111 missions** across 93 desk missions, nine field calls and nine emergency challenges. System Dispatch has three missions. Each region has three regional missions, five shared drills and three combined scenarios. Linhai Local Dispatch adds two switching exercises.
+The Hanhai operating area has **111 missions** across 93 desk missions, nine emergencies and nine advanced field calls. System Dispatch has three missions. Each region has three regional missions, five shared drills and three combined scenarios. Linhai Local Dispatch adds two switching exercises.
 
 <p align="center">
   <a href="docs/images/regions/harbor-en.webp"><img width="160" src="docs/images/regions/harbor-en.webp" alt="Yungang · Port ring · 2,304 buses"></a>
@@ -133,18 +146,18 @@ The five shared themes are peak balancing, reserve replacement, two-ended restor
 
 </details>
 
-[![Nine illustrated emergencies with the Snowfield mountain pass selected](docs/images/challenges-en.webp)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency)
+[![Nine illustrated emergencies with the Snowfield mountain pass selected](docs/images/blizzard-preview-en.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency)
 
 ## Why can Anlan serve 648 MW with 574 MW of generation?
 
 [**One-page guide · 30 seconds in Anlan**](docs/Anlan-en.pdf)　/　[中文图解](docs/Anlan-zh-CN.pdf)
 
-**Check the tie.** At 19:30:00 in **Molten Steel**, Anlan’s three units produce 574 MW. Qujiang Tie imports about 78.446 MW. That covers the remaining 74 MW of demand plus 4.446 MW of losses. Open [**AC converged**](docs/images/boundary-en.webp) in the top bar for interchange and limits. Positive values mean imports and negative values mean exports.
+**Check the tie.** At 03:20:00 in **Molten Steel**, Anlan’s three units produce 574 MW. Qujiang Tie imports about 78.446 MW. That covers the remaining 74 MW of demand plus 4.446 MW of losses. Open [**AC converged**](docs/images/boundary-en.webp) in the top bar for interchange and limits. Positive values mean imports and negative values mean exports.
 
 | Molten Steel replay, MW | Demand | Unserved | Served | Local generation | Net imports | Losses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [19:30:00 · Before the fault](docs/images/balance-en.webp) | 648.000 | 0 | 648.000 | 574 | +78.446 | 4.446 |
-| [19:30:30 · Transformer trips, player takes over](docs/images/transfer-en.webp) | 650.592 | 157.628 | 492.964 | 574 | −78.177 | 2.859 |
+| [03:20:00 · Before the fault](docs/images/balance-en.webp) | 648.000 | 0 | 648.000 | 574 | +78.446 | 4.446 |
+| [03:20:30 · Transformer trips, player takes over](docs/images/transfer-en.webp) | 650.592 | 157.628 | 492.964 | 574 | −78.177 | 2.859 |
 
 The trip isolates the steelworks. The remaining load draws less than local plants produce, so Qujiang starts exporting. **Restoring a path to the steelworks is now critical.** In both frames, local generation + net imports = served load + losses.
 
@@ -210,6 +223,10 @@ In **Source hunt** the source can be an energized load bus deep in a feeder. Fol
 
 ## Keep your progress
 
+Open the portrait menu to keep the default identity, choose one of six dispatchers or give each a name. Names and portraits stay in this browser, separate from permissions, scores and shift backups.
+
+Select the **Trial** badge for release notes. The web edition checks for updates automatically. You choose when to reload, after saving, pausing or handing over, and leaving replay. A tab that still has a pre-Beta 02 build needs one manual refresh first.
+
 **Returning players** can continue at the [original trial address](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) in the same browser profile. The GitHub rename to `Tidal-Grid` leaves your saves in place. The full release is planned for `tidal-grid.vercel.app`. Browsers keep each site's data separate.
 
 An existing profile keeps its saved difficulty on upgrade. Select **Auto** in Training to progress with your clears. The browser remembers coaching preferences separately.
@@ -220,7 +237,7 @@ Before changing device, browser, domain or file location, use **Archive → Expo
 
 ## Run locally
 
-The [offline edition](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) is one 24.9 MB HTML file. Save it and open it in a modern desktop browser. It includes the solver, terrain, fonts and synthetic data.
+The [offline edition](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) is one 25.5 MB HTML file. Save it and open it in a modern desktop browser. It includes the solver, terrain, fonts and synthetic data.
 
 For source builds, use **Node.js 24** with development dependencies installed. Production art is checked in.
 
