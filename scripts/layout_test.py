@@ -49,6 +49,7 @@ with sync_playwright() as pw:
 
     def select(model):
         btn("演练中心")
+        btn("标准")
         if model == "union":
             page.locator(".nationalRoute").click()
         else:
