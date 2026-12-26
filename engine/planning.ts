@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import { CommandSchema } from './commands'
+import { dispatchMeters } from './judgment'
+import { withinOperatingLimits } from './objective'
 import type { Episode, Frame } from './episode'
 
 // A decision board holds alternative dispatch sequences, never a reference
@@ -58,6 +60,15 @@ export function study(ep: Episode, input: z.infer<typeof StudySchema>) {
   }
   advance(until)
   const end = temp.current.m
+  // Measure the same two contractual constraints against the real opening
+  // meters, never against the first frame of this short study. Count only
+  // additional exposure in the frozen-input horizon. It is not a grade.
+  const { rubric } = ep.scenario
+  const contract =
+    rubric?.kind === 'incident' && rubric.metric === 'schedule' && ep.scenario.source === '合成应急挑战'
+      ? dispatchMeters(rubric, ep.frames[0].m)
+      : undefined
+  let exposure = 0
   let energy = 0,
     thermal = 0,
     unknown = false,
@@ -69,6 +80,10 @@ export function study(ep: Episode, input: z.infer<typeof StudySchema>) {
   for (const [j, frame] of temp.frames.entries()) {
     const duration = (temp.frames[j + 1]?.s.t ?? until) - frame.s.t
     const a = point(frame)
+    if (contract) {
+      const { inBand, inLimit } = contract.read(frame.m)
+      if (!inBand || !inLimit || !withinOperatingLimits(frame)) exposure += duration
+    }
     if (trace.at(-1)?.t === a.t) trace.pop()
     trace.push(a)
     unknown ||= a.unserved == null
@@ -83,6 +98,7 @@ export function study(ep: Episode, input: z.infer<typeof StudySchema>) {
     stages,
     trace,
     end: point(temp.current),
+    dispatch: contract ? { ...contract.read(end), exposure } : undefined,
     exposure: { energy: unknown ? null : energy, thermal, peak: worst, unserved: unknown ? null : dead },
     // The map needs only the same public backbone measurements as Live.
     edges: Object.fromEntries([

@@ -1,0 +1,322 @@
+[
+  {
+    "model": "harbor",
+    "title": "潮位之间",
+    "tag": "港区负荷",
+    "level": 3,
+    "brief": "泊位换班，岸电曲线偏离了计划。港区有两条供电路径，哪一条还留有余量？交班前，让外部交换和最重线路同时回到约定范围。",
+    "tolerance": 11,
+    "guard": "peak",
+    "ceiling": 93,
+    "orders": 6,
+    "riskSeconds": 68,
+    "openings": [
+      {
+        "target": "G3",
+        "cap": 0.27,
+        "load": 1
+      },
+      {
+        "target": "L24",
+        "load": 0.92
+      }
+    ],
+    "turns": [
+      {
+        "target": "G2",
+        "cap": 0.68,
+        "load": 0.817
+      },
+      {
+        "target": "G1",
+        "cap": 0.76,
+        "load": 1.002
+      }
+    ]
+  },
+  {
+    "model": "union",
+    "title": "东岸回声",
+    "tag": "跨区协同",
+    "level": 5,
+    "brief": "多区同时换班，云港交流受入偏离计划。你能调度跨区通道和云港电源。沿经营区地图进入云港，核对两道断面，留意一处减压是否把压力转给了另一处。",
+    "meter": "EAST",
+    "tolerance": 55,
+    "guard": "WEST",
+    "ceiling": 1180,
+    "orders": 7,
+    "riskSeconds": 76,
+    "openings": [
+      {
+        "target": "D10",
+        "load": 1
+      },
+      {
+        "target": "G1",
+        "cap": 0.54,
+        "load": 0.9
+      }
+    ],
+    "turns": [
+      {
+        "target": "G3",
+        "cap": 0.48,
+        "load": 1.025
+      },
+      {
+        "target": "G2",
+        "cap": 0.8,
+        "load": 0.95
+      }
+    ]
+  },
+  {
+    "model": "isles",
+    "title": "隔海的灯",
+    "tag": "海缆转供",
+    "level": 4,
+    "brief": "夜航客轮将靠岸，离岛的诊疗室还在接诊。供电路径和海风都可能改变。先看实际失供，再看海缆负载与外部交换能否同时守住。",
+    "tolerance": 12,
+    "guard": "peak",
+    "ceiling": 96,
+    "orders": 6,
+    "riskSeconds": 62,
+    "openings": [
+      {
+        "target": "L107",
+        "load": 0.925
+      },
+      {
+        "target": "G2",
+        "cap": 0.66,
+        "load": 1.003
+      }
+    ],
+    "turns": [
+      {
+        "target": "G3",
+        "cap": 0.6,
+        "load": 0.825
+      },
+      {
+        "target": "G1",
+        "cap": 0.6,
+        "load": 1.019
+      }
+    ]
+  },
+  {
+    "model": "valley",
+    "title": "峡江分水",
+    "tag": "梯级送出",
+    "level": 3,
+    "brief": "江面起雾，沿岸工厂改变了用电节奏。上游几座水电站共用送出断面，江湾电源在另一侧。还清交换偏差时，也要给梯级送出留足余量。",
+    "tolerance": 10,
+    "guard": "RIVER",
+    "ceiling": 415,
+    "orders": 5,
+    "riskSeconds": 54,
+    "openings": [
+      {
+        "target": "G1",
+        "cap": 0.64,
+        "load": 1.035
+      },
+      {
+        "target": "G3",
+        "cap": 0.8,
+        "load": 0.89
+      }
+    ],
+    "turns": [
+      {
+        "target": "G2",
+        "cap": 0.67,
+        "load": 0.81
+      },
+      {
+        "target": "G4",
+        "cap": 0.85,
+        "load": 1.04
+      }
+    ]
+  },
+  {
+    "model": "plains",
+    "title": "风过沙脊",
+    "tag": "风光互补",
+    "level": 3,
+    "brief": "沙墙掠过风场，出力与订单开始错位。风光电源共用一组汇集线。找出能承担变化的一侧，守住汇集断面与交换计划。",
+    "tolerance": 9,
+    "guard": "WIND",
+    "ceiling": 205,
+    "orders": 5,
+    "riskSeconds": 67,
+    "openings": [
+      {
+        "target": "G3",
+        "cap": 0.36,
+        "load": 1.04
+      },
+      {
+        "target": "G6",
+        "cap": 0.59,
+        "load": 0.89
+      }
+    ],
+    "turns": [
+      {
+        "target": "G4",
+        "cap": 0.5,
+        "load": 0.815
+      },
+      {
+        "target": "G1",
+        "cap": 0.49,
+        "load": 1.066
+      }
+    ]
+  },
+  {
+    "model": "metro",
+    "title": "深夜末班车",
+    "tag": "城区环供",
+    "level": 4,
+    "brief": "地铁收车前，核心区传来异常回报。环网上两条备用路径承压不同。核对城区供电和负载变化，别让恢复供电后的交换功率跑出计划。",
+    "tolerance": 10,
+    "guard": "peak",
+    "ceiling": 84,
+    "orders": 6,
+    "riskSeconds": 55,
+    "openings": [
+      {
+        "target": "T414",
+        "load": 0.915
+      },
+      {
+        "target": "G1",
+        "cap": 0.36,
+        "load": 1.02
+      }
+    ],
+    "turns": [
+      {
+        "target": "G2",
+        "cap": 0.77,
+        "load": 0.81
+      },
+      {
+        "target": "G3",
+        "cap": 0.72,
+        "load": 1.055
+      }
+    ]
+  },
+  {
+    "model": "works",
+    "title": "炉火两侧",
+    "tag": "工业保供",
+    "level": 4,
+    "brief": "钢厂和精密制造园同时换线。负荷中断和生产减载都会改变联络站功率，但两者的处置顺序不同。注意复电后的最重线路。",
+    "tolerance": 10,
+    "guard": "peak",
+    "ceiling": 91,
+    "orders": 6,
+    "riskSeconds": 60,
+    "openings": [
+      {
+        "target": "T117",
+        "load": 0.925
+      },
+      {
+        "target": "G3",
+        "cap": 0.31,
+        "load": 1.02
+      }
+    ],
+    "turns": [
+      {
+        "target": "G1",
+        "cap": 0.76,
+        "load": 0.815
+      },
+      {
+        "target": "G2",
+        "cap": 0.676,
+        "load": 1.048
+      }
+    ]
+  },
+  {
+    "model": "ridge",
+    "title": "雪线回流",
+    "tag": "越岭外送",
+    "level": 4,
+    "brief": "冷锋越过山口，外送区的白昼电源逐渐退场。这里平时就向外送电。先辨认交换功率的正负，再检查雪线以南的通道压力。",
+    "tolerance": 12,
+    "guard": "peak",
+    "ceiling": 88,
+    "orders": 6,
+    "riskSeconds": 62,
+    "openings": [
+      {
+        "target": "G1",
+        "cap": 0.56,
+        "load": 1.019
+      },
+      {
+        "target": "G3",
+        "cap": 0.69,
+        "load": 0.895
+      }
+    ],
+    "turns": [
+      {
+        "target": "G2",
+        "cap": 0.78,
+        "load": 0.806
+      },
+      {
+        "target": "G2",
+        "cap": 0.73,
+        "load": 1.028
+      }
+    ]
+  },
+  {
+    "model": "flex",
+    "title": "双湖潮差",
+    "tag": "调峰分配",
+    "level": 3,
+    "brief": "两座城市的晚峰错开了。同样多的调峰出力，走不同路径时对断面的影响不同。检查双湖两侧的实送功率，再决定如何分配。",
+    "tolerance": 9,
+    "guard": "FLEX",
+    "ceiling": 68,
+    "orders": 5,
+    "riskSeconds": 55,
+    "openings": [
+      {
+        "target": "G2",
+        "cap": 0.4,
+        "load": 1.015
+      },
+      {
+        "target": "G4",
+        "cap": 0.52,
+        "load": 0.895
+      }
+    ],
+    "turns": [
+      {
+        "target": "G3",
+        "cap": 0.49,
+        "load": 0.795
+      },
+      {
+        "target": "G5",
+        "cap": 0.49,
+        "load": 1.068
+      }
+    ]
+  }
+]

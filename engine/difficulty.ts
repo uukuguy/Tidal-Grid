@@ -9,7 +9,10 @@ export const tierNames: Record<Tier, string> = { guided: '跟班', standard: '�
 
 // These limits are frozen into the scenario. Only difficulty metadata may be
 // shown at the start. In particular a trip site and its time remain private.
-export function difficulty(course: Pick<Course, 'id' | 'level' | 'challenge'>, tier: Tier = 'standard') {
+export function difficulty(
+  course: Pick<Course, 'id' | 'level' | 'challenge'> & Partial<Pick<Course, 'kind'>>,
+  tier: Tier = 'standard'
+) {
   const { guided, standard, expert, version } = settings
   const base = course.challenge
   const idx = course.level - 1
@@ -24,7 +27,9 @@ export function difficulty(course: Pick<Course, 'id' | 'level' | 'challenge'>, t
       : undefined
   const riskSeconds = base
     ? high
-      ? ((expert.riskSeconds as Record<string, number>)[course.id] ?? base.riskSeconds)
+      ? course.kind === '研判'
+        ? base.riskSeconds + expert.tripSeconds[idx] + 5
+        : ((expert.riskSeconds as Record<string, number>)[course.id] ?? base.riskSeconds)
       : Math.round(base.riskSeconds * (low ? guided.riskScale : 1))
     : settings.dutyRiskSeconds[tier] + ((settings.dutyExtraSeconds as Record<string, number>)[course.id] ?? 0)
   const response = high ? expert.response[idx] : low ? guided.response : standard.response
@@ -42,6 +47,10 @@ export function difficulty(course: Pick<Course, 'id' | 'level' | 'challenge'>, t
 export type Difficulty = ReturnType<typeof difficulty>
 
 export const secondBlock = 'practice-second'
+export function secondaryDraw(seed: number, count: number) {
+  const state = { state: (seed ^ 0x13ac43) >>> 0 }
+  return { index: Math.floor(draw(state) * count), jitter: Math.floor(draw(state) * 21) }
+}
 export function secondaryFault(
   grid: Grid,
   desk: Authority,
@@ -94,14 +103,11 @@ export function secondaryFault(
       (id) => grid.edge(id)?.kind === 'line' && !avoid.has(id) && canDispatch(desk, id) && interconnected(id)
     )
   if (!viable.length) throw Error('本工况无可用的附加故障通道')
-  const state = { state: (seed ^ 0x13ac43) >>> 0 }
-  const line = viable[Math.floor(draw(state) * viable.length)]
+  const { index, jitter } = secondaryDraw(seed, viable.length)
+  const line = viable[index]
   const idx = course.level - 1
   const first = events.length ? Math.min(...events.map((e) => e.at)) : 30
-  const at = Math.min(
-    first + 45 + Math.floor(draw(state) * 21),
-    course.duration - config.hold[idx] - config.tripSeconds[idx] - 30
-  )
+  const at = Math.min(first + 45 + jitter, course.duration - config.hold[idx] - config.tripSeconds[idx] - 30)
   const release = at + config.tripSeconds[idx]
   const avoidMeters = new Set(events.filter((e) => e.type === 'telemetry').map((e) => e.target))
   const edge = grid.edge(line)!

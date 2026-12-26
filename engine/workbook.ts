@@ -4,6 +4,7 @@ import legacy from '../data/courses.json'
 import drills from '../data/province-training.json'
 import specials from '../data/regional-missions.json'
 import combined from '../data/combined-missions.json'
+import { judgments, type DispatchRule } from './judgment'
 import incidents from '../data/incidents.json'
 
 // Published metadata and private scenario details are kept separate. Goals
@@ -25,6 +26,7 @@ const incidentLimits = z.object({
 })
 export type IncidentLimits = z.infer<typeof incidentLimits>
 export type Rubric =
+  | DispatchRule
   | ({ kind: 'incident' } & IncidentLimits)
   | { kind: 'transfer'; tie: string; line: string }
   | { kind: 'restore'; line: string }
@@ -198,6 +200,45 @@ export const lessons: Sheet[] = [
       tag: label,
       rubric: { kind: 'regional', label, requirements, followUp: true },
     })),
+  ...judgments.map(
+    ({
+      model,
+      title,
+      level,
+      tag,
+      brief,
+      tolerance: limit,
+      meter,
+      guard,
+      ceiling,
+      orders,
+      riskSeconds,
+    }): Sheet => ({
+      id: 'dispatch-' + model,
+      model,
+      title,
+      level,
+      tag,
+      brief,
+      kind: '研判',
+      area: model === 'union' ? '总调度席' : '区域调度席',
+      duration: 250,
+      events: [],
+      goal: model === 'union' ? '守住云港交流受入计划和西电东送断面' : '守住外部交换计划和通道余量',
+      hint: '先查失供，再核对功率偏差与通道余量。推演两套方案，比较生效时间和风险累计。',
+      rubric: {
+        kind: 'incident',
+        metric: 'schedule',
+        limit,
+        meter,
+        guard,
+        ceiling,
+        orders,
+        riskSeconds,
+        followUp: true,
+      },
+    })
+  ),
   ...emergency
     .array()
     .parse(incidents)

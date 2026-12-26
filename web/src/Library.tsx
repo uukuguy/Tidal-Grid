@@ -112,7 +112,7 @@ const symbols: Record<string, typeof Earth> = {
 export function deskCourses(courses: Course[], desk: string) {
   return courses.filter(
     (c) =>
-      c.kind !== '挑战' &&
+      !c.challenge &&
       (desk === 'lab'
         ? c.models.includes('lab') && ['sequence', 'section', 'load', 'outage'].includes(c.id)
         : c.model === desk)
@@ -139,7 +139,7 @@ export function Library(p: DialogProps) {
     regional = lab || county,
     head = desk === 'union'
   const m = catalog.models.find((m) => m.id === desk)!
-  const directory = catalog.courses.filter((c) => c.kind !== '挑战')
+  const directory = catalog.courses.filter((c) => !c.challenge)
   const choices = deskCourses(directory, desk)
   const c = choices.find((k) => k.id === id) ?? choices[0]
   const canJoin = !head && !regional && c.models.includes('union')

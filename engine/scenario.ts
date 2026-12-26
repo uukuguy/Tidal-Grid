@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { Grid, demoGrid, draw, portfolio } from './model'
 import type { Authority } from './authority'
 import settings from '../data/config.json'
+import { drawJudgment, judgments } from './judgment'
 import { lessons } from './workbook'
 import samples from '../data/samples.json'
 import rules from '../data/rules.json'
@@ -128,7 +129,7 @@ export const courses = lessons.map(
     challenge:
       rubric?.kind === 'incident' ? { riskSeconds: rubric.riskSeconds, orders: rubric.orders } : undefined,
     models:
-      kind === '挑战'
+      kind === '挑战' || kind === '研判'
         ? [model]
         : model === 'union'
           ? ['union']
@@ -212,7 +213,7 @@ export function generate(opts: Create, director: Director = {}, grid = demoGrid(
       : (area?.name ?? grid.profile.short) +
         (lesson.model === 'county' || opts.model === 'county' ? '片区调度席' : '区域调度席'),
     desks: national
-      ? lesson.id === 'intertie' || lesson.id === 'alert-union'
+      ? lesson.id === 'intertie' || lesson.id === 'alert-union' || lesson.id === 'dispatch-union'
         ? ['N', 'A0']
         : lesson.id === 'northbound'
           ? ['N', 'A3']
@@ -263,6 +264,15 @@ export function generate(opts: Create, director: Director = {}, grid = demoGrid(
     source = '合成应急挑战'
     sample = lesson.id + '-' + (opts.tier === 'guided' ? 'guided' : choice + 1)
     probability = opts.tier === 'guided' ? 1 : 1 / lesson.alternatives.length
+  }
+  if (rubric?.kind === 'incident' && rubric.metric === 'schedule') {
+    const profile = judgments.find((p) => p.model === lesson.model)!
+    const dispatch = drawJudgment(profile, opts.seed, training.tier)
+    events = dispatch.events
+    rubric.followUp = training.tier !== 'guided'
+    source = '合成应急挑战'
+    sample = lesson.id
+    probability = dispatch.probability
   }
   const storm = lesson.id === 'storm'
   const weatherStation = area?.name ?? grid.model.areas[0]?.name ?? grid.profile.short

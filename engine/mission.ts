@@ -1,6 +1,8 @@
 import type { Episode, Frame } from './episode'
 import { difficulty, secondBlock } from './difficulty'
-import { objective } from './objective'
+import { dispatchLog } from './dispatchLog'
+import { dispatchMeters, turnBlock } from './judgment'
+import { objective, withinOperatingLimits } from './objective'
 import { checkpoints, stamp, type Stamp } from './checkpoints'
 
 // Practice milestones only consume the observations at or before the displayed version.
@@ -63,10 +65,13 @@ export function mission(ep: MissionInput, v = ep.s.v, violation?: Violation | bo
     dispatched: Stamp | undefined,
     stable: Stamp | undefined
   const incident = rubric?.kind === 'incident' ? rubric : undefined
+  const dispatch = incident?.metric === 'schedule' ? incident : undefined
+  const contract = dispatch && dispatchMeters(dispatch, ep.frames[0].m)
   // A combined lesson has its own follow-up. The optional expert line trip is
   // independent. Never send either event's time or location before it occurs.
-  const follow =
-    rubric?.kind === 'regional' && rubric.followUp
+  const follow = dispatch?.followUp
+    ? ep.scenario.events.find((e) => e.block === turnBlock)
+    : rubric?.kind === 'regional' && rubric.followUp
       ? ep.scenario.events.filter(
           (e) => e.block !== secondBlock && (e.type === 'trip' || e.type === 'derate')
         )[1]
@@ -197,16 +202,7 @@ export function mission(ep: MissionInput, v = ep.s.v, violation?: Violation | bo
       (!extraStart || secondaryLive) &&
       (!transfer || response) &&
       (!sequence || (ordered === 2 && line && !line.unavailable && line.positions.every(Boolean)))
-    const withinLimits =
-      m.valid &&
-      !m.hot &&
-      !m.voltageCount &&
-      !m.exchangeExceeded &&
-      !m.reserveLow &&
-      !m.unserved &&
-      !m.unknown &&
-      !m.unverified &&
-      Math.abs(s.agc.shortfall) < 1e-5
+    const withinLimits = withinOperatingLimits(frame)
     // A telemetry gap interrupts the verified hold. It does not, by itself,
     // constitute a physical outage or spend the challenge's risk allowance.
     const safe = withinLimits && !Object.values(s.physical.missing).some(Boolean)
@@ -421,6 +417,15 @@ export function mission(ep: MissionInput, v = ep.s.v, violation?: Violation | bo
       noRules: !ep.scenario.rules.length,
     },
     training,
+    dispatch:
+      dispatch && contract
+        ? {
+            ...contract.read(f.m),
+            ...dispatchLog(contract, frames, v),
+            followUp: dispatch.followUp,
+            key: complete || f.s.phase === 'finished' ? ep.scenario.opts.seed : undefined,
+          }
+        : undefined,
     followUp,
     used,
     spent,

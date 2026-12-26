@@ -1,9 +1,24 @@
 import type { Episode, Frame } from './episode'
+import { dispatchMeters } from './judgment'
 import { ownerOf } from './authority'
 import type { Requirement } from './workbook'
 
 // Each condition is evaluated on measured frames, never on a command's requested set point.
 // Conditions are extra gameplay goals in the synthetic exercises, not grid operating rules.
+export function withinOperatingLimits({ s, m: { summary: m } }: Frame) {
+  return (
+    m.valid &&
+    !m.hot &&
+    !m.voltageCount &&
+    !m.exchangeExceeded &&
+    !m.reserveLow &&
+    !m.unserved &&
+    !m.unknown &&
+    !m.unverified &&
+    Math.abs(s.agc.shortfall) < 1e-5
+  )
+}
+
 export type Criterion = { label: string; ok: (f: Frame) => boolean; read: (f: Frame) => string }
 export function objective(ep: Pick<Episode, 'scenario' | 'frames' | 'grid'>) {
   const { authority: desk, course, gain } = ep.scenario,
@@ -63,6 +78,28 @@ export function objective(ep: Pick<Episode, 'scenario' | 'frames' | 'grid'>) {
     read: (f) => label + ' ' + mw(value(f)),
   })
   const crisis = ep.scenario.rubric
+  if (crisis?.kind === 'incident' && crisis.metric === 'schedule') {
+    const { read, planLabel, capLabel } = dispatchMeters(crisis, base)
+    const gap = (f: Frame) => read(f.m)
+    return split('守住两项指标', planLabel + '，' + capLabel, 'SYSTEM', [
+      {
+        label: planLabel,
+        ok: (f) => gap(f).inBand,
+        read: (f) => {
+          const m = gap(f)
+          return m.primary + ' ' + mw(m.actual ?? NaN) + ' · 偏差 ' + mw(m.deviation ?? NaN)
+        },
+      },
+      {
+        label: capLabel,
+        ok: (f) => gap(f).inLimit,
+        read: (f) => {
+          const m = gap(f)
+          return m.secondary + ' ' + (m.flow === null ? '—' : Math.abs(m.flow).toFixed(1) + m.unit)
+        },
+      },
+    ])
+  }
   if (crisis?.kind === 'incident') {
     const value = (f: Frame) =>
       crisis.metric === 'peak'

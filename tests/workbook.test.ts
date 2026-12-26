@@ -13,7 +13,8 @@ import { compileBriefings } from '../scripts/briefings'
 import drills from '../data/province-training.json'
 
 test('every region has three specialties, five shared subjects and three combined scenarios', () => {
-  assert.equal(courses.length, 102)
+  assert.equal(courses.length, 111)
+  assert.equal(courses.filter((c) => c.kind === '研判').length, 9)
   assert.equal(courses.filter((c) => c.kind === '挑战').length, 9)
   assert.equal(courses.filter((c) => c.model !== 'union' && c.models.includes('union')).length, 88)
   assert.equal(new Set(drills.map((d) => d.model)).size, 8)
@@ -28,7 +29,7 @@ test('every region has three specialties, five shared subjects and three combine
     const combined = own.filter((c) => c.kind === '进阶')
     assert.equal(combined.length, 3)
     assert.equal(new Set(combined.map((c) => c.tag)).size, 3)
-    for (const lesson of own.filter((c) => c.kind !== '挑战')) {
+    for (const lesson of own.filter((c) => !c.challenge)) {
       assert.deepEqual(lesson.models.includes('union'), true)
       for (const privateKey of ['events', 'requirements', 'rubric', 'hint'])
         assert.ok(!(privateKey in lesson))

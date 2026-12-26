@@ -1,4 +1,5 @@
 /** Fixed teaching paths, isolated from the learner bundle. Each action uses the public command semantics. */
+import { judgmentDrill } from './judgment_drill'
 import { secondBlock, type Tier } from '../engine/difficulty'
 import { Episode } from '../engine/episode'
 import type { Intent } from '../engine/commands'
@@ -17,6 +18,7 @@ export function drill(
 ) {
   const scenario = generate(CreateSchema.parse({ course, model, seed, tier }))
   const ep = new Episode(scenario, 'demo-' + model + '-' + course)
+  if (scenario.course.kind === '研判') return judgmentDrill(ep, trace)
   const { prefix, multiplier } = scenario.authority
   let count = 0
   function command(intent: Intent, reason: string) {
