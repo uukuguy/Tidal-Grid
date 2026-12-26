@@ -505,7 +505,7 @@ export function Inspector({
   const asset = unit || dc
   const isAgc = unit && o.agc.enabled && o.agc.weights[unit.id] > 0
   const [value, set] = useState(asset?.target ?? 0)
-  const [voltage, setVoltage] = useState(false)
+  const { voltage, setVoltage } = plans
   useLayoutEffect(() => setVoltage(false), [o.id, selected])
   const [details, toggle] = useState(false)
   useLayoutEffect(() => {

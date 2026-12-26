@@ -196,6 +196,10 @@ function App() {
     const lead = next.authority?.lead
     const national = next.areas.length > 0 && (!lead || lead === 'N')
     const region = next.authority?.prefix ?? ''
+    // Without guided coaching, start at a public interface or the cooperating
+    // area's tie, never at the plant or the line in the forthcoming fault.
+    const partner = next.authority?.desks.find((id) => /^A\d+$/.test(id))
+    const interfaceId = partner === 'A0' ? 'EAST' : partner ? 'TU' + partner.slice(1) : 'WEST'
     const defaultAsset: Record<string, string> = {
       northbound: 'D23',
       loop: 'X62',
@@ -224,7 +228,7 @@ function App() {
           ? incident.target
           : region +
             ((next.mission?.training.tier === 'guided' ? defaultAsset[next.course.id] : undefined) ??
-              (national ? 'EAST' : 'G2')))
+              (national ? interfaceId : 'G2')))
     )
     setArea(saved?.area ?? region)
     setLibraryDesk(undefined)
@@ -387,6 +391,7 @@ function App() {
         p === 'guide' ||
         p === 'field' ||
         p === 'settings' ||
+        p === 'preferences' ||
         p === 'emergency' ||
         p === 'judgment' ||
         p === 'ledger' ||
@@ -610,6 +615,7 @@ function App() {
       if (live.phase === 'running' && live.canPause) await call('pause', live.id, {})
       const next = await call<Live>('new', undefined, { options, director })
       enter(next, initial)
+      if (next.intro) plans.direct(false)
       if (next.mission?.budget || (next.mission?.training.tier === 'guided' && next.t > 0)) {
         plans.direct(false)
         notify('已接管 · ' + next.course.title + ' · 仿真暂停，等待决策', 'ok')
@@ -728,6 +734,7 @@ function App() {
     choice,
     next: choice === 'auto' ? record.tier : choice,
     coaching,
+    refresh: (rows) => setRecord(progress(rows, catalog.actor.id)),
     setCoaching: (v) => {
       coach(v)
       save(coachingKey(scope), v)
@@ -887,7 +894,7 @@ function App() {
               busy={busy}
               covered={covered}
               act={coachAction}
-              showSettings={() => open('settings')}
+              showSettings={() => open('preferences')}
             />
           )}
           {o.mission && <MissionRibbon goal={o.mission} open={open} objective={o.course.goal} />}
@@ -948,6 +955,7 @@ function App() {
           {...shared}
           {...{
             panel,
+            cue,
             learning,
             view,
             area,

@@ -104,6 +104,8 @@ with sync_playwright() as pw:
         expect(page.locator(".course.pick")).to_have_attribute("data-course", "island")
         expect(page.locator(".trainingOptions select").last).to_have_value("scene")
         expect(page.locator(".radioSet button").first).to_have_attribute("aria-pressed", "true")
+        # A new standard duty starts before its first fault.
+        button("标准")
         shot("new-duty")
         load()
         expect(page.locator(".mapNode")).to_have_count(13)
@@ -132,7 +134,11 @@ with sync_playwright() as pw:
         button("关闭")
         scope("北电入城", "星岚协同调度")
         select_course("loop")
-        expect(page.locator("[data-emphasis=focus]")).to_have_count(3)
+        # Standard starts from the west-to-east interface, without revealing
+        # the line that will fail. Its two AC and two DC paths remain legible.
+        paths = page.locator("[data-emphasis=focus]").evaluate_all("(els)=>els.map(e=>e.dataset.corridor)")
+        assert sorted(paths) == ["D10", "D23", "X40", "X73"], paths
+        expect(page.locator("[data-corridor=X62]")).to_have_attribute("data-emphasis", "context")
         choose()
         expect(page.locator(".provinceCard.canControl")).to_have_count(0)
         button("关闭")

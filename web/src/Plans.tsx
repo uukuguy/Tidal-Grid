@@ -38,6 +38,7 @@ export function usePlans(o: Live | undefined, watchOnly: boolean, pause: () => v
   const [lane, pick] = useState<Lane>(0)
   const [single, direct] = useState(false)
   const [editing, edit] = useState(false)
+  const [voltage, setVoltage] = useState(false)
   const [overlay, show] = useState(false)
   const [reviewing, review] = useState(false)
   const enabled = !!o && o.mode === 'practice' && !watchOnly
@@ -121,6 +122,8 @@ export function usePlans(o: Live | undefined, watchOnly: boolean, pause: () => v
     stage,
     result,
     editing,
+    voltage,
+    setVoltage,
     edit: (value: boolean) => {
       form(undefined)
       edit(value)
@@ -387,7 +390,7 @@ export function ReviewPlans({
   const close = () => p.review(false)
   const ready = draft.steps.length > 0
   return (
-    <Modal cls="planReview" wide title="方案对比与复核" kicker="DISPATCH STUDY" close={close}>
+    <Modal help="plans" cls="planReview" wide title="方案对比与复核" kicker="DISPATCH STUDY" close={close}>
       <div className="studySummary">
         <ScanLine />
         <b>实况 {clock(o)}</b>

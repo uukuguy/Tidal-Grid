@@ -43,6 +43,7 @@ export type Learning = Advancement & {
   choose: (choice: Choice) => void
   coaching: Coaching
   setCoaching: (level: Coaching) => void
+  refresh: (rows: Listing[]) => void
 }
 export function readChoice(scope: string, prior?: Listing): Choice {
   const key = preferenceKey(scope)

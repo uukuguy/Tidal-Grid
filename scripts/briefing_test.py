@@ -161,6 +161,7 @@ with sync_playwright() as pw:
             page.locator(".topbar .languageSwitch").tap()
             expect(page.locator("html")).to_have_attribute("lang", "en")
         tap("演练中心", "Training")
+        tap("标准", "Standard")
         seen = set()
         for desk in [
             "union",
@@ -202,6 +203,13 @@ with sync_playwright() as pw:
             goals()
         expect(page.locator(".crisisCards button")).to_have_count(9)
         print("Checked nine emergency previews", flush=True)
+        tap("临场研判", "Field calls")
+        calls = page.locator("[data-judgment]")
+        expect(calls).to_have_count(9)
+        for card in calls.all():
+            inspect(select(card, "data-judgment"), False)
+            goals()
+        print("Checked nine field calls", flush=True)
         tap("席位任务", "Desk missions")
         tap("雪原区域调度席", "Snowfield Regional Dispatch")
         page.locator('.subjectSwitch [data-kind="进阶"]').tap()
@@ -227,6 +235,10 @@ with sync_playwright() as pw:
             select(page.locator('[data-incident="alert-union"]'), "data-incident")
             inspect(f"incident-{w}x{h}", w in [390, 1280])
             goals(f"incident-guide-{w}x{h}" if w == 390 else "")
+            tap("临场研判", "Field calls")
+            select(page.locator('[data-judgment="dispatch-flex"]'), "data-judgment")
+            inspect(f"field-call-{w}x{h}", w in [390, 1280])
+            goals()
             tap("席位任务", "Desk missions")
         size(390, 844)
         assert goals(keep=True) == solo

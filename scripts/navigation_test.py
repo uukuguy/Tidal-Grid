@@ -68,6 +68,7 @@ with sync_playwright() as pw:
         frozen = page.locator(".simClock strong").inner_text()
         expect(center.locator(".desk")).to_have_count(8)
         expect(center.locator(".trainingModes [data-page=library]")).to_contain_text("93")
+        expect(center.locator(".trainingModes [data-page=judgment]")).to_contain_text("9")
         expect(center.locator(".trainingModes [data-page=emergency]")).to_contain_text("9")
         shot("academy")
         for w, h in [(320, 640), (390, 844), (844, 390), (1024, 768), (1280, 720)]:

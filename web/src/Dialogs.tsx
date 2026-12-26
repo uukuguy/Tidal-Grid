@@ -1,5 +1,8 @@
 import { FieldPanel, FieldLink, Balance } from './FieldReadings'
 import { tr, fullCoaching } from './coach'
+import { Handbook } from './Handbook'
+import type { Topic } from './helpTopics'
+import type { Cue } from './coach'
 import { CoachingPrefs } from './Coach'
 import { locale } from './i18n/locale'
 import { Repository } from './i18n/Links'
@@ -85,6 +88,7 @@ import { Detail, SearchBox, Charts } from './Explore'
 
 type Filter = { region: string; kv: string; flows: boolean; labels: boolean }
 export type DialogProps = BaseProps & {
+  cue?: Cue
   learning: import('./learning').Learning
   panel: Panel
   area: string
@@ -182,7 +186,12 @@ function Confirm({ o, open, intent: i, busy, send, learning }: DialogProps & { i
     }
   }
   return (
-    <Modal title="核对调度指令" kicker={'ORDER / ' + i.target} close={close}>
+    <Modal
+      help={i.kind === 'switch' ? 'switch' : i.kind === 'agc' || i.kind === 'voltage' ? 'agc' : 'power'}
+      title="核对调度指令"
+      kicker={'ORDER / ' + i.target}
+      close={close}
+    >
       <div className="orderDetail">
         <Zap />
         <div>
@@ -299,7 +308,7 @@ function Confirm({ o, open, intent: i, busy, send, learning }: DialogProps & { i
     </Modal>
   )
 }
-function AGCPanel({ o, order, readOnly, open, drafting }: DialogProps) {
+function AGCPanel({ o, order, readOnly, open, drafting, learning }: DialogProps) {
   const [weights, set] = useState({ ...o.agc.weights }),
     [mw, change] = useState(o.agc.mw)
   const local = o.units.filter((g) => canDispatch(o.authority, g.id))
@@ -309,13 +318,38 @@ function AGCPanel({ o, order, readOnly, open, drafting }: DialogProps) {
   const now = chosen.reduce((s, u) => s + (u.p ?? 0), 0)
   const put = (enabled: boolean) => order({ kind: 'agc', target: 'AGC', enabled, mw, weights })
   return (
-    <Modal title="有功调节 · 简化 AGC" kicker="GENERATION CONTROL" close={() => open(null)}>
+    <Modal help="agc" title="有功调节 · 简化 AGC" kicker="GENERATION CONTROL" close={() => open(null)}>
       <p>按参与系数分配总有功目标。达到限值后自动再分配，剩余缺口单独告警。退出后机组保持已分配目标。</p>
       <div className="metrics">
         <Metric label="参与机组出力" value={num(now)} unit="MW" />
         <Metric label="上调空间" value={num(cap - now)} unit="MW" />
         <Metric label="调节缺口" value={num(o.agc.shortfall)} unit="MW" />
       </div>
+      {fullCoaching(o, learning.coaching) && !readOnly && (
+        <div className="coachInline">
+          {!chosen.length
+            ? tr(
+                '先给参与机组填写大于 0 的系数，未参与的机组设为 0。',
+                'Give each participant a positive weight and set the remaining units to zero.'
+              )
+            : mw < floor || mw > cap
+              ? tr(
+                  '当前目标超出这组机组的调节能力。调整总值或更换参与组。',
+                  'This group cannot reach the target. Revise the total or the participants.'
+                )
+              : tr(
+                  '已选 ' +
+                    chosen.length +
+                    ' 台。总目标与当前实发相差 ' +
+                    num(mw - now) +
+                    ' MW，投入后还需观察爬坡。',
+                  chosen.length +
+                    ' participating. The target changes output by ' +
+                    num(mw - now) +
+                    ' MW. Allow for ramps after activation.'
+                )}
+        </div>
+      )}
       <div className="agcUnits">
         {!local.length && <div className="note">本席无可调机组。</div>}
         {local.map((u) => (
@@ -369,6 +403,7 @@ function Guide(p: DialogProps) {
   return (
     <Modal
       title={o.course.title}
+      help="stars"
       kicker={o.mode === 'exam' ? 'ASSESSMENT' : 'MISSION BRIEF'}
       close={() => open(null)}
     >
@@ -439,7 +474,7 @@ function Guide(p: DialogProps) {
 function Limits({ o, open }: DialogProps) {
   const s = o.summary
   return (
-    <Modal title="模型与计算状态" kicker="SOLVER / QUASI-STATIC AC" close={() => open(null)}>
+    <Modal help="balance" title="模型与计算状态" kicker="SOLVER / QUASI-STATIC AC" close={() => open(null)}>
       <Balance o={o} />
       <h3>
         {o.profile.name} · {o.profile.type}
@@ -573,7 +608,7 @@ export function Dialogs(p: DialogProps) {
     }
     case 'layers':
       return (
-        <Modal title="图层与筛选" kicker="DISPLAY" close={close}>
+        <Modal help="map" title="图层与筛选" kicker="DISPLAY" close={close}>
           <div className="formGrid">
             <Field name="区域">
               <select value={f.region} onChange={(e) => setFilter({ ...f, region: e.target.value })}>
@@ -628,59 +663,153 @@ export function Dialogs(p: DialogProps) {
           </div>
         </Modal>
       )
+    case 'preferences':
     case 'settings':
-      return (
-        <Modal title="显示与帮助" kicker="TIDAL GRID / PUBLIC BETA 01" close={close}>
-          {o.mode === 'practice' && <CoachingPrefs learning={p.learning} />}
-          <Repository full />
-          <CheckField
-            label={locale() === 'en' ? 'Sound effects' : '音效'}
-            value={p.audio}
-            set={p.toggleAudio}
-          />
-          <CheckField label="启用动态潮流与环境动效" value={p.motion} set={p.setMotion} />
-          <div className="divider" />
-          <h3>操作方式</h3>
-          <p>
-            点选站点或导线，在底部拟令。拖动电厂至另一座电厂，调配两台机组的出力。空白处拖动平移，滚轮缩放。按
-            / 搜索，空格控制运行，句号单步。
-          </p>
-          <p>
-            电源与外部交换正值表示注入。线路箭头由首末端功率决定，亮绿为正常、琥珀为重载、红色为越限或故障，虚线为断开。暂停时箭头只表示最近解的流向。
-          </p>
-          <p>
-            在支持调压的机组上切换「有功 /
-            电压」。有功目标按爬坡率跟踪。机端电压目标在延时后参与交流计算，无功达到上限或下限时，请核对实测电压和末端越限。
-          </p>
-          <h3>任务与班次</h3>
-          <p>
-            一个班次就是一局演练。续玩沿用原班次，重新开局或从复盘分支练习会另存一局。可在复盘档案中找回。
-          </p>
-          <p>
-            专属任务取材于本区网架，共训可以换区对照，综合处置要求兼顾多项变化。复杂度标注场景本身的要求。跟班、标准、极限决定本局的时限、追加故障和用令约束。
-          </p>
-          <h3>数据与存档</h3>
-          <p>
-            {catalog.persistent
-              ? hosted
-                ? '练习记录只保存在当前浏览器和域名下。换设备、换域名或清理站点数据前，请在复盘档案中导出备份。'
-                : offline
-                  ? '本地练习记录保存在当前浏览器，移动 HTML 或清除站点数据可能无法找回。'
-                  : '当前身份的操作记录保存在训练服务中。'
-              : '未获得本地存储权限，关闭页面会丢失本次练习。'}{' '}
-            无生产控制通道。
-          </p>
-          <div className="modalFoot">
-            <button className="secondary" onClick={() => open('limits')}>
-              模型精度
-            </button>
-            <button className="primary" onClick={() => open('guide')}>
-              任务简报
-            </button>
-          </div>
-        </Modal>
-      )
+      return <HelpCenter {...p} />
     default:
       return null
   }
+}
+
+function suggestedTopic(p: DialogProps): Topic {
+  const { o, cue } = p
+  if (p.replay) return 'save'
+  if (cue?.key === 'locked' || o.mission?.complete || o.mission?.handover.early) return 'stars'
+  if (cue?.focus === 'alarms') return 'alarms'
+  if (cue?.focus === 'review' || cue?.focus === 'study') return 'plans'
+  if (cue?.focus === 'draft' || cue?.key.startsWith('ramp')) return 'power'
+  if (cue?.key.startsWith('position') || o.summary.unserved > 0) return 'switch'
+  if (o.mission?.dispatch) return 'field'
+  return o.intro ? 'start' : o.agc.enabled ? 'agc' : 'time'
+}
+
+function HelpCenter(p: DialogProps) {
+  const { open, catalog, o, learning: l, cue } = p
+  const [settings, choose] = useState(
+    p.panel === 'preferences' || (l.coaching === 'off' && o.mode === 'practice')
+  )
+  const close = () => open(null)
+  const practice = o.mode === 'practice'
+  const active = practice && !p.replay && !!o.mission && !o.mission.complete && !o.mission.handover.early
+  const related = cue ? (
+    <div className="liveAdvice">
+      <b>{cue.name}</b> {cue.message}
+    </div>
+  ) : null
+  function tools(id: Topic) {
+    const item =
+      id === 'balance'
+        ? (['limits', tr('核对功率平衡', 'Check balance')] as const)
+        : id === 'save'
+          ? (['archive', tr('查看复盘档案', 'Open archive')] as const)
+          : id === 'waves' && practice
+            ? (['waves', tr('振荡传播', 'Oscillations')] as const)
+            : id === 'stars' && practice
+              ? (['guide', tr('本班通关条件', 'Shift criteria')] as const)
+              : id === 'scenarios' && active
+                ? (['library', tr('演练中心', 'Training')] as const)
+                : id === 'alarms' && active
+                  ? (['ledger', tr('查看本班告警', 'Check alarms')] as const)
+                  : (id === 'power' || id === 'switch' || id === 'field') && active
+                    ? (['field', tr('查看量测对照', 'Inspect readings')] as const)
+                    : id === 'agc' && active
+                      ? (['agc', tr('查看参与组', 'Check participation')] as const)
+                      : undefined
+    if (id === 'start' && practice && !p.replay && !o.intro)
+      return (
+        <button
+          className="helpJump"
+          disabled={p.busy}
+          onClick={() =>
+            p.start(
+              {
+                mode: 'practice',
+                model: 'union',
+                course: 'intertie',
+                tier: 'guided',
+                snapshot: 'evening',
+                seed: 20261224,
+                intro: 'first-watch-1',
+              },
+              undefined,
+              'national'
+            )
+          }
+        >
+          {tr('另开入门班次，保留原记录', 'Start a guided first watch and keep this shift')}
+          <ChevronRight size={14} />
+        </button>
+      )
+    if (item)
+      return (
+        <button className="helpJump" onClick={() => open(item[0])}>
+          {item[1]}
+          <ChevronRight size={14} />
+        </button>
+      )
+    if (id === 'growth' && practice)
+      return (
+        <button className="helpJump" onClick={() => choose(true)}>
+          {tr('带教与设置', 'Coaching & settings')}
+          <ChevronRight size={14} />
+        </button>
+      )
+  }
+  return (
+    <Modal title="显示与帮助" kicker="TIDAL GRID / PUBLIC BETA" cls="helpCenter" wide close={close}>
+      <div className="helpTabs" role="group" aria-label={tr('手册与偏好', 'Manual and preferences')}>
+        <button aria-pressed={!settings} data-help="manual" onClick={() => choose(false)}>
+          <BookOpen size={16} />
+          {tr('操作手册', 'Handbook')}
+        </button>
+        <button aria-pressed={settings} data-help="preferences" onClick={() => choose(true)}>
+          <Settings2 size={16} />
+          {practice ? tr('带教与设置', 'Coaching & settings') : tr('显示设置', 'Preferences')}
+        </button>
+      </div>
+      <div hidden={settings}>
+        <Handbook initial={suggestedTopic(p)} related={related} tools={tools} />
+      </div>
+      {settings && (
+        <div className="preferences">
+          {practice && <CoachingPrefs learning={l} />}
+          <section className="helpOptions">
+            <CheckField
+              label={locale() === 'en' ? 'Sound effects' : '音效'}
+              value={p.audio}
+              set={p.toggleAudio}
+            />
+            <CheckField label="启用动态潮流与环境动效" value={p.motion} set={p.setMotion} />
+
+            <h3>数据与存档</h3>
+            <p>
+              {catalog.persistent
+                ? hosted
+                  ? '练习记录只保存在当前浏览器和域名下。换设备、换域名或清理站点数据前，请在复盘档案中导出备份。'
+                  : offline
+                    ? '本地练习记录保存在当前浏览器，移动 HTML 或清除站点数据可能无法找回。'
+                    : '当前身份的操作记录保存在训练服务中。'
+                : '未获得本地存储权限，关闭页面会丢失本次练习。'}{' '}
+              无生产控制通道。
+            </p>
+
+            <Repository full />
+          </section>
+        </div>
+      )}
+      <div className="modalFoot">
+        {practice && (
+          <button className="secondary" onClick={() => open('guide')}>
+            任务简报
+          </button>
+        )}
+        <button className="secondary" onClick={() => open('limits')}>
+          模型精度
+        </button>
+        <button className="primary" onClick={close}>
+          {tr('返回驾驶舱', 'Back to cockpit')}
+        </button>
+      </div>
+    </Modal>
+  )
 }

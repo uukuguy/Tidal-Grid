@@ -1,3 +1,4 @@
+import { tr } from './coach'
 import { useState, useMemo } from 'react'
 import { absPeak } from '../../engine/swingAnalysis'
 import { harmonic, component, bands, activeTransfer, timedPeriod } from '../../engine/waveMeter'
@@ -119,6 +120,7 @@ export function WaveMeter({
   early = false,
   unit,
   defaultOpen = false,
+  coaching = false,
   label,
 }: {
   net: SwingNetwork
@@ -131,6 +133,7 @@ export function WaveMeter({
   band: number
   early?: boolean
   unit: string
+  coaching?: boolean
   defaultOpen?: boolean
   label: string
 }) {
@@ -204,11 +207,19 @@ export function WaveMeter({
                     cursor.seconds.toFixed(2) +
                     ' s' +
                     (cursor.frequency ? ' · ' + cursor.frequency.toFixed(3) + ' Hz' : '')
-                  : '在两个相邻同向峰顶标记 A、B'}
+                  : coaching && marks[0] != null
+                    ? tr('移动到下个同向峰顶，标 B。', 'Mark B on the next crest.')
+                    : coaching && marks[1] != null
+                      ? tr('移动到上个同向峰顶，标 A。', 'Mark A on the previous crest.')
+                      : '在两个相邻同向峰顶标记 A、B'}
               </span>
             </>
           ) : (
-            <span>量周期 · 查频谱 · 核对方向</span>
+            <span>
+              {coaching
+                ? tr('打开工具，选相邻波峰或频率柱。', 'Open tools to mark crests or select a band.')
+                : '量周期 · 查频谱 · 核对方向'}
+            </span>
           )}
           <button
             className="readHelp"

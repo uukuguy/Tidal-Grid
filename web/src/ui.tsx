@@ -1,7 +1,11 @@
+import type { Topic } from './helpTopics'
+import { Handbook } from './Handbook'
+import { tr } from './coach'
 import { LanguageSwitch } from './i18n/Links'
 import { locale } from './i18n/locale'
 import { useState, useLayoutEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react'
 import {
+  CircleHelp,
   X,
   TriangleAlert,
   CheckCircle2,
@@ -169,6 +173,7 @@ export function Modal({
   title,
   kicker,
   tools,
+  help,
   close,
   children,
   wide = false,
@@ -176,6 +181,7 @@ export function Modal({
 }: {
   title: string
   kicker?: string
+  help?: Topic
   tools?: ReactNode
   close: () => void
   children: ReactNode
@@ -183,6 +189,7 @@ export function Modal({
   cls?: string
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const [reading, explain] = useState(false)
   // Replace top-layer dialogs in the same commit, before the browser can paint
   // the underlying map. Native close() already restores focus in most browsers.
   useLayoutEffect(() => {
@@ -195,36 +202,77 @@ export function Modal({
     }
   }, [])
   return (
-    <dialog
-      ref={ref}
-      aria-label={title}
-      className={'modal ' + (wide ? 'wide ' : '') + cls}
-      onCancel={(ev) => {
-        ev.preventDefault()
-        // Cancel bubbles through React portals, even though native cancel
-        // events only target the top dialog. Escape should dismiss one layer.
-        ev.stopPropagation()
-        close()
-      }}
-      onClick={(e) => {
-        if (e.target === ref.current) close()
-      }}
-    >
-      <div className="modalBody">
-        <div className="modalHead">
-          <div>
-            {kicker && <small className="eyebrow">{kicker}</small>}
-            <h2>{title}</h2>
+    <>
+      <dialog
+        ref={ref}
+        onKeyDown={(event) => {
+          if (!help || event.defaultPrevented || event.nativeEvent.isComposing) return
+          if (
+            event.key === 'F1' ||
+            (event.key === '?' &&
+              !(event.target as Element).matches('input,select,textarea,[contenteditable]'))
+          ) {
+            event.preventDefault()
+            event.stopPropagation()
+            explain(true)
+          }
+        }}
+        aria-label={title}
+        className={'modal ' + (wide ? 'wide ' : '') + cls}
+        onCancel={(ev) => {
+          ev.preventDefault()
+          // Cancel bubbles through React portals, even though native cancel
+          // events only target the top dialog. Escape should dismiss one layer.
+          ev.stopPropagation()
+          close()
+        }}
+        onClick={(e) => {
+          if (e.target === ref.current) close()
+        }}
+      >
+        <div className="modalBody">
+          <div className="modalHead">
+            <div>
+              {kicker && <small className="eyebrow">{kicker}</small>}
+              <h2>{title}</h2>
+            </div>
+            {tools}
+            {help && (
+              <button
+                className="inlineHelp"
+                type="button"
+                title={tr('此处帮助 (F1)', 'Help here (F1)')}
+                aria-label={tr('此处帮助', 'Help here')}
+                onClick={() => explain(true)}
+              >
+                <CircleHelp size={17} />
+              </button>
+            )}
+            <LanguageSwitch />
+            <IconButton title="关闭" onClick={close}>
+              <X />
+            </IconButton>
           </div>
-          {tools}
-          <LanguageSwitch />
-          <IconButton title="关闭" onClick={close}>
-            <X />
-          </IconButton>
+          {children}
         </div>
-        {children}
-      </div>
-    </dialog>
+      </dialog>
+      {help && reading && (
+        <Modal
+          title={tr('操作手册', 'Handbook')}
+          kicker={tr('当前窗口 · 帮助', 'CONTEXT HELP')}
+          wide
+          cls="handbookOverlay"
+          close={() => explain(false)}
+        >
+          <Handbook initial={help} />
+          <div className="modalFoot">
+            <button className="primary" type="button" onClick={() => explain(false)}>
+              {tr('返回操作', 'Resume editing')}
+            </button>
+          </div>
+        </Modal>
+      )}
+    </>
   )
 }
 type Point = number | null
@@ -415,6 +463,7 @@ export type Panel =
   | 'limits'
   | 'actions'
   | 'settings'
+  | 'preferences'
   | 'ledger'
   | 'agc'
   | 'reset'

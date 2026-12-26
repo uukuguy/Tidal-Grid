@@ -260,7 +260,7 @@ export function Resources({ p }: { p: DialogProps }) {
     ...ties.map((u) => ({
       ...u,
       min: 0,
-      cap: u.limit,
+      cap: u.cap,
       ready: u.online && !u.lock && !o.pending.some((r) => r.command.intent.target === u.id),
     })),
   ]
@@ -478,6 +478,7 @@ export function FieldPanel({ p }: { p: DialogProps }) {
     <Modal
       title={tr('量测对照', 'Field readings')}
       kicker={display(o.course.title) + ' / ' + clock(o)}
+      help={d ? 'field' : 'balance'}
       cls="fieldPanel"
       close={() => open(null)}
     >

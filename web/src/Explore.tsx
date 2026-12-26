@@ -84,7 +84,7 @@ export function SearchBox({ o, open, select, net, home, view }: DialogProps) {
     } else net(h.zone, h.group, h.id)
   }
   return (
-    <Modal title="设备搜索" kicker={num(o.profile.buses, 0) + ' BUSES'} close={() => open(null)}>
+    <Modal help="map" title="设备搜索" kicker={num(o.profile.buses, 0) + ' BUSES'} close={() => open(null)}>
       <div className="searchBox">
         <Search />
         <input
@@ -401,7 +401,13 @@ export function Charts({ o, open, selected, select }: DialogProps) {
     )
   }
   return (
-    <Modal title="运行趋势" kicker={'MEASUREMENTS / V' + o.meterVersion} close={() => open(null)} wide>
+    <Modal
+      help="balance"
+      title="运行趋势"
+      kicker={'MEASUREMENTS / V' + o.meterVersion}
+      close={() => open(null)}
+      wide
+    >
       <div className="between">
         <select aria-label="趋势设备" value={choice} onChange={(e) => choose(e.target.value)}>
           <option value="SYSTEM">主网负荷</option>

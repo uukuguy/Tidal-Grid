@@ -24,5 +24,7 @@ def open_harbor(page):
     if not outage.count():
         page.locator('.subjectSwitch [data-kind="专属"]').click()
     outage.click()
+    # These scenarios step through the standard pre-fault timeline.
+    page.get_by_role("button", name="标准", exact=True).click()
     page.get_by_role("button", name="载入演练", exact=True).click()
     expect(page.locator(".missionMain h2")).to_have_text("海湾保供", timeout=60000)

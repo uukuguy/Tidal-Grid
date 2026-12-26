@@ -114,6 +114,7 @@ with sync_playwright() as pw:
     def incident():
         press("演练中心")
         press("应急挑战")
+        press("标准")
         page.locator("[data-incident=alert-isles]").click()
         page.get_by_label("挑战局号").fill("20261224")
         expect(page.locator(".winTag:visible")).to_contain_text("三星通关")

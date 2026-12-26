@@ -46,7 +46,7 @@ const status: Record<string, string> = {
   truncated: '已到时',
   exception: '需复核',
 }
-export function Archive({ open, archive, o, busy, catalog }: DialogProps) {
+export function Archive({ open, archive, o, busy, catalog, learning }: DialogProps) {
   const [transferring, working] = useState(false)
   const [query, search] = useState('')
   const [filter, choose] = useState('all')
@@ -71,7 +71,7 @@ export function Archive({ open, archive, o, busy, catalog }: DialogProps) {
     )
   })
   return (
-    <Modal title="复盘档案" cls="records" kicker="SESSION ARCHIVE" close={() => open(null)} wide>
+    <Modal help="save" title="复盘档案" cls="records" kicker="SESSION ARCHIVE" close={() => open(null)} wide>
       {offline ? (
         <LocalFiles
           rows={rows ?? []}
@@ -79,7 +79,10 @@ export function Archive({ open, archive, o, busy, catalog }: DialogProps) {
           persistent={catalog.persistent}
           busy={busy || transferring}
           working={working}
-          refresh={set}
+          refresh={(rows) => {
+            set(rows)
+            learning.refresh(rows)
+          }}
         />
       ) : (
         <p>班次由训练服务保存。选择已结束的演练查看报告，或继续尚在进行的会话。</p>
@@ -161,7 +164,13 @@ export function Ledger({ o, panel, open, select, order, readOnly, learning, repl
   }
   const rows = tab === 2 ? log.filter((l) => l.receipt) : log
   return (
-    <Modal title="告警与事件" kicker={'LOG / ' + clock(o, o.measuredAt)} close={() => open(null)} wide>
+    <Modal
+      help="alarms"
+      title="告警与事件"
+      kicker={'LOG / ' + clock(o, o.measuredAt)}
+      close={() => open(null)}
+      wide
+    >
       <div className="tabRow">
         {['活动告警', '全部事件', '操作回执'].map((k, n) => (
           <button key={n} className={tab === n ? 'active' : ''} onClick={() => choose(n)}>
@@ -437,6 +446,7 @@ export function Results(p: DialogProps & { report: Report }) {
       kicker={'AFTER ACTION / ' + r.id.slice(0, 8)}
       close={() => open(null)}
       wide
+      help="stars"
       cls="report"
     >
       {r.mission && (

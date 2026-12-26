@@ -1,7 +1,7 @@
 import { display } from './i18n/english'
 import { tierNames } from '../../engine/difficulty'
 import { ProgressLabel, TierButtons } from './Difficulty'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { ArrowRight, ChevronDown, ChevronUp, Headphones, Lightbulb, X } from 'lucide-react'
 import type { Cue } from './coach'
 import { tr } from './coach'
@@ -28,26 +28,47 @@ export function Coach({
 }) {
   const [expanded, expand] = useState(false)
   const [nudge, offer] = useState(false)
+  const offered = useRef(false)
   // Quietly offer another clue if a new player stops at a decision.
   // Never steal focus, advance a clock or open a modal on a timer.
   useEffect(() => {
     offer(false)
-    if (covered || expanded || o.phase !== 'paused' || o.mission?.training.tier !== 'guided') return
+    if (
+      covered ||
+      expanded ||
+      offered.current ||
+      o.phase !== 'paused' ||
+      o.mission?.training.tier !== 'guided'
+    )
+      return
     let timeout: number
-    const restart = () => {
-      if (document.hidden) return window.clearTimeout(timeout)
+    const restart = (event?: Event) => {
       window.clearTimeout(timeout)
+      if ((event?.target as Element | null)?.closest?.('.coachClue')) return
       offer(false)
-      timeout = window.setTimeout(() => offer(true), 18000)
+      if (document.hidden || offered.current) return
+      timeout = window.setTimeout(() => {
+        if (document.hidden || document.activeElement?.matches('input,textarea,select,[contenteditable]'))
+          return
+        offered.current = true
+        offer(true)
+      }, 18000)
     }
     restart()
     document.addEventListener('visibilitychange', restart)
     window.addEventListener('pointerdown', restart)
+    window.addEventListener('wheel', restart, { passive: true })
+    const resumeAfterInput = (ev: FocusEvent) => {
+      if ((ev.target as Element)?.matches?.('input,textarea,select,[contenteditable]')) restart()
+    }
+    window.addEventListener('focusout', resumeAfterInput)
     window.addEventListener('keydown', restart)
     return () => {
       window.clearTimeout(timeout)
       document.removeEventListener('visibilitychange', restart)
       window.removeEventListener('pointerdown', restart)
+      window.removeEventListener('wheel', restart)
+      window.removeEventListener('focusout', resumeAfterInput)
       window.removeEventListener('keydown', restart)
     }
   }, [covered, expanded, cue.key, o.phase, o.mission?.training.tier])
@@ -71,13 +92,17 @@ export function Coach({
         className="coachSpeech"
         aria-live="polite"
         aria-atomic="true"
-        aria-expanded={expanded}
+        aria-expanded={expanded || nudge}
         title={cue.message}
-        onClick={() => expand(!expanded)}
+        onClick={() => {
+          offered.current = true
+          offer(false)
+          expand(!expanded && !nudge)
+        }}
       >
         <strong>{cue.name}</strong>
         <span>{cue.message}</span>
-        {expanded ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
+        {expanded || nudge ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
       </button>
       <button className="coachAct" disabled={busy} onClick={act}>
         {cue.label}
@@ -92,7 +117,7 @@ export function Coach({
         <X size={15} />
       </button>
       {(expanded || nudge) && !covered && (
-        <div className="coachClue">
+        <div className="coachClue" role="status">
           <Lightbulb size={17} />
           <div>
             <b>{cue.name}</b>

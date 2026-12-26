@@ -11,7 +11,8 @@ import { crests, wavefronts, response } from './ripples'
 import './hunt.css'
 
 type Point = [number, number]
-type Props = { o: Live; scope: string; motion: boolean; leave: () => void }
+import { tr } from './coach'
+type Props = { coaching: boolean; o: Live; scope: string; motion: boolean; leave: () => void }
 function positions({ net, pattern, kind, block }: Readout): Point[] {
   const size = net.nodes.length - 1
   const width = Math.ceil(Math.sqrt(block)),
@@ -196,7 +197,7 @@ function Terminal({ read, device, sample, signals, watch, observeLine, source }:
 }
 const none: Focus = { node: -1, line: -1 }
 const names = ['单一信号', '跨区干扰', '同线叠加']
-export function SourceHunt({ o, scope, motion, leave }: Props) {
+export function SourceHunt({ o, scope, motion, leave, coaching }: Props) {
   const [round, setRound] = useState<Round>()
   const [read, setView] = useState<Readout>()
   const [device, focus] = useState(none)
@@ -455,7 +456,27 @@ export function SourceHunt({ o, scope, motion, leave }: Props) {
           <p>
             {answer
               ? '本局已锁定。查看源所在馈线，核对波纹与沿线读数。'
-              : '青、琥珀表示频差正负。箭头随 ΔP 翻转，点线量测同频能流。'}
+              : !coaching
+                ? '青、琥珀表示频差正负。箭头随 ΔP 翻转，点线量测同频能流。'
+                : edge
+                  ? tr(
+                      '对照功率正向，在相邻线路核对同频能流。',
+                      'Read the positive direction. Compare the same band on adjacent lines.'
+                    )
+                  : base
+                    ? tr(
+                        '只能锁定一次。先看该母线相邻支路的方向。',
+                        'One guess. Check flows on adjacent branches first.'
+                      )
+                    : next
+                      ? tr(
+                          '可进入下一级。对比同一频率下的多条路径。',
+                          'Drill down and compare paths at the same frequency.'
+                        )
+                      : tr(
+                          '先选一条交流线，查看 ' + round.band + ' Hz 分量。',
+                          'Select an AC line. Inspect the ' + round.band + ' Hz band.'
+                        )}
           </p>
         </div>
       </div>
@@ -477,6 +498,7 @@ export function SourceHunt({ o, scope, motion, leave }: Props) {
           </div>
         </div>
         <WaveMeter
+          coaching={coaching}
           key={net.scope + ':' + node + ':' + line}
           {...{ net, tick, label, unit }}
           trace={read.trace}

@@ -25,6 +25,7 @@ import { response } from './ripples'
 import './waves.css'
 
 import { WaveMeter } from './WaveMeter'
+import { fullCoaching } from './coach'
 import { SourceHunt } from './SourceHunt'
 function Experiment({
   o,
@@ -32,7 +33,9 @@ function Experiment({
   motion,
   selected,
   hunt,
+  coaching,
 }: {
+  coaching: boolean
   o: Live
   net: SwingNetwork
   motion: boolean
@@ -359,6 +362,7 @@ function Experiment({
           </div>
         </div>
         <WaveMeter
+          coaching={coaching}
           key={net.scope + sourceId + type + frequency + damping + compare + ':' + branch}
           label={focus ? focus.name : station.name}
           net={net}
@@ -377,7 +381,8 @@ function Experiment({
   )
 }
 
-export function Oscillations({ o, open, area, view, motion, selected }: DialogProps) {
+export function Oscillations({ o, open, area, view, motion, selected, learning }: DialogProps) {
+  const coaching = fullCoaching(o, learning.coaching)
   const [snapshot, freeze] = useState(o)
   const [hunt, playHunt] = useState(false)
   const national = !!snapshot.areas.length
@@ -399,6 +404,7 @@ export function Oscillations({ o, open, area, view, motion, selected }: DialogPr
   }, [snapshot, scope])
   return (
     <Modal
+      help="waves"
       title="低频振荡传播"
       kicker="WIDE AREA / 01"
       wide
@@ -435,9 +441,16 @@ export function Oscillations({ o, open, area, view, motion, selected }: DialogPr
       }
     >
       {hunt ? (
-        <SourceHunt o={snapshot} scope={scope} motion={motion} leave={() => playHunt(false)} />
+        <SourceHunt
+          coaching={coaching}
+          o={snapshot}
+          scope={scope}
+          motion={motion}
+          leave={() => playHunt(false)}
+        />
       ) : result.net ? (
         <Experiment
+          coaching={coaching}
           key={scope + snapshot.meterVersion}
           o={snapshot}
           hunt={() => playHunt(true)}

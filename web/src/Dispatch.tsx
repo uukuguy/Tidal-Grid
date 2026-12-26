@@ -1,4 +1,5 @@
 import { matches } from './i18n/english'
+import { fullCoaching, signed, tr } from './coach'
 import { useState } from 'react'
 import {
   Activity,
@@ -147,7 +148,22 @@ export function Dispatch(p: DialogProps) {
     d === 'N' ? '总调度席' : o.areas.find((a) => a.id === d)?.name + '区域调度席'
   )
   return (
-    <Modal title="调度指令" wide cls="dispatch" kicker="DISPATCH ORDERS" close={() => open(null)}>
+    <Modal
+      help={
+        tab === 'agc'
+          ? 'agc'
+          : tab === 'line' || tab === 'coupler'
+            ? 'switch'
+            : tab === 'alert'
+              ? 'alarms'
+              : 'power'
+      }
+      title="调度指令"
+      wide
+      cls="dispatch"
+      kicker="DISPATCH ORDERS"
+      close={() => open(null)}
+    >
       <div className="between dispatchIntro">
         <strong>
           <TowerControl /> {o.authority?.joint ? scope?.join(' · ') : (o.authority?.label ?? o.profile.name)}
@@ -287,6 +303,31 @@ export function Dispatch(p: DialogProps) {
                           set={(v) => setDraft({ id: unit.id, value: v, previous: unit.target })}
                         />
                       </div>
+                      {fullCoaching(o, p.learning.coaching) && !choice.restriction && unit.p != null && (
+                        <div className="coachInline">
+                          {Math.abs(value - unit.target) < 0.001
+                            ? tr(
+                                '填写新目标总值。当前可增 ' + num(Math.max(0, unit.cap - unit.p)) + ' MW。',
+                                'Enter the new total. Upward headroom is ' +
+                                  num(Math.max(0, unit.cap - unit.p)) +
+                                  ' MW.'
+                              )
+                            : value > unit.cap || value < (gen?.min ?? 0)
+                              ? tr('目标超出范围，先核对上下限。', 'Outside bounds. Check the allowed range.')
+                              : tr(
+                                  '相对实发 ' +
+                                    signed(value - unit.p) +
+                                    ' MW，延迟和爬坡合计约 ' +
+                                    (unit.delay + Math.ceil(Math.abs(value - unit.p) / unit.ramp)) +
+                                    ' 秒。',
+                                  'Change from actual ' +
+                                    signed(value - unit.p) +
+                                    ' MW. Delay and ramp take about ' +
+                                    (unit.delay + Math.ceil(Math.abs(value - unit.p) / unit.ramp)) +
+                                    ' s.'
+                                )}
+                        </div>
+                      )}
                       {choice.restriction && (
                         <div className="note amber">
                           <LockKeyhole />
@@ -295,7 +336,12 @@ export function Dispatch(p: DialogProps) {
                       )}
                       <button
                         className="primary"
-                        disabled={disabled || Math.abs(value - unit.target) < 0.001}
+                        disabled={
+                          disabled ||
+                          value < (gen?.min ?? 0) ||
+                          value > unit.cap ||
+                          Math.abs(value - unit.target) < 0.001
+                        }
                         onClick={() => order({ kind: dc ? 'dc' : 'generator', target: unit.id, mw: value })}
                       >
                         <Zap />
@@ -320,7 +366,31 @@ export function Dispatch(p: DialogProps) {
                       </p>
                     )}
                     <SwitchButtons edge={line} o={o} order={order} readOnly={readOnly} />
-                    <p>每步分别校验状态并记录操作票。分合闸后请核对回执和新潮流。</p>
+                    {fullCoaching(o, p.learning.coaching) ? (
+                      <div className="coachInline">
+                        {line.unavailable
+                          ? tr(
+                              '设备尚未释放。查看事件记录，再判断备用路径。',
+                              'Device still out of service. Check events and alternate feeds.'
+                            )
+                          : line.locks.some(Boolean)
+                            ? tr(
+                                '存在闭锁，查清挂牌和远控状态。',
+                                'Check tags and remote status for this lock.'
+                              )
+                            : line.positions.every((on) => !on) && line.kind === 'line'
+                              ? tr(
+                                  '两端都断开。若任务要求复役，依次核对首端、末端和票号。',
+                                  'Both ends are open. If restoration is required, check the from end first, then the to end and tickets.'
+                                )
+                              : tr(
+                                  '检查票号和理由。开关变位后核对回执和新潮流。',
+                                  'Include a ticket and reason. Verify the receipt and updated flows.'
+                                )}
+                      </div>
+                    ) : (
+                      <p>每步分别校验状态并记录操作票。分合闸后请核对回执和新潮流。</p>
+                    )}
                   </>
                 )}
                 {tab === 'agc' && (

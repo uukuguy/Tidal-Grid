@@ -50,6 +50,7 @@ with sync_playwright() as pw:
     try:
         page.goto(target, wait_until="commit")
         tap("演练中心")
+        tap("标准")
         tap("南屿区域调度席")
         page.locator('[data-course="island"]').tap()
         tap("载入演练")

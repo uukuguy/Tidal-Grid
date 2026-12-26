@@ -55,6 +55,7 @@ with sync_playwright() as pw:
         resize(1280, 720)
         shot("shared")
         btn("应急挑战")
+        btn("标准")
         expect(page.locator(".crisisCards button")).to_have_count(9)
         images = page.locator(".crisisCards button > img")
         expect(images).to_have_count(9)

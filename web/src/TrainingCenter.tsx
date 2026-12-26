@@ -48,6 +48,7 @@ export function TrainingCenter(p: DialogProps) {
     <Modal
       wide
       cls={'trainingCenter ' + (active === 'judgment' ? 'emergency judgment' : active)}
+      help={active === 'judgment' ? 'field' : 'scenarios'}
       title="演练中心"
       kicker={'当前 · ' + o.course.title + ' · ' + phase}
       close={() => open(null)}

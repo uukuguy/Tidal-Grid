@@ -103,7 +103,9 @@ export type Cue = {
   focus: Focus
   warn: boolean
 }
-type Board = Pick<Plans, 'active' | 'draft' | 'editing' | 'prediction' | 'pair' | 'lane'>
+type Board = Pick<Plans, 'active' | 'draft' | 'editing' | 'prediction' | 'pair' | 'lane'> & {
+  voltage?: boolean
+}
 type Seat = { view: View; area: string; selected: string; plans: Board }
 
 // The coach receives only the current player-facing observation and the
@@ -417,7 +419,42 @@ export function cueFor(
         line.unavailable
       )
     }
-    const u = o.units.find((a) => a.id === selected)
+    const dc = o.dc.find((a) => a.id === selected)
+    if (dc && canDispatch(o.authority, dc.id))
+      return cue(
+        'dc-' + dc.id,
+        tr('直流计划', 'DC schedule'),
+        !dc.online || dc.lock
+          ? tr('该直流当前不可调，核对退出和闭锁状态。', 'DC unavailable. Check the trip and locks.')
+          : tr(
+              '正向受送功率按计划爬坡，上限 ' + dc.cap.toFixed(1) + ' MW。留意并行交流通道。',
+              'The link ramps to its schedule, up to ' + dc.cap.toFixed(1) + ' MW. Watch parallel AC paths.'
+            ),
+        tr(
+          '核对送端、受端和线路方向。在推演里检查交流功率变化。',
+          'Check both terminals and the direction. Study AC flow changes.'
+        ),
+        'field',
+        tr('查看量测', 'Readings'),
+        'guide'
+      )
+    const u = o.units.find((a) => a.id === selected || a.bus === selected)
+    if (u?.voltageControl && plans.voltage)
+      return cue(
+        'voltage-' + u.id,
+        tr('机端电压', 'Terminal voltage'),
+        tr(
+          '目标范围 ' + u.voltageControl.min + '–' + u.voltageControl.max + ' pu。查看无功和远端电压。',
+          'Range ' + u.voltageControl.min + '–' + u.voltageControl.max + ' pu. Check Mvar and remote voltage.'
+        ),
+        tr(
+          '若要调出力，切换回有功。无功到限可能使实际电压偏离设定值。',
+          'Switch to active power for MW. Reactive limits can cause voltage to deviate from the target.'
+        ),
+        'entry',
+        tr('填写目标', 'Set target'),
+        'draft'
+      )
     if (u && canDispatch(o.authority, u.id)) {
       const p = u.p
       if (p == null || !availableUnits(o, []).includes(u))
