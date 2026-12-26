@@ -4,8 +4,8 @@
   "measurements": {
     "coldNational": {
       "requests": 10,
-      "uncompressedBytes": 2732416,
-      "transferBytes": 1512286,
+      "uncompressedBytes": 2733775,
+      "transferBytes": 1512735,
       "fullMaps": [
         "atlas"
       ],
@@ -16,9 +16,9 @@
         "barlow-latin-500-normal-BPAOfeC8.woff2",
         "barlow-latin-600-normal-DILqtrty.woff2",
         "barlow-latin-700-normal-A9pxMQ4z.woff2",
-        "index-BE7dhkI8.js",
+        "index-Cw-6Chv_.js",
         "index.html",
-        "local.worker-BFoI7MKe.js",
+        "local.worker-BQ6_kE_h.js",
         "style-BaOBPzCR.css"
       ]
     },
@@ -53,7 +53,7 @@
     "revisitHarbor": {
       "requests": 1,
       "uncompressedBytes": 26305,
-      "transferBytes": 6318,
+      "transferBytes": 6319,
       "fullMaps": [],
       "files": [
         "index.html"
@@ -65,11 +65,11 @@
     "perRequestMs": 0
   },
   "elapsedMs": {
-    "firstPaint": 1204,
-    "nationalControls": 5195,
-    "nationalHD": 5908,
-    "provinceStep": 1637,
-    "provinceHD": 1739
+    "firstPaint": 356,
+    "nationalControls": 2785,
+    "nationalHD": 3602,
+    "provinceStep": 2105,
+    "provinceHD": 2133
   },
   "checks": [
     "nine previews",
@@ -80,6 +80,6 @@
     "no API or WebSocket",
     "same-origin single-file upgrade with 2 shifts, plan B and export"
   ],
-  "standaloneBytes": 24859615,
-  "standaloneGzipBytes": 18035254
+  "standaloneBytes": 24860974,
+  "standaloneGzipBytes": 18035674
 }
