@@ -219,7 +219,7 @@
 
 ## 在本机运行
 
-[离线单页试玩版](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) 约 24.7 MB，包含仿真内核、地形、字体和合成数据。保存完整文件后，用现代桌面浏览器打开即可离线练习。
+[离线单页试玩版](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) 约 24.9 MB，包含仿真内核、地形、字体和合成数据。保存完整文件后，用现代桌面浏览器打开即可离线练习。
 
 从源码构建使用 **Node.js 24**，保留开发依赖。美术成品已随仓库提供。
 

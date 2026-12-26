@@ -1,4 +1,4 @@
-"""Play actual shifts through the interface in an isolated browser. No state injection."""
+"""Play shifts with a blank profile. Set TOUCH_FIRST=390x844 to use touch for the first handover."""
 
 import os
 import sys
@@ -33,15 +33,23 @@ with sync_playwright() as pw:
     def idle():
         page.locator(".loadingBar").wait_for(state="detached")
 
+    touch = False
+
+    def activate(control):
+        if touch:
+            control.tap()
+        else:
+            control.click()
+
     def click(name):
-        page.get_by_role("button", name=name, exact=True).first.click()
+        activate(page.get_by_role("button", name=name, exact=True).first)
         idle()
 
     def cue(name):
         expect(coach).to_have_attribute("data-cue", name)
 
     def act():
-        action.click()
+        activate(action)
         idle()
 
     def size(w=1440, h=900):
@@ -57,7 +65,10 @@ with sync_playwright() as pw:
             idle()
             if coach.count() and coach.get_attribute("data-cue") == "end":
                 break
-            click("值守")
+            if touch:
+                act()
+            else:
+                click("值守")
         cue("end")
         act()
         expect(page.locator(".resultBanner")).to_have_attribute("data-state", state)
@@ -73,7 +84,7 @@ with sync_playwright() as pw:
         act()
         target = dialog.locator("[data-coach-target]")
         name = target.locator("b").inner_text()
-        target.locator(".secondary").click()
+        activate(target.locator(".secondary"))
         idle()
         expect(dialog).to_have_count(0)
         return name
@@ -90,11 +101,17 @@ with sync_playwright() as pw:
         reason = page.locator("input[placeholder='记录处置意图']")
         reason.fill("核对供电和交换")
         if check_manual:
-            page.keyboard.press("F1")
+            if touch:
+                dialog.locator(".inlineHelp").tap()
+            else:
+                page.keyboard.press("F1")
             sheet = page.locator(".handbookOverlay")
             expect(sheet).to_be_visible()
             expect(sheet.locator(".helpArticle")).to_have_attribute("data-reading", "power")
-            page.keyboard.press("Escape")
+            if touch:
+                sheet.get_by_role("button", name="关闭", exact=True).tap()
+            else:
+                page.keyboard.press("Escape")
             expect(sheet).to_have_count(0)
             expect(reason).to_have_value("核对供电和交换")
         click("确认下令")
@@ -102,7 +119,7 @@ with sync_playwright() as pw:
 
     def dispatch(mw):
         page.locator('.powerControl input[type="number"]').fill(str(mw))
-        page.locator(".powerControl .send").click()
+        activate(page.locator(".powerControl .send"))
         expect(page.locator(".planCard").first).to_be_visible()
 
     def select_unit(unit, mw):
@@ -183,7 +200,12 @@ with sync_playwright() as pw:
         expect(dialog).to_have_count(0)
         cue("start")
         print("Idle prompt, persistence, bilingual help and restoring coaching OK", flush=True)
-        size()
+        viewport = os.getenv("TOUCH_FIRST")
+        touch = bool(viewport)
+        if viewport:
+            size(*map(int, viewport.split("x")))
+        else:
+            size()
         act()
         assert "岚港" in alarm()
         cue("port")
@@ -203,6 +225,11 @@ with sync_playwright() as pw:
         handed_over()
         report_next("dispatch-flex")
         expect(page.locator(".nextOffer")).to_contain_text("1 个")
+        if touch:
+            shot("touch-handover")
+            print("First watch, inline help and touch controls OK", viewport, flush=True)
+            touch = False
+            size()
         click("关闭")
         print("System desk → Yungang → issued a studied order → cleared first watch", flush=True)
         # Same measurements, two drafts. Neither study should use the shift clock or risk.

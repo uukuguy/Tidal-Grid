@@ -20,6 +20,7 @@ npm run build:vercel
 npm test
 node_modules/.bin/tsx scripts/judgment_check.ts --all
 .venv/bin/python scripts/coaching_test.py
+TOUCH_FIRST=390x844 .venv/bin/python scripts/coaching_test.py
 TRIAL_LANGUAGE=en .venv/bin/python scripts/briefing_test.py
 .venv/bin/python scripts/mobile_map_test.py
 ```

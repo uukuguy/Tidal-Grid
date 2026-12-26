@@ -219,7 +219,7 @@ Before changing device, browser, domain or file location, use **Archive → Expo
 
 ## Run locally
 
-The [offline edition](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) is one 24.7 MB HTML file. Save it and open it in a modern desktop browser. It includes the solver, terrain, fonts and synthetic data.
+The [offline edition](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) is one 24.9 MB HTML file. Save it and open it in a modern desktop browser. It includes the solver, terrain, fonts and synthetic data.
 
 For source builds, use **Node.js 24** with development dependencies installed. Production art is checked in.
 
