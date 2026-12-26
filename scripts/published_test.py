@@ -60,6 +60,30 @@ def check_release(dist):
     return results
 
 
+def edition(page):
+    repo = Path(__file__).resolve().parents[1]
+    version = json.loads((repo / "package.json").read_text())["version"]
+    notes = json.loads((repo / "data/release-notes.json").read_text())
+    with urlopen(url + "version.json", timeout=45) as res:
+        assert res.status == 200 and res.url == url + "version.json"
+        assert res.headers.get_content_type() == "application/json"
+        assert json.loads(res.read(8193)) == {"version": version, **notes}
+        caching = res.headers.get("cache-control", "")
+        if parts.hostname.endswith(".vercel.app"):
+            assert "no-store" in caching.lower(), caching
+    report.update(version=version, versionCache=caching)
+    badge = page.locator(".versionBadge")
+    expect(badge).to_have_attribute("title", "版本与更新 · v" + version)
+    badge.click()
+    expect(page.locator(".updateState")).to_contain_text("已是最新版本")
+    expect(page.locator("[data-release]")).to_have_attribute("data-release", version)
+    page.keyboard.press("Escape")
+    page.locator(".topbar .localOperator").click()
+    expect(page.locator(".crewGrid [data-member]")).to_have_count(6)
+    expect(page.locator("[data-member=default]")).to_be_visible()
+    page.keyboard.press("Escape")
+
+
 def boot(context, path=""):
     page = context.new_page()
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -158,6 +182,7 @@ with sync_playwright() as pw:
     try:
         desktop = fresh(1440, 900)
         p = home(desktop, "cold")
+        edition(p)
         expect(p.locator(".gridIdentity")).to_contain_text("总调度席")
         expect(p.locator(".missionRibbon")).to_contain_text("三星")
         expect(p.locator(".coachDock")).to_have_attribute("data-cue", "start")
@@ -178,6 +203,9 @@ with sync_playwright() as pw:
         expect(p.locator(".networkCanvas")).to_have_attribute("data-links", "59996")
         button(p, "经营区总览").click()
         button(p, "演练中心").click()
+        assert p.locator(".trainingModes [data-page]").evaluate_all(
+            "els=>els.map(e=>e.dataset.page)"
+        ) == ["library", "emergency", "judgment", "composer"]
         button(p, "应急挑战").click()
         incident_cards(p)
         button(p, "席位任务").click()
@@ -234,11 +262,18 @@ with sync_playwright() as pw:
             p.locator("dialog.stageGuide .primary").click()
             expect(p.locator(".missionMain h2")).to_have_text("极夜山口")
             terrain(p, "ridge", 2730)
+            expect(p.locator(".simClock strong")).to_have_text("17:48:45")
+            expect(p.locator(".watchWeather")).to_have_attribute("data-scene", "ice")
+            expect(p.locator(".watchBadge")).to_have_attribute("data-mode", "emergency")
+            p.screenshot(path=args.out / f"blizzard-{width}.png")
             ctx.close()
             print("Passed snow incident", width, len(titles), flush=True)
 
         assert not errors, errors
         report["checks"] = [
+            "installed release and same-origin version manifest match",
+            "six optional dispatchers and the default identity",
+            "Emergency before advanced Field calls, Snowfield blizzard at 17:48:45",
             "guided first watch, live coaching, 16 help topics",
             "English field-call link opens nine cards without replacing the current shift",
             "50,000 buses and 59,996 links",

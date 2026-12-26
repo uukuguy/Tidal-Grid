@@ -125,6 +125,10 @@
   .app:not(.quiet) .coachDock .coachBadge svg {
     animation: coachIn 0.7s ease 2 alternate;
   }
+  /* A player can open another panel in the middle of the 1.4 s entrance. */
+  .app[data-covered] .coachDock .coachBadge svg {
+    animation-play-state: paused;
+  }
   @keyframes coachIn {
     from {
       transform: translateY(2px);

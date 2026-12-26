@@ -145,7 +145,18 @@ with sync_playwright() as pw:
         expect(page.locator("dialog.emergency")).to_be_visible()
         expect(page.locator(".gridIdentity")).to_contain_text("云港区域调度席")
         expect(page.locator(".missionRibbon")).to_have_count(1)
+        # Scores are per tier. The prior Guided clear predates the switch to Standard in Yungang.
+        isles = next(
+            s["options"] for s in before["record"]["shifts"] if s["options"]["course"] == "alert-isles"
+        )
+        assert isles.get("tier", "standard") == ("guided" if args.current_rules else "standard")
+        if args.current_rules:
+            expect(page.locator("[data-incident=alert-isles] .lit")).to_have_count(0)
+            btn("跟班")
         expect(page.locator("[data-incident=alert-isles] .lit")).to_have_count(3)
+        if args.current_rules:
+            btn("标准")
+            expect(page.locator("[data-incident=alert-isles] .lit")).to_have_count(0)
         page.keyboard.press("Escape")
         check_branch()
         btn("复盘档案")

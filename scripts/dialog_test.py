@@ -103,7 +103,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(500)
         # Both a selected station and the two ends of the tripped line are in the scene.
         assert page.evaluate("""()=>document.getAnimations()
-            .filter(a=>['pulse','faultEcho','studyTrace','powerGesture'].includes(a.animationName))
+            .filter(a=>['pulse','faultEcho','studyTrace','powerGesture','coachIn'].includes(a.animationName))
             .every(a=>a.playState==='paused')"""), name
         page.evaluate(observe)
         first = page.screenshot(path=out / (name + ".png"))

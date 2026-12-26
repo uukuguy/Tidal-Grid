@@ -125,9 +125,23 @@ with sync_playwright() as pw:
         with page.expect_response("**/version.json"):
             page.evaluate("window.dispatchEvent(new Event('online'))")
         expect(page.locator(".versionBadge[data-update]")).to_have_count(0)
+        # Expire only the focus throttle. The simulation is paused and the browser timer stays real.
+        before = len(requests)
+        page.evaluate("window.dispatchEvent(new Event('focus'))")
+        assert len(requests) == before
+        notice = fresh
+        with page.expect_response("**/version.json"):
+            page.evaluate("""()=>{
+              const now = Date.now
+              try {
+                Date.now = () => now() + 61000
+                window.dispatchEvent(new Event('focus'))
+              } finally {Date.now = now}
+            }""")
+        expect(badge).to_have_attribute("data-update", fresh["version"])
         assert not errors, errors
         print(
-            "PASS startup, periodic, running, manual, later, rollback, tab return, offline, failed save, reload, online"
+            "PASS startup, periodic, running, manual, later, rollback, tab return, offline, failed save, reload, online, focus"
         )
     finally:
         browser.close()
