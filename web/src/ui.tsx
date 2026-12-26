@@ -403,6 +403,7 @@ export type Panel =
   | 'quick'
   | 'archive'
   | 'guide'
+  | 'field'
   | 'search'
   | 'net'
   | 'chart'

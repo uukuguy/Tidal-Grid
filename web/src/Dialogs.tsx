@@ -1,3 +1,5 @@
+import { FieldPanel, FieldLink, Balance } from './FieldReadings'
+import { tr, fullCoaching } from './coach'
 import { CoachingPrefs } from './Coach'
 import { locale } from './i18n/locale'
 import { Repository } from './i18n/Links'
@@ -155,7 +157,7 @@ export function Empty({ text }: { text: string }) {
     </div>
   )
 }
-function Confirm({ o, open, intent: i, busy, send }: DialogProps & { intent: Intent }) {
+function Confirm({ o, open, intent: i, busy, send, learning }: DialogProps & { intent: Intent }) {
   const close = () => open(null)
   const [ticket, setTicket] = useState(''),
     [reason, setReason] = useState(''),
@@ -256,6 +258,29 @@ function Confirm({ o, open, intent: i, busy, send }: DialogProps & { intent: Int
           {error && <p className="red">{error}</p>}
         </div>
       )}
+      {fullCoaching(o, learning.coaching) && (
+        <div className="coachInline">
+          {i.kind === 'switch' && (!ticket.trim() || !reason.trim())
+            ? tr(
+                '先补齐票号和理由。缺一项可能失去第三颗星。',
+                'Enter a ticket and a reason. A missing field can cost the third star.'
+              )
+            : pred && pred.summary.unserved > 0
+              ? tr(
+                  '预演后仍有失供。核实这是否只是恢复供电的中间步骤。',
+                  'Load remains unserved in the preview. Check whether this is an intermediate step.'
+                )
+              : advance && step
+                ? tr(
+                    '勾选后只推进到这道令生效。回到地图还要继续观察，直到自动交班。',
+                    'With this option on, time advances to execution. Keep watching from the map until automatic handover.'
+                  )
+                : tr(
+                    '签发后请留意操作记录，让时间走到回执。',
+                    'After issue, advance time to receive the execution result in the order log.'
+                  )}
+        </div>
+      )}
       {step && <CheckField label="提交后推进至预计生效时刻" value={advance} set={tick} />}
       <div className="modalFoot">
         <button className="secondary" onClick={close}>
@@ -339,7 +364,8 @@ function AGCPanel({ o, order, readOnly, open, drafting }: DialogProps) {
     </Modal>
   )
 }
-function Guide({ o, area, open, run, busy, replay }: DialogProps) {
+function Guide(p: DialogProps) {
+  const { o, area, open, run, busy, replay } = p
   return (
     <Modal
       title={o.course.title}
@@ -354,12 +380,29 @@ function Guide({ o, area, open, run, busy, replay }: DialogProps) {
           {o.course.goal}
         </span>
       </div>
+      {o.mission && <FieldLink p={p} />}
       {o.mission && <Milestones goal={o.mission} />}
       {o.hint && (
         <details className="mentor">
           <summary>调度提示 · 主动求助</summary>
-          {o.mission?.hint && <p>{o.mission.hint}</p>}
-          <p>{o.hint}</p>
+          {o.mission?.training.tier === 'guided' ? (
+            <>
+              {o.mission?.hint && <p>{o.mission.hint}</p>}
+              <p>{o.hint}</p>
+            </>
+          ) : (
+            <p>
+              {o.mission?.training.tier === 'standard'
+                ? tr(
+                    '从量测对照看失供、通道余量和备用。换一个调度对象推演，比较变化方向。',
+                    'Check lost load, margins and reserve in Field readings. Study a different resource and compare the direction of change.'
+                  )
+                : tr(
+                    '对照量测、回执、操作票和阶段目标逐项复核。',
+                    'Cross-check readings, receipts, tickets and milestones.'
+                  )}
+            </p>
+          )}
           <ol className="steps">
             <li>空格切换运行和暂停，使用单步或 +30s 观察事件边界。</li>
             <li>在底部拟令。拖动电厂到另一座电厂可调配出力。拖动指令换序，对比方案 A、B。</li>
@@ -397,6 +440,7 @@ function Limits({ o, open }: DialogProps) {
   const s = o.summary
   return (
     <Modal title="模型与计算状态" kicker="SOLVER / QUASI-STATIC AC" close={() => open(null)}>
+      <Balance o={o} />
       <h3>
         {o.profile.name} · {o.profile.type}
       </h3>
@@ -460,6 +504,8 @@ export function Dialogs(p: DialogProps) {
       return <TrainingCenter {...p} />
     case 'quick':
       return o.mode === 'practice' && !p.replay ? <QuickSwitch {...p} /> : null
+    case 'field':
+      return <FieldPanel p={p} />
     case 'guide':
       return <Guide {...p} />
     case 'limits':

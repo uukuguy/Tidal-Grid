@@ -4,6 +4,7 @@ import { Episode } from '../engine/episode'
 import { CreateSchema, generate } from '../engine/scenario'
 import { mission } from '../engine/mission'
 import { trend, type Listing, type Live } from '../engine/runtime'
+import { study } from '../engine/planning'
 import { watch } from '../engine/watch'
 import { reproduce } from '../server/reproduce'
 import { cueFor, importantAlarm } from '../web/src/coach'
@@ -130,6 +131,17 @@ test('an explicit single-incident watch preserves the old campaign, pauses on a 
   assert.equal(a.target, 'D10')
   ep.command({ intent: { kind: 'ack', target: a.id }, id: 'a', version: ep.s.v, ticket: '', reason: '' })
   assert.equal(suggestion(live(ep))?.action, 'port')
+  const preview = (mw: number) =>
+    study(ep, { version: ep.s.v, steps: [{ kind: 'generator', target: 'G2', mw }] })
+  const under = preview(1082)
+  assert.equal(under.criteria!.length, 2)
+  assert.equal(under.criteria![0].met, false)
+  const full = preview(1292)
+  assert.ok(full.criteria!.every((s) => s.met))
+  // Execution delay leaves only 27 s of ramp time on this 30 s horizon.
+  assert.match(full.criteria![0].projected, /216\.0 MW/)
+  assert.ok(full.ramping)
+  assert.equal(ep.s.t, 30)
   const order = ep.command({
     intent: { kind: 'generator', target: 'G2', mw: 1292 },
     id: 'b',
@@ -140,6 +152,8 @@ test('an explicit single-incident watch preserves the old campaign, pauses on a 
   assert.equal(suggestion(live(ep))?.key, 'pending')
   ep.advance(order.due! - ep.s.t)
   assert.equal(suggestion(live(ep))?.key, 'ramp-G2')
+  watch(ep)
+  assert.ok(preview(1272).criteria![0].met, 'later studies retain the gain made by the first order')
   while (!ep.end) watch(ep)
   assert.equal(mission(ep)?.stars, 3)
   assert.equal(suggestion(live(ep))?.action, 'report')

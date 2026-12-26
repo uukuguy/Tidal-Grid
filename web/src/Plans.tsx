@@ -1,3 +1,6 @@
+import { fullCoaching, studyFeedback, tr } from './coach'
+import type { Coaching } from './learning'
+import { StudyTargets, shortReading } from './FieldReadings'
 import { useState } from 'react'
 import type { PlanMemory } from './progress'
 import {
@@ -323,8 +326,14 @@ export function PlanBoard({ o, plans: p, busy, open, select, study }: Props & { 
           >
             <ChartNoAxesCombined />
             <span>{p.projection ? '实况' : '叠加'}</span>
-            <b>失供 {delta(current.unserved, impact.unserved, ' MW')}</b>{' '}
-            <b>峰值 {delta(current.peak, impact.peak, '百分点')}</b>
+            {prediction?.dispatch ? (
+              <b>{shortReading(prediction.dispatch)}</b>
+            ) : (
+              <>
+                <b>失供 {delta(current.unserved, impact.unserved, ' MW')}</b>{' '}
+                <b>峰值 {delta(current.peak, impact.peak, '百分点')}</b>
+              </>
+            )}
           </button>
         ) : (
           <span className={stale ? 'amber' : ''}>
@@ -364,7 +373,15 @@ function forecast(s: Study) {
     ['电压越限', s.end.voltage + ' 处'],
   ]
 }
-export function ReviewPlans({ o, plans: p, study, issue, busy, select }: Props) {
+export function ReviewPlans({
+  o,
+  plans: p,
+  study,
+  issue,
+  busy,
+  select,
+  coaching,
+}: Props & { coaching: Coaching }) {
   const { draft, lane } = p
   const end = p.prediction
   const close = () => p.review(false)
@@ -378,6 +395,35 @@ export function ReviewPlans({ o, plans: p, study, issue, busy, select }: Props) 
         <span>最高负载率 {num(o.summary.peak)}%</span>
         <span>上调备用 {num(o.summary.reserve)} MW</span>
       </div>
+      {ready && fullCoaching(o, coaching) && (
+        <div className="coachInline">
+          {end
+            ? (studyFeedback(end, o) ??
+              (draft.steps.length > 1
+                ? tr(
+                    '下方只会核对当前方案的第一令。收到回执后，再推演余下步骤。',
+                    'Only the first order of the active plan will be checked. Study the remaining steps again after its receipt.'
+                  )
+                : tr(
+                    '推演末读数符合目标。核对首令，签发后观察回执和复稳计时。',
+                    'End readings meet the targets. Check the first order, then monitor its receipt and the hold timer.'
+                  )))
+            : draft.error
+              ? tr(
+                  '先检查报错步骤。可以换序、移除一步或回到地图改拟。',
+                  'Inspect the blocked step. Reorder it, remove it or return to the map to draft again.'
+                )
+              : o.canStudy
+                ? tr(
+                    '可先推演当前方案，再核对首令。换到另一套方案做对比，草案会保留。',
+                    'Study the active plan before issuing it. Drafts stay in place when you switch plans.'
+                  )
+                : tr(
+                    '当前无法推演。检查量测和设备状态。',
+                    'Studies unavailable. Check the meters and device state.'
+                  )}
+        </div>
+      )}
       <div className="twinPlans">
         {p.lanes.map((d, n) => {
           const s = p.fresh(d)
@@ -441,6 +487,7 @@ export function ReviewPlans({ o, plans: p, study, issue, busy, select }: Props) 
                   <div className="studyTime">
                     推演至 {clock(o, s.end.t)} · {s.end.t - s.start} 秒
                   </div>
+                  {o.mission && <StudyTargets s={s} goal={o.mission} />}
                   <div className="forecast">
                     {forecast(s).map(([name, value]) => (
                       <div key={name}>

@@ -1,0 +1,109 @@
+import { ArrowRight, GitFork, Shuffle, Trophy } from 'lucide-react'
+import { tierNames } from '../../engine/difficulty'
+import { contrastKey } from '../../engine/dispatchDraw'
+import type { Mission } from '../../engine/mission'
+import type { DialogProps } from './Dialogs'
+import { suggestedLesson } from './learning'
+import { display } from './i18n/english'
+import { tr } from './coach'
+
+const fresh = () => crypto.getRandomValues(new Uint32Array(1))[0]
+export function NextShift({ p, goal }: { p: DialogProps; goal: Mission }) {
+  const { o, busy, learning: l, catalog, start } = p
+  const current = p.report?.course.id
+  if (!current || p.report?.mode !== 'practice' || !['learner', 'local'].includes(catalog.actor.role))
+    return null
+  const cleared = goal.items[2].done
+  const key = goal.dispatch?.key
+  const repeat = catalog.courses.find((c) => c.kind === '研判' && c.id === current)
+  const next = catalog.courses.find((c) => c.id === suggestedLesson(l, current))
+  const tier = display(tierNames[l.next])
+  const sameDifficulty = goal.training.tier
+  function launch(c: NonNullable<typeof next>, same?: boolean) {
+    const again = same != null && key != null
+    const seed = again ? contrastKey(key!, fresh(), same) : fresh()
+    start(
+      {
+        tier: again ? sameDifficulty : l.next,
+        model: c.model,
+        course: c.id,
+        mode: 'practice',
+        snapshot: 'evening',
+        seed,
+      },
+      undefined,
+      c.model === 'union' ? 'national' : 'scene'
+    )
+  }
+  const advice =
+    l.choice !== 'auto'
+      ? tr('已固定为' + tier + '。从帮助中可恢复自动调节。', 'Fixed at ' + tier + '. Restore Auto in Help.')
+      : l.next === 'guided'
+        ? tr(
+            '再通过 ' + (3 - l.count) + ' 个不同任务进入标准。',
+            'Clear ' +
+              (3 - l.count) +
+              ' more distinct mission' +
+              (l.count === 2 ? '' : 's') +
+              ' for Standard.'
+          )
+        : l.next === 'standard'
+          ? tr(
+              '标准档收起逐步带教。进阶至极限需通过 6 个不同任务，其中标准及以上 ' +
+                Math.min(l.independent, 3) +
+                '/3。',
+              'Standard gives fewer cues. For Expert, clear 6 different missions, including ' +
+                Math.min(l.independent, 3) +
+                '/3 on Standard or higher.'
+            )
+          : tr(
+              '极限档会追加跳闸与短时缺测。检查两端，留足恢复时间。',
+              'Expert adds a trip and missing readings. Check both ends and leave time to restore service.'
+            )
+  if (!cleared && key == null) return null
+  return (
+    <section className="nextShift" aria-label={tr('下一班', 'Next shift')}>
+      {cleared && next && (
+        <div className="nextOffer">
+          <div>
+            <strong>
+              <Trophy size={15} />
+              {tr(
+                '已三星通关 ' + l.count + ' 个不同任务',
+                l.count + ' distinct ' + (l.count === 1 ? 'mission' : 'missions') + ' cleared'
+              )}
+            </strong>
+            <small>{advice}</small>
+          </div>
+          <button
+            className="primary"
+            data-next={next.id}
+            data-difficulty={l.next}
+            disabled={busy}
+            onClick={() => launch(next)}
+          >
+            {tr('下一班', 'Next')} · {next.title} · {tier}
+            <ArrowRight size={15} />
+          </button>
+        </div>
+      )}
+      {repeat && key != null && (
+        <div className="varyShift">
+          <span>
+            {tierNames[sameDifficulty]} · {tr('局号', 'Seed')} {key}
+          </span>
+          {goal.dispatch?.followUp && (
+            <button data-retry="turn" disabled={busy} onClick={() => launch(repeat, true)}>
+              <GitFork size={14} />
+              {tr('同首警，换后续', 'Same start, new turn')}
+            </button>
+          )}
+          <button data-retry="open" disabled={busy} onClick={() => launch(repeat, false)}>
+            <Shuffle size={14} />
+            {tr('换个开局', 'New opening')}
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}

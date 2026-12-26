@@ -1,6 +1,7 @@
 import { locale } from './i18n/locale'
 import { display, matches } from './i18n/english'
 import { useEffect, useRef, useState } from 'react'
+import { NextShift } from './NextShift'
 import { ResultBanner } from './WinConditions'
 import { ScoreDetails, safetyHint } from './ScoreDetails'
 import {
@@ -31,7 +32,8 @@ import type { LogItem } from '../../engine/episode'
 import type { Report, Finding, Verdict } from '../../engine/evaluation'
 import { call, offline } from './client'
 import { LocalFiles } from './LocalFiles'
-import { importantAlarm, tr } from './coach'
+import { FieldReadings } from './FieldReadings'
+import { importantAlarm, tr, fullCoaching } from './coach'
 import { priorityAlarms } from './ui'
 import { tierNames } from '../../engine/difficulty'
 import { Stars, Milestones } from './Milestones'
@@ -168,18 +170,14 @@ export function Ledger({ o, panel, open, select, order, readOnly, learning, repl
         ))}
       </div>
       {err && <p className="red">{err}</p>}
-      {tab === 0 &&
-        learning.coaching !== 'off' &&
-        !replay &&
-        o.mission?.training.tier === 'guided' &&
-        importantAlarm(o) && (
-          <div className="coachInline">
-            {tr(
-              '先确认高亮的故障告警。确认只记录接报，随后还要处理供电问题。',
-              'Acknowledge the highlighted alarm first. It records receipt. Restoring supply is a separate step.'
-            )}
-          </div>
-        )}
+      {tab === 0 && fullCoaching(o, learning.coaching) && !replay && importantAlarm(o) && (
+        <div className="coachInline">
+          {tr(
+            '先确认高亮的故障告警。确认只记录接报，随后还要处理供电问题。',
+            'Acknowledge the highlighted alarm first. It records receipt. Restoring supply is a separate step.'
+          )}
+        </div>
+      )}
       {tab === 0 ? (
         <div className="list">
           {priorityAlarms(o).map((a) => (
@@ -453,6 +451,7 @@ export function Results(p: DialogProps & { report: Report }) {
           }}
         />
       )}
+      {r.mission && <NextShift p={p} goal={r.mission} />}
       <div className="between reportMeta">
         <span>
           {r.model.name} · {r.snapshot.name} · {time(r.elapsed)} {r.parent ? ' · 分支练习' : ''}
@@ -584,6 +583,7 @@ export function Results(p: DialogProps & { report: Report }) {
         </section>
         {r.mission && (
           <section hidden={tab !== 5}>
+            <FieldReadings o={p.o} goal={r.mission} seek={seek} />
             <Milestones goal={r.mission} seek={seek} />
           </section>
         )}

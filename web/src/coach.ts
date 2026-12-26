@@ -1,20 +1,86 @@
+import { canDispatch } from '../../engine/authority'
+import { availableUnits } from '../../engine/redispatch'
 import type { Live } from '../../engine/runtime'
 import type { Plans } from './Plans'
 import type { View } from './ui'
 import { locale } from './i18n/locale'
 import { display } from './i18n/english'
 import { statusFor } from './missionStatus'
+import type { Study } from '../../engine/planning'
 import type { Learning } from './learning'
 
 export const tr = (zh: string, en: string) => (locale() === 'en' ? en : zh)
 export const signed = (value: number | null, digits = 1) =>
   value == null ? '—' : (value >= 0 ? '+' : '') + value.toFixed(digits)
+export function fullCoaching(o: Live, style: Learning['coaching']) {
+  return (
+    o.mode === 'practice' &&
+    (style === 'detailed' || (style === 'adaptive' && o.mission?.training.tier === 'guided'))
+  )
+}
+
+// One immediate, observable consequence beats a list of generic warnings.
+// A forecast must never pronounce a win. Later incidents and the actual
+// crossing time of the remaining hold are still unknown.
+export function studyFeedback(s: Study, o: Live) {
+  const m = o.mission,
+    limit = m?.budget
+  const remaining = m?.training.orders == null ? undefined : m.training.orders - m.used
+  const end = s.end
+  if (remaining != null && s.stages.length > remaining)
+    return tr(
+      '剩余 ' + remaining + ' 令，整套执行会超额。',
+      'Only ' + remaining + ' orders left. This sequence would exceed the cap.'
+    )
+  if (limit && s.dispatch && s.dispatch.exposure > limit.riskSeconds - limit.exposure)
+    return tr(
+      '推演期间风险将超时。对比生效更早的方案。',
+      'The study exceeds the time at risk. Compare a faster response.'
+    )
+  if (end.unserved == null)
+    return tr('推演末供电状态仍待核。', 'Supply is still unverified at the end of the study.')
+  if (end.unserved > 0)
+    return tr(
+      '推演末仍有 ' + end.unserved.toFixed(1) + ' MW 失供。先查恢复路径。',
+      'Still ' + end.unserved.toFixed(1) + ' MW unserved. Check the restoration path.'
+    )
+  if (end.voltage)
+    return tr(
+      '推演末仍有电压越限，检查机端目标和无功余量。',
+      'Voltage is out of range. Check voltage targets and reactive headroom.'
+    )
+  if (end.agc || end.low)
+    return tr(
+      '调节余量不足，检查参与机组和备用。',
+      'Insufficient flexibility. Check participating units and reserve.'
+    )
+  if (!s.safe)
+    return tr(
+      '推演末仍有越限。查看重载通道和交换。',
+      'Limits are still exceeded. Check loaded corridors and interchange.'
+    )
+  if (s.dispatch?.inBand && !s.dispatch.inLimit)
+    return tr(
+      '计划已满足，通道仍超限。试试改变出力分配。',
+      'On schedule but over the corridor limit. Try redistributing output.'
+    )
+  if (s.criteria?.some((c) => !c.met))
+    return s.ramping
+      ? tr(
+          '目标尚未全达成，推演末还有机组或直流在爬坡。',
+          'Some targets remain unmet. Ramps continue past the study.'
+        )
+      : tr(
+          '推演末仍有目标未满足。核对读数，再试另一套方案。',
+          'Check the unmet targets in Review and try a second plan.'
+        )
+}
 type CueAction =
   | 'watch'
   | 'ledger'
   | 'port'
   | 'unit'
-  | 'edit'
+  | 'entry'
   | 'dispatch'
   | 'guide'
   | 'review'
@@ -107,7 +173,7 @@ export function cueFor(
   if (alarm)
     return cue(
       'alarm-' + alarm.origin,
-      tr('先读首报', 'Read the alarm'),
+      alarm.origin === goal.first?.v ? tr('先读首报', 'Read the alarm') : tr('新告警', 'New alarm'),
       display(alarm.text) +
         ' · ' +
         tr('打开告警并确认，故障仍需处置。', 'Acknowledge it, then address the fault.'),
@@ -219,27 +285,15 @@ export function cueFor(
         tr('开始推演', 'Study'),
         'study'
       )
-    const estimate = forecast?.dispatch
-    const unsafe =
-      forecast &&
-      (!!forecast.end.hot ||
-        !!forecast.end.voltage ||
-        forecast.end.low ||
-        forecast.end.exchange ||
-        !!forecast.end.unserved ||
-        !!(estimate && (!estimate.inBand || !estimate.inLimit)))
+    const unsafe = forecast ? studyFeedback(forecast, o) : undefined
     return cue(
       'review',
       tr('复核方案', 'Review draft'),
-      unsafe
-        ? tr(
-            '推演末仍有压力。看清超限与爬坡，再决定是否修改。',
-            'Pressure remains in the study. Check limits and ramps before deciding.'
-          )
-        : tr(
-            '核对目标和执行顺序。确认后，逐条签发。',
-            'Check the targets and sequence, then issue one order at a time.'
-          ),
+      unsafe ??
+        tr(
+          '核对目标和执行顺序。确认后，逐条签发。',
+          'Check the targets and sequence, then issue one order at a time.'
+        ),
       tr(
         '如果还有步骤，回执到达后用新读数重新推演。',
         'After each receipt, run a fresh study of the remaining steps.'
@@ -250,6 +304,22 @@ export function cueFor(
       !!unsafe
     )
   }
+  if (detailed && plans.pair)
+    return cue(
+      'pair',
+      tr('双机分担', 'Redispatch'),
+      tr(
+        '一台减、另一台等量增加。留意两台的延时和爬坡差别。',
+        'Lower one target and raise the other by the same MW. Compare delays and ramp rates.'
+      ),
+      tr(
+        '两道令依次执行。先增还是先减会改变中间几秒的负载率。比较方案 A 和 B。',
+        'Orders execute in sequence. Compare the loading when raising first versus lowering first.'
+      ),
+      'field',
+      tr('核对余量', 'Headroom'),
+      'order'
+    )
   const ramp =
     o.units.find((u) => u.connected && u.p != null && Math.abs(u.target - u.p) > 0.05) ??
     o.dc.find((u) => u.online && u.p != null && Math.abs(u.target - u.p) > 0.05)
@@ -321,7 +391,99 @@ export function cueFor(
       )
     return
   }
-  if (o.intro && !plans.pair) {
+  if (plans.editing && plans.active) {
+    const line = o.network.edges.find((e) => e.id === selected && e.kind !== 'transformer')
+    if (line) {
+      const statuses = line.positions
+        .map((on, i) => (line.locks[i] ? display(line.locks[i]) : on ? tr('合', 'Closed') : tr('分', 'Open')))
+        .join(' / ')
+      return cue(
+        'position-' + line.id,
+        tr('核对位置', 'Switch positions'),
+        display(line.name) +
+          ' · ' +
+          statuses +
+          ' · ' +
+          (line.unavailable
+            ? tr('仍在退出，合闸前先查释放状态。', 'Out of service. Check release before closing.')
+            : tr('复核两侧供电，先试算再签票。', 'Check both sides. Study before issuing.')),
+        tr(
+          '线路两端分别操作，母联只用一令。确认时填好票号和理由。',
+          'Line ends are separate. A coupler uses one order. Record the ticket and reason.'
+        ),
+        'field',
+        tr('查路径', 'Paths'),
+        'order',
+        line.unavailable
+      )
+    }
+    const u = o.units.find((a) => a.id === selected)
+    if (u && canDispatch(o.authority, u.id)) {
+      const p = u.p
+      if (p == null || !availableUnits(o, []).includes(u))
+        return cue(
+          'unit-unavailable',
+          tr('调节受限', 'Unavailable'),
+          display(u.name) +
+            ' · ' +
+            tr(
+              '检查是否离线、闭锁、已有待执行令或参与 AGC。',
+              'Check connection, locks, pending orders or AGC.'
+            ),
+          observe,
+          'field',
+          tr('比较机组', 'Compare'),
+          'guide',
+          true
+        )
+      const inc = Math.max(0, u.cap - p),
+        dec = Math.max(0, p - u.min)
+      const err = d?.deviation,
+        increasing = o.intro || (err != null && err > (d?.limit ?? 0))
+      const decreasing = err != null && err < -(d?.limit ?? 0)
+      const room = increasing ? inc : dec
+      const short = (increasing || decreasing) && err != null && Math.abs(err) > room + (d?.limit ?? 0)
+      const message = increasing
+        ? tr('可增 ' + inc.toFixed(1), 'Up ' + inc.toFixed(1))
+        : decreasing
+          ? tr('可降 ' + dec.toFixed(1), 'Down ' + dec.toFixed(1))
+          : tr(
+              '可降 ' + dec.toFixed(1) + '，可增 ' + inc.toFixed(1),
+              'Down ' + dec.toFixed(1) + ', up ' + inc.toFixed(1)
+            )
+      return cue(
+        'unit-' + u.id,
+        tr('拟定出力', 'Set output'),
+        display(u.name) +
+          ' · ' +
+          message +
+          ' MW · ' +
+          (short
+            ? tr('可分给多台。填目标总值。', 'Consider a split. Enter the new total.')
+            : tr('填调整后的总值，再编入方案。', 'Enter the new total and add to the plan.')),
+        tr(
+          '实发 ' +
+            p.toFixed(1) +
+            ' MW，范围 ' +
+            u.min +
+            '–' +
+            u.cap.toFixed(1) +
+            ' MW。目标 = 实发 + 增发量或实发 − 减发量。比较两种分担方式。',
+          'Now ' +
+            p.toFixed(1) +
+            ' MW, range ' +
+            u.min +
+            '–' +
+            u.cap.toFixed(1) +
+            ' MW. Add or subtract the change to get the new total. Compare two allocations.'
+        ),
+        'entry',
+        tr('填写目标', 'Set target'),
+        'draft'
+      )
+    }
+  }
+  if (o.intro) {
     const outside = view === 'national' || view === 'all' || area !== ''
     if (outside)
       return cue(

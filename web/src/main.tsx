@@ -385,6 +385,7 @@ function App() {
         p === 'library' ||
         p === 'quick' ||
         p === 'guide' ||
+        p === 'field' ||
         p === 'settings' ||
         p === 'emergency' ||
         p === 'judgment' ||
@@ -742,7 +743,7 @@ function App() {
     save('tide-audio', audio ? 'off' : 'on')
   }
   const notice = toast &&
-    (toast.type === 'error' || !['report', 'guide', 'finish'].includes(panel ?? '')) && (
+    (toast.type === 'error' || !['report', 'guide', 'field', 'finish'].includes(panel ?? '')) && (
       <div className={'toast ' + toast.type} role="status">
         {toast.type === 'error' ? <AlertTriangle /> : toast.type === 'ok' ? <Check /> : <Info />}
         {toast.msg}
@@ -768,17 +769,21 @@ function App() {
       case 'unit':
         select('G2')
         break
-      case 'edit':
-        plans.edit(true)
+      case 'entry': {
+        const input = document.querySelector<HTMLInputElement>(
+          '.controlDeck .powerControl input[type="number"]:enabled'
+        )
+        if (input) {
+          input.focus()
+          input.select()
+        } else open('field')
         break
+      }
       case 'study':
         study()
         break
       case 'review':
         plans.review(true)
-        break
-      case 'field':
-        open('guide')
         break
       case 'help':
         open('settings')
@@ -934,7 +939,9 @@ function App() {
           toggle,
         }}
       />
-      {plans.reviewing && !panel && <ReviewPlans {...{ o, plans, busy, open, select, study, issue }} />}
+      {plans.reviewing && !panel && (
+        <ReviewPlans coaching={coaching} {...{ o, plans, busy, open, select, study, issue }} />
+      )}
       {panel && (
         <Dialogs
           drafting={plans.active}

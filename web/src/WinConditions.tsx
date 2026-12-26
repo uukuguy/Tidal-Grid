@@ -43,6 +43,7 @@ export function WinRule({ rules = presetRules }: { rules?: Mission['handover']['
 }
 
 // Belongs to the map's layout so it cannot cover a station, tool or order.
+import { shortReading } from './FieldReadings'
 export function MissionRibbon({
   goal,
   open,
@@ -92,7 +93,13 @@ export function MissionRibbon({
     >
       {goal.budget && (
         <span className="touchObjective">
-          {s.end ? resultTitle(goal) : s.locked ? s.reasons[0].text : objective}
+          {s.end
+            ? resultTitle(goal)
+            : s.locked
+              ? s.reasons[0].text
+              : goal.dispatch
+                ? shortReading(goal.dispatch)
+                : objective}
         </span>
       )}
       <strong>

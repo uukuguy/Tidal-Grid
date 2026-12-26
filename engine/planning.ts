@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { CommandSchema } from './commands'
 import { dispatchMeters } from './judgment'
-import { withinOperatingLimits } from './objective'
+import { objective, withinOperatingLimits } from './objective'
 import type { Episode, Frame } from './episode'
 
 // A decision board holds alternative dispatch sequences, never a reference
@@ -63,6 +63,10 @@ export function study(ep: Episode, input: z.infer<typeof StudySchema>) {
   // Measure the same two contractual constraints against the real opening
   // meters, never against the first frame of this short study. Count only
   // additional exposure in the frozen-input horizon. It is not a grade.
+  // The goal is measured from the beginning of the real shift. Comparing
+  // against a cloned study's frame zero would discard earlier dispatch.
+  const active = !['教员编排', '自主编排'].includes(ep.scenario.source)
+  const task = active ? objective(ep) : undefined
   const { rubric } = ep.scenario
   const contract =
     rubric?.kind === 'incident' && rubric.metric === 'schedule' && ep.scenario.source === '合成应急挑战'
@@ -98,6 +102,16 @@ export function study(ep: Episode, input: z.infer<typeof StudySchema>) {
     stages,
     trace,
     end: point(temp.current),
+    criteria: task?.steps.map((step) => ({
+      label: step.label,
+      now: step.read(ep.current),
+      projected: step.read(temp.current),
+      met: step.ok(temp.current),
+    })),
+    safe: withinOperatingLimits(temp.current),
+    ramping: [...end.units.filter((u) => u.connected), ...end.dc.filter((d) => d.online)].some(
+      (a) => a.p !== null && Math.abs(a.p - a.target) > 0.05
+    ),
     dispatch: contract ? { ...contract.read(end), exposure } : undefined,
     exposure: { energy: unknown ? null : energy, thermal, peak: worst, unserved: unknown ? null : dead },
     // The map needs only the same public backbone measurements as Live.

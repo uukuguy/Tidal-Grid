@@ -13,6 +13,7 @@ import {
   Play,
   Trophy,
 } from 'lucide-react'
+import { shortReading } from './FieldReadings'
 import type { Mission } from '../../engine/mission'
 import { time, num, type Panel } from './ui'
 import type { Live } from '../../engine/runtime'
@@ -275,14 +276,19 @@ export function TaskPrompt({ o, open }: { o: Live; open: (panel: Panel) => void 
         !goal.followUp?.missed &&
         !(goal.aftershock && !goal.aftershock.inService)
       ? status.reasons[0].text
-      : risks.length
-        ? risks.join(' · ')
-        : firstView
-          ? status.objective || o.course.goal
-          : nextTarget(goal, status)
+      : goal.dispatch && !goal.progress.gap && !risks.length
+        ? shortReading(goal.dispatch)
+        : risks.length
+          ? risks.join(' · ')
+          : firstView
+            ? status.objective || o.course.goal
+            : nextTarget(goal, status)
   return (
     <button
-      className={'taskPrompt ' + (risks.length || status.locked ? 'amber' : goal.hold > 0 ? 'mint' : '')}
+      className={
+        'taskPrompt ' +
+        (risks.length || status.locked || goal.budget?.exposed ? 'amber' : goal.hold > 0 ? 'mint' : '')
+      }
       title={line}
       onClick={() => open(status.end ? 'report' : 'guide')}
     >
