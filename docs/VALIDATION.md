@@ -12,6 +12,7 @@
 - [实机验收](../scripts/dispatchers_test.py)在网页和断网单页中比对顶栏、简报、选择窗与本地记录。检查中英文和 12 种视口。另开八个空白 Chromium 档案观察到四种不同头像。
 - [更新测试](../scripts/updates_test.py)覆盖主动提示、推迟、重载保护和语言切换，检查两种语言直接指向对应文档。
 - [同源迁移记录](validation/hosted-beta3-patch1.json)使用上一版公测 03 单页创建两个班次，升级后核对时钟、历史和方案 B，再导出备份。
+- [原站验收](validation/beta3-patch1-browser.json)比对 47 个文件，并检查移动端、应急挑战与临场研判。另见[旧页面更新和离线包验收](VERCEL.md#公测-03-修订版上线记录)。
 
 ## v0.1.0-beta.3 · 首次接班与主动提示
 

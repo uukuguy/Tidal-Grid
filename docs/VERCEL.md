@@ -21,7 +21,15 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 仅在个人试玩启动且本地没有有效名牌时随机选一位调度员。读取和写入沿用 `tide-file:dispatcher:1`。旧版自动选择林岑与手动选择的记录相同，均原样保留。训练服务不随机分配。界面按语言链接到对应的 Markdown，离线启动没有新网络请求。
 
-从 [应用提交](https://github.com/uukuguy/Tidal-Grid/commit/158c5daf81ffa86f89d1fbba8dc2a1a853ef82d3) 构建网页和单文件版。在同源回环测试中加载上一份公测 03 单页并升级，两个班次、仿真时钟和方案 B 均可恢复。原站上线时仍需核对域名指向、版本文件及实际旧页面的更新流程。
+从 [应用提交](https://github.com/uukuguy/Tidal-Grid/commit/158c5daf81ffa86f89d1fbba8dc2a1a853ef82d3) 构建网页和单文件版。在同源回环测试中加载上一份公测 03 单页并升级，两个班次、仿真时钟和方案 B 均可恢复。
+
+### 公测 03 修订版上线记录
+
+2026-12-27 08:58 UTC，原试玩域名切换到 [1e476af](https://github.com/uukuguy/Tidal-Grid/commit/1e476af69c1b3a9c5bfcc2e01a2b73a20d5b2bee)。[原站实测](validation/beta3-patch1-browser.json)核对 47 个线上文件，均与本地构建一致。`version.json` 返回 `0.1.1-beta.3`，缓存策略为 `no-store, max-age=0`。
+
+保留两个已打开的 `0.1.0-beta.3` 页面，切换后在测试浏览器中触发标签页可见事件。两个页面均从原域名读取真实版本，弹出提示。主动选择「查看更新」和「更新并载入」后，第一份档案保留林岑与 19:30:05，第二份保留四个班次、三星成绩、自定义名牌、方案 B 和 19:30:50。
+
+未登录 GitHub 下载[离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip)、[单页](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/index.html)和[校验文件](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/SHA256SUMS.txt)，均返回 HTTP 200。ZIP 解压后只有同一份单页。Firefox 直接打开文件，Chromium 通过隔离页面读取同一份 HTML，均断网导入四份旧班次、恢复方案 B、单步后刷新，名牌和时钟保持一致。
 
 ## v0.1.0-beta.3 · 林岑接班
 
