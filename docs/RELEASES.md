@@ -2,9 +2,21 @@
 
 # Tidal Grid · Trial release notes
 
+## v0.1.1-beta.3 · Public Beta 03 patch · First-watch portraits
+
+27 December 2026 · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip) · [Single HTML, checksums and moving saves](../release/README.md)
+
+- **First watch.** Each of the six dispatchers has an equal chance to take the desk. A new browser saves the pick immediately. Reloading or changing language keeps it. Select the portrait to switch or rename.
+- **Returning players.** Existing portraits, plain icons and individual nicknames carry over, including Lin Cen from the previous build. Shifts, stars and A/B drafts use the same save format.
+- **Release notes.** The player guide and **Full release notes** in the game open this document in the selected language. The single-file game works offline. Opening an external link requires a connection.
+
+[![Qi Chuan selected in a fresh profile, with all six dispatchers available](images/portrait-03-1-en.jpg)](images/portrait-03-1-en.jpg)
+
+[See the updated dialog](images/version-03-1-en.jpg) · [Play online](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+
 ## v0.1.0-beta.3 · Lin Cen takes the watch
 
-Released 27 December 2026 · [GitHub Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3) · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) · [Single HTML and checksums](../release/README.md)
+Released 27 December 2026 · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) · [Single HTML and checksums](https://github.com/uukuguy/Tidal-Grid/blob/v0.1.0-beta.3/release/README.md)
 
 **A face for the first shift.** Lin Cen is selected automatically if you have never chosen a dispatcher. Her portrait appears in the top bar and on the mission brief. Your existing choice, including a plain icon, and each dispatcher’s nickname carry over.
 
@@ -20,7 +32,7 @@ Released 27 December 2026 · [GitHub Release](https://github.com/uukuguy/Tidal-G
 
 ## v0.1.0-beta.2 · A change in the weather
 
-Released 27 December 2026 · [GitHub Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2) · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [Single HTML and checksums](https://github.com/uukuguy/Tidal-Grid/blob/v0.1.0-beta.2/release/README.md)
+Released 27 December 2026 · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [Single HTML and checksums](https://github.com/uukuguy/Tidal-Grid/blob/v0.1.0-beta.2/release/README.md)
 
 15:40 in the wind farms of Shuoyuan. A wall of dust rolls across the turbines. As generation falls, which corridor will run out of room first?
 

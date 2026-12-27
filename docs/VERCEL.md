@@ -15,6 +15,14 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 浏览器按来源隔离数据。试玩版在 IndexedDB 的 `tide-training-v1` 保存班次与回放，在 localStorage 的 `tide-file` 及其班次键下保存当前进度指针和方案草案。仓库改名无需更改这些键。正式版上线前应在独立环境验证试玩版 JSON 备份的导入和去重，跨域跳转无法自动带走存档。
 
+## v0.1.1-beta.3 · 公测 03 修订
+
+[中文更新说明](RELEASES.zh-CN.md) · [English notes](RELEASES.md) · [离线下载](../release/README.md#离线试玩) · [本地加载与迁移测试](validation/hosted-beta3-patch1.json)
+
+仅在个人试玩启动且本地没有有效名牌时随机选一位调度员。读取和写入沿用 `tide-file:dispatcher:1`。旧版自动选择林岑与手动选择的记录相同，均原样保留。训练服务不随机分配。界面按语言链接到对应的 Markdown，离线启动没有新网络请求。
+
+从 [应用提交](https://github.com/uukuguy/Tidal-Grid/commit/158c5daf81ffa86f89d1fbba8dc2a1a853ef82d3) 构建网页和单文件版。在同源回环测试中加载上一份公测 03 单页并升级，两个班次、仿真时钟和方案 B 均可恢复。原站上线时仍需核对域名指向、版本文件及实际旧页面的更新流程。
+
 ## v0.1.0-beta.3 · 林岑接班
 
 [中文说明](RELEASES.zh-CN.md) · [English notes](RELEASES.md) · [离线下载](../release/README.md#离线试玩) · [首屏与迁移记录](validation/hosted-beta3.json)
@@ -33,7 +41,7 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 另在运行公测 03 的独立浏览器中模拟后续版本的响应，验证提示弹出时演练仍在运行、改名窗口关闭后再提示、一小时延后、切换新版、保存失败拦截和再次载入。没有向公开站点发布测试版号。
 
-[GitHub 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3)使用指向版本标签的直链。未登录状态下下载 ZIP、HTML 和校验文件，确认 ZIP 仅含同一份 `index.html`。断网 Firefox 直接打开解压文件，验证首次头像、四班旧备份导入、星级、方案 B 和刷新续玩。
+[公测 03 下载说明](RELEASES.zh-CN.md)使用指向版本标签的直链。未登录状态下下载 ZIP、HTML 和校验文件，确认 ZIP 仅含同一份 `index.html`。断网 Firefox 直接打开解压文件，验证首次头像、四班旧备份导入、星级、方案 B 和刷新续玩。
 
 ## v0.1.0-beta.2 · 风起值班台
 
@@ -53,16 +61,16 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 ### 同步 GitHub Release 和离线文件
 
-1. 在发布提交中保留 `npm run build` 生成的 [单页版](../release/index.html)。[玩家下载页](../release/README.md#离线试玩)、两种语言的 README、更新说明和 GitHub Release 使用相同的版本号。
+1. 在发布提交中保留 `npm run build` 生成的 [单页版](../release/index.html)。[玩家下载页](../release/README.md#离线试玩)、两种语言的 README 和更新说明使用相同的版本号。两版 README 的说明入口直接链接到对应语言文档。
 2. 在仓库根目录运行 `python3 scripts/package_offline.py`。脚本检查版本号、内嵌资源和 Git 工作区中的单页文件，将 `index.html`、只包含它的 ZIP 和 `SHA256SUMS.txt` 写入 `var/releases/v<版本号>/`。
 3. 使用仓库直链时，将本版 ZIP 和校验文件复制到 `release/`，核对并提交。给这个提交打版本标签。下载链接固定到标签，确保旧版玩家以后仍能下载对应的文件。
-4. 在 GitHub Release 草稿中核对版号、下载链接与中英文说明。用公开链接取回文件，在下载目录执行 `sha256sum -c SHA256SUMS.txt`，并用断网浏览器验证解压后的单页。
+4. 里程碑在 GitHub Release 草稿中核对版号、下载链接与中英文说明。同一轮的小修在原说明中补充版本号和独立下载链接，保留初版标签。用公开链接取回文件，在下载目录执行 `sha256sum -c SHA256SUMS.txt`，并用断网浏览器验证解压后的单页。
 
 从应用提交的干净归档重建单页，产物与从公开仓库下载的文件逐字节一致。公测 02 单页共 25,484,003 B，SHA-256 为 `48fc8f83190d5d59f3a7136324ef1bd4f6e5fc5f549f5b0589dcb00565b0fffc`。Firefox 断网打开从 GitHub 下载的文件，完成 9 个应急挑战和 9 个临场研判的开场、时钟、天气、告警、暂停和恢复检查。云端 Chromium 受本地文件策略限制，采用断网环境下的同一份 HTML 响应测试。两个浏览器均验证了旧版线上备份导入、星级、方案 B 和刷新续玩。
 
 ### 版本提醒与安全更新
 
-1. 发版时同步更新 [package.json](../package.json)、[锁文件](../package-lock.json) 的根版本及[中英文说明](../data/release-notes.json)。每次对玩家发布都要提升版本号。支持数字版本及 `-alpha.N`、`-beta.N`、`-rc.N`。版本比较按数字进行，回退部署不会让新版玩家收到降级提示。
+1. 发版时同步更新 [package.json](../package.json)、[锁文件](../package-lock.json) 的根版本及[中英文说明](../data/release-notes.json)。同一轮公测的小修仅递增补丁号，例如 `0.1.0-beta.3` → `0.1.1-beta.3`。后续里程碑应保持完整版本单调递增，例如 `0.1.1-beta.4`。原有标签和离线下载始终保留。支持数字版本及 `-alpha.N`、`-beta.N`、`-rc.N`。版本比较按数字进行，回退部署不会让新版玩家收到降级提示。
 2. `npm run build:vercel` 从同一份数据生成页面文案与 [version.json](https://grid-dispatch-simulation-cockpit.vercel.app/version.json)。上传整个输出目录。版本文件响应为 JSON，使用 `Cache-Control: no-store, max-age=0`。入口需要重新验证，含内容哈希的资源继续长缓存。
 3. 仅静态网页自动检查。打开、回到页面、网络恢复或前台每 10 分钟时向同源请求版本文件。窗口焦点变化有一分钟的限频。请求不带 Cookie、来源地址、成绩或名牌。超时、格式异常和断网不会中断演练。
 4. 公测 02 发现新版只点亮角标，从公测 03 开始还会弹出提示。玩家主动点击更新时再次检查发布版本、存档修订号、当前班次、阶段和本机工作区。只在持久化成功、暂停或交班并退出回放后允许重载。此前没有检查功能的网页需先手动刷新一次。

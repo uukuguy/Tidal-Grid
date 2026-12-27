@@ -2,9 +2,21 @@
 
 # 潮境 · 试玩版更新记录
 
+## v0.1.1-beta.3 · 公测 03 修订 · 首班名牌
+
+2026 年 12 月 27 日 · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip) · [单页版、校验值与存档迁移](../release/README.md#离线试玩)
+
+- **首次接班。** 没有本地名牌时，从林岑、岳松、齐川、陈望潮、陆晴、沈知澜中等概率选一位，立即保存。刷新或切换语言不会重抽。点顶栏头像可以换人或改名。
+- **老玩家。** 原头像、通用头像和各自的昵称都会保留。上一版已自动选中的林岑也会保留。班次、星级与 A/B 草案的存档格式不变。
+- **更新说明。** 试玩指南和游戏「版本与更新」中的「完整更新说明」直接打开当前语言的文档。离线单页仅在点击外部链接时需要联网。
+
+[![新档案中随机选中齐川，可在六位调度员间切换](images/portrait-03-1.jpg)](images/portrait-03-1.jpg)
+
+[查看新版更新窗口](images/version-03-1.jpg) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
+
 ## v0.1.0-beta.3 · 林岑接班
 
-2026 年 12 月 27 日发布 · [GitHub 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3) · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) · [单页版与校验值](../release/README.md#离线试玩)
+2026 年 12 月 27 日发布 · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) · [单页版与校验值](https://github.com/uukuguy/Tidal-Grid/blob/v0.1.0-beta.3/release/README.md#离线试玩)
 
 **第一班就有调度员。** 没有设置过身份时，林岑会自动接班，顶栏和任务简报都会显示她的头像。此前已选的角色、通用头像和每位角色的自定义名字都会保留。
 
@@ -20,7 +32,7 @@
 
 ## v0.1.0-beta.2 · 风起值班台
 
-2026 年 12 月 27 日发布 · [GitHub 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2) · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [单页版与校验值](https://github.com/uukuguy/Tidal-Grid/blob/v0.1.0-beta.2/release/README.md#离线试玩)
+2026 年 12 月 27 日发布 · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [单页版与校验值](https://github.com/uukuguy/Tidal-Grid/blob/v0.1.0-beta.2/release/README.md#离线试玩)
 
 朔原，15:40。沙墙向风场推进。你能从地图上看出风电骤降后，哪条通道会先吃紧吗？
 

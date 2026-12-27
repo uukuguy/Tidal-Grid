@@ -1,12 +1,12 @@
-# Tidal Grid · Offline trial · v0.1.0-beta.3
+# Tidal Grid · Offline trial · v0.1.1-beta.3
 
-[简体中文](#离线试玩) · [GitHub Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3) · [Play online](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Player guide](../README.md)
+[简体中文](#离线试玩) · [Release notes](../docs/RELEASES.md) · [Play online](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Player guide](../README.md)
 
 | Download | What you get |
 | --- | --- |
-| [ZIP · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) | Extract the archive and open `index.html` in a desktop browser. |
-| [index.html · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/index.html) | Right-click the link and choose **Save link as**. Keep the `.html` extension. |
-| [SHA256SUMS.txt](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/SHA256SUMS.txt) | Optional checksums for both downloads. |
+| [ZIP · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip) | Extract the archive and open `index.html` in a desktop browser. |
+| [index.html · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/index.html) | Right-click the link and choose **Save link as**. Keep the `.html` extension. |
+| [SHA256SUMS.txt](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/SHA256SUMS.txt) | Optional checksums for both downloads. |
 
 Choose one game download. If you see source text instead of a download, use the ZIP. GitHub’s **Source code** archives are for developers. If you cloned the repository, open `release/index.html` directly.
 
@@ -14,9 +14,9 @@ Choose one game download. If you see source text instead of a download, use the 
 
 ## 离线试玩
 
-[公测 03 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [玩家指南](../README.zh-CN.md) · [更新说明](../docs/RELEASES.zh-CN.md)
+[更新说明](../docs/RELEASES.zh-CN.md) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [玩家指南](../README.zh-CN.md)
 
-下载 [ZIP 压缩包 · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) 并解压，用桌面浏览器打开 `index.html` 即可游玩。也可以右键点击 [HTML 单页版 · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/index.html)，选择「链接另存为」并保留 `.html` 扩展名。两种下载都可用 [SHA256SUMS.txt](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/SHA256SUMS.txt) 校验。
+下载 [ZIP 压缩包 · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip) 并解压，用桌面浏览器打开 `index.html` 即可游玩。也可以右键点击 [HTML 单页版 · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/index.html)，选择「链接另存为」并保留 `.html` 扩展名。两种下载都可用 [SHA256SUMS.txt](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/SHA256SUMS.txt) 校验。
 
 如果浏览器显示源码，可直接下载上面的 ZIP。GitHub 另列的 **Source code** 是源码包。已克隆仓库的玩家可以直接打开 `release/index.html`。
 

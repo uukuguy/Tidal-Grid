@@ -6,8 +6,8 @@
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en">Play in your browser</a></strong>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency">Open emergency challenges</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment">Field calls</a>　/　
-  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip">Download offline ZIP</a>　/　
-  <a href="https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3">GitHub Release</a>
+  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip">Download offline ZIP</a>　/　
+  <a href="docs/RELEASES.md">Release notes</a>
 </p>
 
 # Tidal Grid · Power Grid Dispatch Simulator
@@ -16,11 +16,11 @@ At 19:30:45, both breakers on Yungang’s Bay–Hub line trip. Two other lines a
 
 Coordinate all eight regions from System Dispatch or run one regional grid. Time keeps moving between orders. Replay a switching decision down to the second. A shift is one playthrough, from taking the desk to handing it over or ending early.
 
-**Trial v0.1.0-beta.3 · Lin Cen takes the watch** · Single player · English and Simplified Chinese · Synthetic training data · No account required
+**Trial · Public Beta 03 · v0.1.1-beta.3** · Single player · English and Simplified Chinese · Synthetic training data · No account required
 
-Lin Cen greets you on your first shift. Choose a different dispatcher from the portrait menu at any time. The web edition now pops up an update notice while you keep playing.
+Your first watch starts with one of six dispatchers chosen at random and saved in this browser. Select the portrait to switch or rename. Web update notices let you keep playing.
 
-[Release notes and saved games](docs/RELEASES.md) · [Meet the dispatchers](docs/images/lin-en.jpg) · [In-game release notes](docs/images/version-03-en.jpg)
+[Offline downloads and save migration](release/README.md) · [Meet the dispatchers](docs/images/portrait-03-1-en.jpg) · [In-game release notes](docs/images/version-03-1-en.jpg)
 
 [![System Dispatch across all eight regions. Bright paths mark priority corridors.](docs/images/first-watch-en.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
@@ -226,7 +226,7 @@ In **Source hunt** the source can be an energized load bus deep in a feeder. Fol
 
 ## Keep your progress
 
-If you have never chosen a profile, the game selects **Lin Cen** and shows her portrait in the top bar and mission brief. Select the portrait to switch between six dispatchers, give each one a name or choose **Plain icon**. Existing choices and names stay in this browser, separate from scores, permissions and backups.
+The same portrait appears in the top bar and the mission brief. Select it to switch dispatchers, give each one a name or choose **Plain icon**. Your choice persists across reloads, language changes and upgrades, including Lin Cen from the previous build. Nameplates stay in this browser, separate from scores, permissions and shift backups.
 
 The web edition checks on startup, tab return, reconnection and every 10 minutes in the foreground. Choose **View update** to read the details or **Remind me later** to silence that version for one hour. The **Trial** badge still opens the notes. Beta 02 tabs show the badge alone. Save and refresh once if your tab predates Beta 02. Offline files never check online.
 
@@ -240,7 +240,7 @@ Before changing device, browser, domain or file location, use **Archive → Expo
 
 ## Run locally
 
-**Play offline.** For a direct download, choose the [ZIP · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip). You can also right-click [`index.html` · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/index.html) and choose **Save link as**. Extract the ZIP if needed and open `index.html` in a desktop browser. The file includes the solver, terrain, fonts and synthetic data. [File checksums and download help](release/README.md)
+**Play offline.** For a direct download, choose the [ZIP · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip). You can also right-click [`index.html` · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/index.html) and choose **Save link as**. Extract the ZIP if needed and open `index.html` in a desktop browser. The file includes the solver, terrain, fonts and synthetic data. [File checksums and download help](release/README.md)
 
 The web and offline editions keep separate saves. Use **Archive → Export backup** before switching editions or replacing the file. Open the new copy and select **Import backup**.
 
