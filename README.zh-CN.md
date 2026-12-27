@@ -6,7 +6,8 @@
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh">在线试玩</a></strong>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=emergency">直达应急挑战</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment">临场研判</a>　/　
-  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html">下载离线单页版</a>
+  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip">下载离线包 ZIP</a>　/　
+  <a href="https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2">版本发布页</a>
 </p>
 
 # 潮境 · 电网调度模拟驾驶舱
@@ -16,6 +17,8 @@
 坐上总调度席，协调八区之间的支援。也可以接手一个区域电网，从告警一路查到失电的母线。调度指令有执行回执。交班后可以回到下令的那一秒，试试另一种处置顺序。
 
 **试玩版 v0.1.0-beta.2 · 风起值班台** · 单人演练 · 简体中文与英文 · 合成教学数据 · 无需注册
+
+9 个应急挑战和 9 个进阶临场研判都有了专属时刻与天气。可以选调度员、改名，也可以保留默认身份。停留在旧版的网页请先保存并手动刷新一次，往后的更新会在游戏内提醒。
 
 [查看本版变化和旧档说明](docs/RELEASES.zh-CN.md) · [调度员名牌](docs/images/operators.jpg) · [实机版本说明](docs/images/release.jpg)
 
@@ -237,7 +240,9 @@
 
 ## 在本机运行
 
-[离线单页试玩版](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) 约 25.5 MB，包含仿真内核、地形、字体和合成数据。保存完整文件后，用现代桌面浏览器打开即可离线练习。
+**离线试玩。** 下载 [ZIP 压缩包 · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) 并解压，或者右键点击 [单页版 · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/index.html)，选择「链接另存为」。用桌面浏览器打开 `index.html` 即可游玩，仿真内核、地形、字体和合成数据都在文件里。[文件校验和下载帮助](release/README.md#离线试玩)
+
+网站和离线版各自保存进度。切换前或替换文件前，在原版中选择 **复盘档案 → 导出备份**，然后在新版中选择 **导入备份**。
 
 从源码构建使用 **Node.js 24**，保留开发依赖。美术成品已随仓库提供。
 

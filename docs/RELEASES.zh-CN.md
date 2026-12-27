@@ -4,6 +4,8 @@
 
 ## v0.1.0-beta.2 · 风起值班台
 
+2026 年 12 月 27 日发布 · [GitHub 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2) · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [单页版与校验值](../release/README.md#离线试玩)
+
 朔原，15:40。沙墙向风场推进。你能从地图上看出风电骤降后，哪条通道会先吃紧吗？
 
 [![朔原「沙墙压境」，事故发生时的出力与通道量测](images/dust.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?view=emergency&lang=zh)

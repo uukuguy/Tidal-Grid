@@ -4,6 +4,8 @@
 
 ## v0.1.0-beta.2 · A change in the weather
 
+Released 27 December 2026 · [GitHub Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2) · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [Single HTML and checksums](../release/README.md)
+
 15:40 in the wind farms of Shuoyuan. A wall of dust rolls across the turbines. As generation falls, which corridor will run out of room first?
 
 [![Generation and corridor readings as the dust front hits in Wall of Sand](images/dust-en.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?view=emergency&lang=en)

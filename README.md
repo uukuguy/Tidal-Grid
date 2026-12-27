@@ -6,7 +6,8 @@
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en">Play in your browser</a></strong>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency">Open emergency challenges</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment">Field calls</a>　/　
-  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html">Download the offline HTML</a>
+  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip">Download offline ZIP</a>　/　
+  <a href="https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2">GitHub Release</a>
 </p>
 
 # Tidal Grid · Power Grid Dispatch Simulator
@@ -16,6 +17,8 @@ At 19:30:45, both breakers on Yungang’s Bay–Hub line trip. Two other lines a
 Coordinate all eight regions from System Dispatch or run one regional grid. Time keeps moving between orders. Replay a switching decision down to the second. A shift is one playthrough, from taking the desk to handing it over or ending early.
 
 **Trial v0.1.0-beta.2 · A change in the weather** · Single player · English and Simplified Chinese · Synthetic training data · No account required
+
+Nine emergencies and nine advanced field calls now have their own time of day and weather. Choose a dispatcher, or keep the default identity. Save and refresh an older tab once to get future update reminders.
 
 [Release notes and saved games](docs/RELEASES.md) · [Meet the dispatchers](docs/images/operators-en.jpg) · [In-game release notes](docs/images/release-en.jpg)
 
@@ -237,7 +240,9 @@ Before changing device, browser, domain or file location, use **Archive → Expo
 
 ## Run locally
 
-The [offline edition](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/release/index.html) is one 25.5 MB HTML file. Save it and open it in a modern desktop browser. It includes the solver, terrain, fonts and synthetic data.
+**Play offline.** For a direct download, choose the [ZIP · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip). You can also right-click [`index.html` · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/index.html) and choose **Save link as**. Extract the ZIP if needed and open `index.html` in a desktop browser. The file includes the solver, terrain, fonts and synthetic data. [File checksums and download help](release/README.md)
+
+The web and offline editions keep separate saves. Use **Archive → Export backup** before switching editions or replacing the file. Open the new copy and select **Import backup**.
 
 For source builds, use **Node.js 24** with development dependencies installed. Production art is checked in.
 

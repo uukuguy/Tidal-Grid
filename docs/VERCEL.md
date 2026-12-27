@@ -29,6 +29,17 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 原站升级前，在独立测试档案中保存了 4 个班次。升级后逐项对比备份，回放记录、当前班次、地图视角和方案草案一致。跟班档的三星成绩仍在，方案 B 可以继续单步并刷新恢复。同一份旧版备份也通过了离线导入和续玩检查。
 
+另用[更新测试](../scripts/updates_test.py)载入已发布页面，只在独立测试浏览器里模拟后续版本的响应。运行中收到更新只提示，保存失败会阻止重载。主动更新后保留原班次。切回标签页、恢复网络和回退版本的检查均通过。
+
+### 同步 GitHub Release 和离线文件
+
+1. 在发布提交中保留 `npm run build` 生成的 [单页版](../release/index.html)。[玩家下载页](../release/README.md#离线试玩)、两种语言的 README、更新说明和 GitHub Release 使用相同的版本号。
+2. 在仓库根目录运行 `python3 scripts/package_offline.py`。脚本检查版本号、内嵌资源和 Git 工作区中的单页文件，将 `index.html`、只包含它的 ZIP 和 `SHA256SUMS.txt` 写入 `var/releases/v<版本号>/`。
+3. 使用仓库直链时，将本版 ZIP 和校验文件复制到 `release/`，核对并提交。给这个提交打版本标签。下载链接固定到标签，确保旧版玩家以后仍能下载对应的文件。
+4. 在 GitHub Release 草稿中核对版号、下载链接与中英文说明。用公开链接取回文件，在下载目录执行 `sha256sum -c SHA256SUMS.txt`，并用断网浏览器验证解压后的单页。
+
+从应用提交的干净归档重建单页，产物与从公开仓库下载的文件逐字节一致。公测 02 单页共 25,484,003 B，SHA-256 为 `48fc8f83190d5d59f3a7136324ef1bd4f6e5fc5f549f5b0589dcb00565b0fffc`。Firefox 断网打开从 GitHub 下载的文件，完成 9 个应急挑战和 9 个临场研判的开场、时钟、天气、告警、暂停和恢复检查。云端 Chromium 受本地文件策略限制，采用断网环境下的同一份 HTML 响应测试。两个浏览器均验证了旧版线上备份导入、星级、方案 B 和刷新续玩。
+
 ### 版本提醒与安全更新
 
 1. 发版时同步更新 [package.json](../package.json)、[锁文件](../package-lock.json) 的根版本及[中英文说明](../data/release-notes.json)。每次对玩家发布都要提升版本号。支持数字版本及 `-alpha.N`、`-beta.N`、`-rc.N`。版本比较按数字进行，回退部署不会让新版玩家收到降级提示。
