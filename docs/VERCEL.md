@@ -25,6 +25,16 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 从 [`0f6f71d`](https://github.com/uukuguy/Tidal-Grid/commit/0f6f71dd67be5aab762e4127cc4bb49a69ef99ae) 的干净归档安装依赖并重建，两种产物均与工作区构建逐字节一致。离线单页为 25,535,199 B，ZIP 为 18,530,122 B。可用[本版校验文件](../release/SHA256SUMS.txt)验证两种下载。
 
+### 公测 03 上线记录
+
+2026-12-27 08:16 UTC，原域名切换到 [`0de2ad4`](https://github.com/uukuguy/Tidal-Grid/commit/0de2ad4bb52df8da86f617b0f1465f53723b7137)。[线上验收记录](validation/beta3-browser.json)覆盖 47 个文件和 4 个首页入口。版本文件返回 `0.1.0-beta.3` 及 `Cache-Control: no-store, max-age=0`。匿名 Chromium 首次加载的 12 个响应体共 1,567,683 B，首次绘制用时 0.29 秒，单步按钮在 2.12 秒时可用，高清图在 2.78 秒时就绪。回访时 10 个资源命中缓存，新增响应体共 7,453 B。这是一次云端实测，实际时延取决于网络和终端。
+
+发布前打开两个独立的公测 02 测试页面，切换域名指向后模拟切回标签页。两个页面均从原站读取真实的新版本说明，点亮角标，经玩家操作后载入公测 03。未设置身份的一班保留 19:30:05 的进度并自动选中林岑。另一班保留沈知澜的自定义名字、19:30:50 的时钟、四个班次、三星和方案 B。
+
+另在运行公测 03 的独立浏览器中模拟后续版本的响应，验证提示弹出时演练仍在运行、改名窗口关闭后再提示、一小时延后、切换新版、保存失败拦截和再次载入。没有向公开站点发布测试版号。
+
+[GitHub 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3)使用指向版本标签的直链。未登录状态下下载 ZIP、HTML 和校验文件，确认 ZIP 仅含同一份 `index.html`。断网 Firefox 直接打开解压文件，验证首次头像、四班旧备份导入、星级、方案 B 和刷新续玩。
+
 ## v0.1.0-beta.2 · 风起值班台
 
 [中文更新说明](RELEASES.zh-CN.md) · [English release notes](RELEASES.md) · [本地传输与迁移记录](validation/hosted-beta2.json)
