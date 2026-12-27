@@ -4,6 +4,7 @@ import type { Listing, Live } from '../../engine/runtime'
 import { tr } from './coach'
 import { call, hosted, offline } from './client'
 import { Modal } from './ui'
+import { ReleaseNotesLink } from './i18n/Links'
 import { read, readWorkspace, scopeKey } from './progress'
 import { currentRelease, type Release } from './versioning'
 import type { Updates } from './useUpdates'
@@ -203,8 +204,18 @@ export function ReleaseNotes({
         </>
       )}
       <Entry release={currentRelease} label={tr('当前版本', 'Installed')} />
-      <h3>{tr('此前更新', 'Earlier builds')}</h3>
+      <div className="releaseHistory">
+        <h3>{tr('此前更新', 'Earlier builds')}</h3>
+        {offline && <ReleaseNotesLink />}
+      </div>
       <dl>
+        <dt>v0.1.0-beta.3 · {tr('林岑接班', 'Lin Cen takes the watch')}</dt>
+        <dd>
+          {tr(
+            '首班自动显示头像。网页版可主动提醒更新，也可推迟一小时，重载前会核对存档。',
+            'First-watch portraits and web update prompts. Snooze for an hour or review the update. Saves are checked before reloading.'
+          )}
+        </dd>
         <dt>v0.1.0-beta.2 · {tr('风起值班台', 'A change in the weather')}</dt>
         <dd>
           {tr(

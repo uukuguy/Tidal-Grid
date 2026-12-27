@@ -12,6 +12,7 @@ out.mkdir(exist_ok=True, parents=True)
 errors = []
 requests = []
 members = ["lin", "yue", "qi", "chen", "lu", "shen"]
+names = dict(zip(members, ["林岑", "岳松", "齐川", "陈望潮", "陆晴", "沈知澜"], strict=True))
 alias = "潮汐 <b>青鸟</b>"
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium"))
@@ -77,10 +78,16 @@ with sync_playwright() as pw:
     try:
         page.goto(target, wait_until="commit")
         expect(page.locator(".province")).to_have_count(8)
-        portrait = page.locator(".localOperator [data-portrait=lin]")
+        saved_badge = "localStorage.getItem('tide-file:dispatcher:1')"
+        badge = page.evaluate(saved_badge)
+        first = page.evaluate("JSON.parse(" + saved_badge + ").selected")
+        assert first in names
+        portrait = page.locator(f".localOperator [data-portrait={first}]")
         expect(portrait).to_be_visible()
-        expect(page.locator(".localOperator")).to_have_attribute("title", "选择调度员 · 林岑")
-        assert page.evaluate("JSON.parse(localStorage.getItem('tide-file:dispatcher:1')).selected") == "lin"
+        expect(page.locator(".localOperator")).to_have_attribute("title", "选择调度员 · " + names[first])
+        page.reload(wait_until="commit")
+        expect(portrait).to_be_visible()
+        assert page.evaluate(saved_badge) == badge
         assert portrait.evaluate("""async el=>{
             const image=new Image()
             image.src=getComputedStyle(el).backgroundImage.split('"')[1]
@@ -89,13 +96,13 @@ with sync_playwright() as pw:
         }""") == [288, 192]
         assert not any("/crew-" in u for u in requests)
         tap("任务简报")
-        expect(page.locator(".crewSignature bdi")).to_have_text("林岑")
+        expect(page.locator(".crewSignature bdi")).to_have_text(names[first])
         tap("关闭")
         tap("单步 +5s")
         expect(page.locator(".simClock strong")).to_have_text("19:30:05")
         saved = page.evaluate("localStorage.getItem('tide-file')")
         profile()
-        expect(member("lin")).to_have_attribute("aria-pressed", "true")
+        expect(member(first)).to_have_attribute("aria-pressed", "true")
         expect(member("default")).to_have_attribute("aria-pressed", "false")
         for k in members:
             member(k).tap()

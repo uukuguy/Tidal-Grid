@@ -75,9 +75,6 @@ export type Dispatcher = 'default' | (typeof crew)[number]['id']
 export type Badge = { selected: Dispatcher; aliases: Partial<Record<Dispatcher, string>> }
 export const badgeKey = 'tide-file:dispatcher:1'
 export const ordinary = (): Badge => ({ selected: 'default', aliases: {} })
-// The first shift is at System Dispatch. "default" remains the explicit plain-icon
-// option used by older saves and by accounts on the training server.
-const firstWatch = (): Badge => ({ selected: 'lin', aliases: {} })
 export const nameLimit = 18
 const ids = ['default', ...crew.map((p) => p.id)] as const
 
@@ -91,11 +88,11 @@ export function alias(raw: string) {
     .trim()
   return Array.from(clean).slice(0, nameLimit).join('').trim()
 }
-export function parseBadge(raw: string | null): Badge {
-  if (!raw || raw.length > 4096) return firstWatch()
+export function parseBadge(raw: string | null): Badge | undefined {
+  if (!raw || raw.length > 4096) return
   try {
     const value = JSON.parse(raw)
-    if (!ids.includes(value?.selected)) return firstWatch()
+    if (!ids.includes(value?.selected)) return
     const result: Badge = { selected: value.selected, aliases: {} }
     for (const id of ids) {
       const name = value.aliases?.[id]
@@ -104,8 +101,19 @@ export function parseBadge(raw: string | null): Badge {
     }
     return result
   } catch {
-    return firstWatch()
+    return
   }
 }
-export const loadBadge = () => parseBadge(read(badgeKey))
 export const saveBadge = (badge: Badge) => save(badgeKey, JSON.stringify(badge))
+
+// Resolve once before rendering the personal trial. Both an old Lin badge and
+// the explicit plain icon are saved choices. A failed write still leaves a
+// usable portrait for this session.
+export function loadBadge(): Badge {
+  const stored = parseBadge(read(badgeKey))
+  if (stored) return stored
+  const member = crew[Math.floor(Math.random() * crew.length)]
+  const badge: Badge = { selected: member.id, aliases: {} }
+  saveBadge(badge)
+  return badge
+}

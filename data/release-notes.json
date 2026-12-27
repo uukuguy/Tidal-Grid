@@ -1,20 +1,16 @@
 {
   "title": [
-    "林岑接班",
-    "Lin Cen takes the watch"
+    "公测 03 · 首班名牌",
+    "Public Beta 03 · First-watch portraits"
   ],
   "changes": [
     [
-      "未设置身份时，林岑自动接班。点击头像即可换人或改名，已选角色和自定义名称保持不变。",
-      "Lin Cen takes the desk if you haven't chosen a profile. Select the portrait to switch or rename. Existing choices and nicknames stay yours."
+      "首次接班时随机选中六位调度员中的一位，自动保存在本机。已有头像、昵称和普通图标选择均保留。",
+      "Your first watch starts with one of six dispatchers chosen at random and saved on this device. Existing portraits, nicknames and plain icons stay as chosen."
     ],
     [
-      "网页版发现新版会弹出提示。可以查看更新，也可推迟一小时。演练不会因此中断，重载前会核对存档。",
-      "The web edition now pops up an update notice. Review it or snooze it for an hour. Play continues until you choose to review, and saves are checked before reloading."
-    ],
-    [
-      "顶栏使用小尺寸头像，打开角色选择时再加载高清立绘。离线单页版保留所有图像。",
-      "Compact portraits load with the top bar. Full-size portraits load when you open the picker. The offline file contains both."
+      "「完整更新说明」会直接打开当前界面语言对应的文档。中英文试玩指南也已同步。",
+      "Full release notes now open directly in your interface language. The English and Chinese player guides link to the matching notes too."
     ]
   ]
 }

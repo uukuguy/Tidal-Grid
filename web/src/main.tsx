@@ -49,7 +49,7 @@ import { sound } from './audio'
 
 import { Coach } from './Coach'
 import { cueFor, tr } from './coach'
-import { type Badge, badgeKey, loadBadge, ordinary, saveBadge } from './dispatcher'
+import { type Badge, loadBadge, ordinary, saveBadge } from './dispatcher'
 import {
   progress,
   extraCoaching,
@@ -77,15 +77,12 @@ function showStartup(step: 2 | 3, status: string) {
     message.textContent = display(status)
   }
 }
-function App() {
+function App({ initialBadge }: { initialBadge: Badge }) {
   useLocale()
   const [catalog, setCatalog] = useState<Catalog>()
   const [live, setLive] = useState<Live>(),
     [past, setPast] = useState<Live>()
-  const [badge, setBadge] = useState(offline ? loadBadge : ordinary)
-  useEffect(() => {
-    if (offline && read(badgeKey) === null) saveBadge(badge)
-  }, [badge])
+  const [badge, setBadge] = useState(initialBadge)
   const updates = useUpdates(hosted && !!live && !!catalog)
   const [record, setRecord] = useState(() => progress([], ''))
   const [choice, setChoice] = useState<Choice>('auto')
@@ -1058,4 +1055,4 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(<App initialBadge={offline ? loadBadge() : ordinary()} />)

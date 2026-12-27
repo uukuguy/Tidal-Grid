@@ -127,6 +127,12 @@ with sync_playwright() as pw:
         expect(prompt).to_have_count(0)
         expect(button("开始运行")).to_be_visible()
         expect(page.locator(".releaseNotes")).to_contain_text("测试提醒")
+        notes = page.locator(".releaseNotesLink")
+        docs = "https://github.com/uukuguy/Tidal-Grid/blob/main/docs/"
+        expect(notes).to_have_attribute("href", docs + "RELEASES.zh-CN.md")
+        expect(notes).to_have_attribute("rel", "noopener noreferrer")
+        expect(notes).to_have_attribute("target", "_blank")
+        expect(notes).to_have_text("完整更新说明")
         expect(button("更新并载入")).to_be_enabled()
         stored_time = clock.inner_text()
         bounds("available")
@@ -152,6 +158,8 @@ with sync_playwright() as pw:
         with page.expect_response("**/version.json"):
             page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
         expect(page.locator(".releaseNotes")).to_contain_text("Update test")
+        expect(notes).to_have_attribute("href", docs + "RELEASES.md")
+        expect(notes).to_have_text("Full release notes")
         bounds("english")
         page.evaluate("localStorage.removeItem('tide-file')")
         button("Update & reload").click()

@@ -52,6 +52,8 @@ test('numeric release order never prompts upgrades for rollback, copies or malfo
     '0.1.0-rc.1',
     '0.1.0',
     '0.1.1-alpha.1',
+    '0.1.1-beta.3',
+    '0.1.1-beta.4',
     '0.2.0',
     '0.10.0',
     '1.0.0',

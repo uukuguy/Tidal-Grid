@@ -79,10 +79,15 @@ def edition(page):
     expect(page.locator("[data-release]")).to_have_attribute("data-release", version)
     page.keyboard.press("Escape")
     expect(page.locator(".releasePrompt")).to_have_count(0)
-    expect(page.locator(".localOperator [data-portrait=lin]")).to_be_visible()
-    expect(page.locator(".localOperator")).to_have_attribute("title", "选择调度员 · 林岑")
+    first = page.evaluate("JSON.parse(localStorage.getItem('tide-file:dispatcher:1')).selected")
+    assert first in {"lin", "yue", "qi", "chen", "lu", "shen"}
+    expect(page.locator(f".localOperator [data-portrait={first}]")).to_be_visible()
     page.locator(".topbar .localOperator").click()
-    expect(page.locator("[data-member=lin]")).to_have_attribute("aria-pressed", "true")
+    selected = page.locator(f"[data-member={first}]")
+    expect(selected).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".localOperator")).to_have_attribute(
+        "title", "选择调度员 · " + selected.inner_text()
+    )
     expect(page.locator(".crewGrid [data-member]")).to_have_count(6)
     expect(page.locator("[data-member=default]")).to_be_visible()
     page.keyboard.press("Escape")
@@ -279,7 +284,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         report["checks"] = [
             "installed release and same-origin version manifest match",
-            "Lin Cen selected on first watch, six dispatchers and the optional plain icon",
+            "random first portrait saved locally, six dispatchers and the optional plain icon",
             "Emergency before advanced Field calls, Snowfield blizzard at 17:48:45",
             "guided first watch, live coaching, 16 help topics",
             "English field-call link opens nine cards without replacing the current shift",
