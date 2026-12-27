@@ -2,9 +2,25 @@
 
 # 潮境 · 试玩版更新记录
 
+## v0.1.0-beta.3 · 林岑接班
+
+2026 年 12 月 27 日发布 · [GitHub 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3) · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) · [单页版与校验值](../release/README.md#离线试玩)
+
+**第一班就有调度员。** 没有设置过身份时，林岑会自动接班，顶栏和任务简报都会显示她的头像。此前已选的角色、通用头像和每位角色的自定义名字都会保留。
+
+[![首次接班，系统已选中负责互联协调的林岑](images/lin.jpg)](images/lin.jpg)
+
+**发现更新，主动弹窗。** 网页在打开、切回、恢复联网和前台每 10 分钟检查更新。发现新版时，提示窗会显示版本号、标题和第一条变化。演练继续运行。如果正在填写指令或改名，提示会等当前窗口关闭后再出现。
+
+- 点**查看更新**可读完整说明。运行中的练习会暂停。保存完成并退出回放后，可点**更新并载入**。重载前会再次核对本机存档。
+- 点**稍后提醒**或按 **Esc**，一小时内不再弹出同一版本。期间若有更新的版本，仍可收到提示。随时可点**试玩版**角标查看。
+- 仍开着公测 02 页面时，先点亮起的角标升级到公测 03。更早的页面请保存并手动刷新一次。离线版不会联网检查，替换文件前请先导出备份。
+
+[![当前版本、更新检查和历史说明](images/version-03.jpg)](images/version-03.jpg)
+
 ## v0.1.0-beta.2 · 风起值班台
 
-2026 年 12 月 27 日发布 · [GitHub 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2) · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [单页版与校验值](../release/README.md#离线试玩)
+2026 年 12 月 27 日发布 · [GitHub 发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2) · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [单页版与校验值](https://github.com/uukuguy/Tidal-Grid/blob/v0.1.0-beta.2/release/README.md#离线试玩)
 
 朔原，15:40。沙墙向风场推进。你能从地图上看出风电骤降后，哪条通道会先吃紧吗？
 

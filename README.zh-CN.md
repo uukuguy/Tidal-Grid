@@ -1,13 +1,13 @@
 <p align="center"><a href="README.md">English</a>　·　<strong>简体中文</strong></p>
 
-<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh"><img width="100%" src="docs/images/cover-zh.webp" alt="潮境 · 电网调度模拟驾驶舱 · 公测 02 · 试玩版。云港湾枢线于 19:30:45 跳闸。"></a>
+<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh"><img width="100%" src="docs/images/cover-zh.webp" alt="潮境 · 电网调度模拟驾驶舱 · 公测 03 · 试玩版。云港湾枢线于 19:30:45 跳闸。"></a>
 
 <p align="center">
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh">在线试玩</a></strong>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=emergency">直达应急挑战</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment">临场研判</a>　/　
-  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip">下载离线包 ZIP</a>　/　
-  <a href="https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2">版本发布页</a>
+  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip">下载离线包 ZIP</a>　/　
+  <a href="https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3">版本发布页</a>
 </p>
 
 # 潮境 · 电网调度模拟驾驶舱
@@ -16,11 +16,11 @@
 
 坐上总调度席，协调八区之间的支援。也可以接手一个区域电网，从告警一路查到失电的母线。调度指令有执行回执。交班后可以回到下令的那一秒，试试另一种处置顺序。
 
-**试玩版 v0.1.0-beta.2 · 风起值班台** · 单人演练 · 简体中文与英文 · 合成教学数据 · 无需注册
+**试玩版 v0.1.0-beta.3 · 林岑接班** · 单人演练 · 简体中文与英文 · 合成教学数据 · 无需注册
 
-9 个应急挑战和 9 个进阶临场研判都有了专属时刻与天气。可以选调度员、改名，也可以保留默认身份。停留在旧版的网页请先保存并手动刷新一次，往后的更新会在游戏内提醒。
+第一次接班，林岑已在总调度席就位。点顶栏头像可换人或改名。网页版发现更新会弹出提示，正在进行的演练会继续运行。
 
-[查看本版变化和旧档说明](docs/RELEASES.zh-CN.md) · [调度员名牌](docs/images/operators.jpg) · [实机版本说明](docs/images/release.jpg)
+[查看本版变化和旧档说明](docs/RELEASES.zh-CN.md) · [调度员名牌](docs/images/lin.jpg) · [实机版本说明](docs/images/version-03.jpg)
 
 [![瀚海互联经营区总览，八区的送受电方向与重点通道](docs/images/first-watch.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
 
@@ -226,9 +226,9 @@
 
 ## 保存进度，换设备继续
 
-点击顶栏头像可沿用默认身份、选择六位调度员之一，或为各人分别起名。名字和头像只在这台设备的当前浏览器生效，与评分、权限和备份分开保存。
+没有设置过身份时，游戏会选中**林岑**，顶栏和任务简报自动显示她的头像。点击头像可以在六位调度员间切换、分别改名，或选择**通用头像**。已经选过的身份和名字会保留在本机浏览器，与评分、权限和备份分开。
 
-点击 **试玩版** 查看版本号和更新说明。网页会自动检查更新，发现新版后由你决定何时载入。请等保存完成并暂停或交班，退出回放再更新。一直开着早期版本的玩家需要先手动刷新一次。
+网页在打开、切回、恢复联网和前台每 10 分钟检查更新。弹窗中点**查看更新**可读说明，点**稍后提醒**可将此版本的提示推迟一小时。随时可以点**试玩版**查看版本号。仍停留在公测 02 的页面会先点亮角标，更早的网页需要保存后手动刷新一次。离线版不会联网检查。
 
 **老玩家无需迁移存档。** GitHub 仓库更名为 `Tidal-Grid` 后，用原来的浏览器和用户配置打开[原试玩地址](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)即可继续。正式版计划使用 `tidal-grid.vercel.app`，浏览器会分别保存两个站点的数据。
 
@@ -240,7 +240,7 @@
 
 ## 在本机运行
 
-**离线试玩。** 下载 [ZIP 压缩包 · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) 并解压，或者右键点击 [单页版 · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/index.html)，选择「链接另存为」。用桌面浏览器打开 `index.html` 即可游玩，仿真内核、地形、字体和合成数据都在文件里。[文件校验和下载帮助](release/README.md#离线试玩)
+**离线试玩。** 下载 [ZIP 压缩包 · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) 并解压，或者右键点击 [单页版 · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/index.html)，选择「链接另存为」。用桌面浏览器打开 `index.html` 即可游玩，仿真内核、地形、字体和合成数据都在文件里。[文件校验和下载帮助](release/README.md#离线试玩)
 
 网站和离线版各自保存进度。切换前或替换文件前，在原版中选择 **复盘档案 → 导出备份**，然后在新版中选择 **导入备份**。
 

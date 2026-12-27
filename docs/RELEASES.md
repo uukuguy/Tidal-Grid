@@ -2,9 +2,25 @@
 
 # Tidal Grid · Trial release notes
 
+## v0.1.0-beta.3 · Lin Cen takes the watch
+
+Released 27 December 2026 · [GitHub Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.3) · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.3/release/Tidal-Grid-v0.1.0-beta.3-offline.zip) · [Single HTML and checksums](../release/README.md)
+
+**A face for the first shift.** Lin Cen is selected automatically if you have never chosen a dispatcher. Her portrait appears in the top bar and on the mission brief. Your existing choice, including a plain icon, and each dispatcher’s nickname carry over.
+
+[![Lin Cen selected at System Dispatch on a fresh profile](images/lin-en.jpg)](images/lin-en.jpg)
+
+**Update notices during play.** The online trial checks for releases on launch, on return to the tab, after reconnecting and every 10 minutes in the foreground. A new version opens a small notice with its name and first change. Your shift keeps running. If you are filling in a dialog, the notice waits until you close it.
+
+- **View update** opens the full notes and pauses a running practice shift. Choose **Update & reload** when your work is saved and you have left replay. The game verifies your save before reloading.
+- **Remind me later** or **Esc** delays this version for an hour. A newer release can still appear. Select the **Trial** badge at any time to review the update.
+- An open Beta 02 page shows its update badge. Use that badge to install Beta 03. For earlier pages, save and refresh once. The offline edition only updates when you download a new file. Export a backup before replacing it.
+
+[![Installed version, update settings and earlier releases](images/version-03-en.jpg)](images/version-03-en.jpg)
+
 ## v0.1.0-beta.2 · A change in the weather
 
-Released 27 December 2026 · [GitHub Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2) · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [Single HTML and checksums](../release/README.md)
+Released 27 December 2026 · [GitHub Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/v0.1.0-beta.2) · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.0-beta.2/release/Tidal-Grid-v0.1.0-beta.2-offline.zip) · [Single HTML and checksums](https://github.com/uukuguy/Tidal-Grid/blob/v0.1.0-beta.2/release/README.md)
 
 15:40 in the wind farms of Shuoyuan. A wall of dust rolls across the turbines. As generation falls, which corridor will run out of room first?
 

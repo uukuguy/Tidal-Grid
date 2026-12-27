@@ -15,6 +15,16 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 
 浏览器按来源隔离数据。试玩版在 IndexedDB 的 `tide-training-v1` 保存班次与回放，在 localStorage 的 `tide-file` 及其班次键下保存当前进度指针和方案草案。仓库改名无需更改这些键。正式版上线前应在独立环境验证试玩版 JSON 备份的导入和去重，跨域跳转无法自动带走存档。
 
+## v0.1.0-beta.3 · 林岑接班
+
+[中文说明](RELEASES.zh-CN.md) · [English notes](RELEASES.md) · [离线下载](../release/README.md#离线试玩) · [首屏与迁移记录](validation/hosted-beta3.json)
+
+公测 03 在公测 02 既有的版本检查上加入主动提示。检查时机和同源请求不变。玩家在提示窗点「查看更新」后才会暂停练习，点「稍后提醒」或按 Esc 则在本机记录版本号和一小时的截止时间。提醒到期后，下次检查可再次弹出。更新的版本不受此前的推迟影响。正在操作其他窗口时，提示会等到窗口关闭。离线单页不请求版本文件。
+
+原先没有设置身份的玩家会在本机选中林岑，原有角色、改名和通用头像选择继续生效。顶栏和简报使用 288 × 192 的小图集，常态图集为 18,244 B。角色选择窗口仍使用 1536 × 1024 的高清图集。回环网络冷启动的 12 个响应体共 1,548,186 B。首次打开云港地图另取 3,576,658 B。
+
+从 [`0f6f71d`](https://github.com/uukuguy/Tidal-Grid/commit/0f6f71dd67be5aab762e4127cc4bb49a69ef99ae) 的干净归档安装依赖并重建，两种产物均与工作区构建逐字节一致。离线单页为 25,535,199 B，ZIP 为 18,530,122 B。可用[本版校验文件](../release/SHA256SUMS.txt)验证两种下载。
+
 ## v0.1.0-beta.2 · 风起值班台
 
 [中文更新说明](RELEASES.zh-CN.md) · [English release notes](RELEASES.md) · [本地传输与迁移记录](validation/hosted-beta2.json)
@@ -45,7 +55,7 @@ GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-
 1. 发版时同步更新 [package.json](../package.json)、[锁文件](../package-lock.json) 的根版本及[中英文说明](../data/release-notes.json)。每次对玩家发布都要提升版本号。支持数字版本及 `-alpha.N`、`-beta.N`、`-rc.N`。版本比较按数字进行，回退部署不会让新版玩家收到降级提示。
 2. `npm run build:vercel` 从同一份数据生成页面文案与 [version.json](https://grid-dispatch-simulation-cockpit.vercel.app/version.json)。上传整个输出目录。版本文件响应为 JSON，使用 `Cache-Control: no-store, max-age=0`。入口需要重新验证，含内容哈希的资源继续长缓存。
 3. 仅静态网页自动检查。打开、回到页面、网络恢复或前台每 10 分钟时向同源请求版本文件。窗口焦点变化有一分钟的限频。请求不带 Cookie、来源地址、成绩或名牌。超时、格式异常和断网不会中断演练。
-4. 发现新版只点亮角标。玩家主动点击更新时再次检查发布版本、存档修订号、当前班次、阶段和本机工作区。只在持久化成功、暂停或交班并退出回放后允许重载。此前没有检查功能的网页需先手动刷新一次。
+4. 公测 02 发现新版只点亮角标，从公测 03 开始还会弹出提示。玩家主动点击更新时再次检查发布版本、存档修订号、当前班次、阶段和本机工作区。只在持久化成功、暂停或交班并退出回放后允许重载。此前没有检查功能的网页需先手动刷新一次。
 
 ## 临场研判与带教
 
