@@ -63,12 +63,15 @@ const art = 'web/src/art/'
 const sources = [
   'crew.webp',
   'crew-alert.webp',
+  'badges/portrait.webp',
+  'badges/portrait-alert.webp',
   ...scenes.map((id) => id + '.webp'),
   ...scenes.map((id) => 'cards/' + id + '.webp'),
   ...readdirSync(art).filter((n) => /^B.*\.webp$/.test(n)),
 ]
 for (const path of sources) {
   const source = readFileSync(art + path)
+  if (path.startsWith('badges/')) assert.ok(source.length < 30000, 'Keep the top bar portraits compact')
   const copy = [...files].find(([name, bytes]) => name.endsWith('.webp') && bytes.equals(source))
   assert.ok(copy && entry[1].includes(copy[0]), 'Missing or modified artwork ' + path)
 }

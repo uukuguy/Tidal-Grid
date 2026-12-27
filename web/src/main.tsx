@@ -43,13 +43,13 @@ import { display } from './i18n/english'
 import { locale, useLocale } from './i18n/locale'
 import { Brand, Modal, IconButton, type Panel, type View, splitId, prefix, nameOf, intentText } from './ui'
 import { Dialogs } from './Dialogs'
-import { ReleaseNotes } from './ReleaseNotes'
+import { ReleaseNotes, UpdatePrompt } from './ReleaseNotes'
 import { useUpdates } from './useUpdates'
 import { sound } from './audio'
 
 import { Coach } from './Coach'
 import { cueFor, tr } from './coach'
-import { type Badge, loadBadge, ordinary, saveBadge } from './dispatcher'
+import { type Badge, badgeKey, loadBadge, ordinary, saveBadge } from './dispatcher'
 import {
   progress,
   extraCoaching,
@@ -83,6 +83,9 @@ function App() {
   const [live, setLive] = useState<Live>(),
     [past, setPast] = useState<Live>()
   const [badge, setBadge] = useState(offline ? loadBadge : ordinary)
+  useEffect(() => {
+    if (offline && read(badgeKey) === null) saveBadge(badge)
+  }, [badge])
   const updates = useUpdates(hosted && !!live && !!catalog)
   const [record, setRecord] = useState(() => progress([], ''))
   const [choice, setChoice] = useState<Choice>('auto')
@@ -576,6 +579,11 @@ function App() {
         (e.target as Element)?.matches('input,textarea,select,[contenteditable]')
       )
         return
+      if (updates.prompt && updates.next && !mobile && e.key === 'Escape') {
+        updates.later(updates.next.version)
+        return
+      }
+      if ((e.target as Element)?.closest?.('.releasePrompt')) return
       if (e.code === 'Space') {
         e.preventDefault()
         if (!e.repeat) toggle()
@@ -983,13 +991,19 @@ function App() {
       {plans.reviewing && !panel && (
         <ReviewPlans coaching={coaching} {...{ o, plans, busy, open, select, study, issue }} />
       )}
+      {!covered && !mobile && updates.prompt && updates.next && (
+        <UpdatePrompt release={updates.next} review={() => open('release')} later={updates.later} />
+      )}
       {panel === 'release' ? (
         <ReleaseNotes
           live={live}
           updates={updates}
           persistent={catalog.persistent && !preferenceFailure.current}
           ready={up && !past && !busy && !['running', 'exception'].includes(live.phase)}
-          close={() => open(null)}
+          close={() => {
+            if (updates.next) updates.later(updates.next.version)
+            open(null)
+          }}
         />
       ) : (
         panel && (

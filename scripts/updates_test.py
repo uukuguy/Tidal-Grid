@@ -55,9 +55,13 @@ with sync_playwright() as pw:
     def bounds(tag):
         for w, h in [(320, 568), (390, 844), (568, 320), (844, 390), (1140, 700), (1280, 720), (1440, 900)]:
             page.set_viewport_size({"width": w, "height": h})
-            issues = page.locator(".topbar, dialog:visible").evaluate_all("""async els => {
+            issues = page.locator(".topbar, dialog:visible, .releasePrompt").evaluate_all("""async els => {
                 await document.fonts.ready; await new Promise(requestAnimationFrame);
-                return els.filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>[e.className,e.scrollWidth,e.clientWidth])
+                return els.filter(e=>{
+                  const r=e.getBoundingClientRect()
+                  return e.scrollWidth>e.clientWidth+2 || (e.matches('.releasePrompt') &&
+                    (r.left<0 || r.right>innerWidth+1 || r.bottom>innerHeight || e.scrollHeight>e.clientHeight+2))
+                }).map(e=>[e.className,e.scrollWidth,e.clientWidth])
             }""")
             if issues or w in (390, 1440):
                 page.screenshot(path=out / (tag + str(w) + ".png"))
@@ -83,13 +87,51 @@ with sync_playwright() as pw:
         expect(badge).to_have_attribute("data-update", fresh["version"])
         expect(button("暂停")).to_be_visible()
         assert len(loads) == 1 and not page.locator("dialog").count()
-        badge.click()
+        prompt = page.locator(".releasePrompt")
+        expect(prompt).to_have_attribute("data-version", fresh["version"])
+        expect(prompt).to_contain_text("发现新版本")
+        expect(prompt).to_contain_text("测试提醒")
+        assert not prompt.evaluate("p=>p.contains(document.activeElement)")
+        bounds("prompt")
+        button("稍后提醒").click()
+        expect(prompt).to_have_count(0)
+        check()
+        expect(badge).to_have_attribute("data-update", fresh["version"])
+        expect(prompt).to_have_count(0)
+        expect(button("暂停")).to_be_visible()
+        # A new announcement supersedes a snooze but must preserve a name edit.
+        page.locator(".localOperator").click()
+        page.locator("#crew-alias").fill("未提交的名字")
+        notice = {**fresh, "version": "99.0.0-beta.11"}
+        check()
+        expect(badge).to_have_attribute("data-update", notice["version"])
+        expect(prompt).to_have_count(0)
+        expect(page.locator("#crew-alias")).to_have_value("未提交的名字")
+        page.keyboard.press("Escape")
+        expect(prompt).to_have_attribute("data-version", notice["version"])
+        page.keyboard.press("Escape")
+        expect(prompt).to_have_count(0)
+        check()
+        expect(prompt).to_have_count(0)
+        # Expire the local reminder without changing the simulation clock.
+        page.evaluate("""()=>{
+            const key='tide-update-reminder:1'
+            const saved=JSON.parse(localStorage.getItem(key))
+            localStorage.setItem(key,JSON.stringify({...saved,until:Date.now()-1}))
+        }""")
+        fresh = notice
+        button("开始运行").click()
+        check()
+        expect(prompt).to_be_visible()
+        button("查看更新").click()
+        expect(prompt).to_have_count(0)
         expect(button("开始运行")).to_be_visible()
         expect(page.locator(".releaseNotes")).to_contain_text("测试提醒")
         expect(button("更新并载入")).to_be_enabled()
         stored_time = clock.inner_text()
         bounds("available")
         button("稍后更新").click()
+        expect(prompt).to_have_count(0)
         bounds("badge")
         notice = {"version": "99.0.1"}
         check()
@@ -125,11 +167,12 @@ with sync_playwright() as pw:
         with page.expect_response("**/version.json"):
             page.evaluate("window.dispatchEvent(new Event('online'))")
         expect(page.locator(".versionBadge[data-update]")).to_have_count(0)
+        expect(prompt).to_have_count(0)
         # Expire only the focus throttle. The simulation is paused and the browser timer stays real.
         before = len(requests)
         page.evaluate("window.dispatchEvent(new Event('focus'))")
         assert len(requests) == before
-        notice = fresh
+        notice = {**fresh, "version": "99.0.0-beta.12"}
         with page.expect_response("**/version.json"):
             page.evaluate("""()=>{
               const now = Date.now
@@ -138,10 +181,19 @@ with sync_playwright() as pw:
                 window.dispatchEvent(new Event('focus'))
               } finally {Date.now = now}
             }""")
-        expect(badge).to_have_attribute("data-update", fresh["version"])
+        expect(badge).to_have_attribute("data-update", notice["version"])
+        expect(prompt).to_contain_text("Update available")
+        bounds("prompt-en")
+        button("Remind me later").click()
+        expect(prompt).to_have_count(0)
+        with page.expect_response("**/version.json"):
+            page.reload()
+        expect(badge).to_have_attribute("data-update", notice["version"])
+        expect(prompt).to_have_count(0)
+        expect(clock).to_have_text(stored_time)
         assert not errors, errors
         print(
-            "PASS startup, periodic, running, manual, later, rollback, tab return, offline, failed save, reload, online, focus"
+            "PASS popup, running, protected edits, later, expiry, newer version, rollback, offline, failed save, reload, focus"
         )
     finally:
         browser.close()

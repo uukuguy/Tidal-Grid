@@ -1,14 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { readAnnouncement, moreRecent, updatePeriod, type Release } from './versioning'
+import {
+  readAnnouncement,
+  moreRecent,
+  updatePeriod,
+  reminderDelay,
+  reminderDue,
+  type Release,
+} from './versioning'
+import { read, save } from './progress'
+
+const reminderKey = 'tide-update-reminder:1'
 
 export function useUpdates(enabled: boolean) {
   const [state, set] = useState<{
     status: 'idle' | 'checking' | 'ready' | 'error'
     next?: Release
+    prompt?: boolean
   }>({ status: 'idle' })
   const pending = useRef<Promise<Release | undefined> | null>(null)
   const controller = useRef<AbortController | null>(null)
   const lastCheck = useRef(0)
+  const localReminder = useRef<string | null>(null)
+  const later = useCallback((version: string) => {
+    const reminder = JSON.stringify({ version, until: Date.now() + reminderDelay })
+    localReminder.current = save(reminderKey, reminder) ? null : reminder
+    set((old) => (old.next?.version === version ? { ...old, prompt: false } : old))
+  }, [])
   const check = useCallback(() => {
     if (!enabled) return Promise.resolve(undefined)
     if (pending.current) return pending.current
@@ -22,7 +39,8 @@ export function useUpdates(enabled: boolean) {
         if (controller.current !== request) return
         if (request.signal.aborted) throw Error()
         const next = moreRecent(data.version) ? data : undefined
-        set({ status: 'ready', next })
+        const prompt = !!next && reminderDue(next.version, localReminder.current ?? read(reminderKey))
+        set({ status: 'ready', next, prompt })
         return next
       })
       .catch(() => {
@@ -68,6 +86,6 @@ export function useUpdates(enabled: boolean) {
       pending.current = null
     }
   }, [check, enabled])
-  return { ...state, check }
+  return { ...state, check, later }
 }
 export type Updates = ReturnType<typeof useUpdates>

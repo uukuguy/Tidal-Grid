@@ -77,12 +77,26 @@ with sync_playwright() as pw:
     try:
         page.goto(target, wait_until="commit")
         expect(page.locator(".province")).to_have_count(8)
+        portrait = page.locator(".localOperator [data-portrait=lin]")
+        expect(portrait).to_be_visible()
+        expect(page.locator(".localOperator")).to_have_attribute("title", "选择调度员 · 林岑")
+        assert page.evaluate("JSON.parse(localStorage.getItem('tide-file:dispatcher:1')).selected") == "lin"
+        assert portrait.evaluate("""async el=>{
+            const image=new Image()
+            image.src=getComputedStyle(el).backgroundImage.split('"')[1]
+            await image.decode()
+            return [image.naturalWidth,image.naturalHeight]
+        }""") == [288, 192]
         assert not any("/crew-" in u for u in requests)
+        tap("任务简报")
+        expect(page.locator(".crewSignature bdi")).to_have_text("林岑")
+        tap("关闭")
         tap("单步 +5s")
         expect(page.locator(".simClock strong")).to_have_text("19:30:05")
         saved = page.evaluate("localStorage.getItem('tide-file')")
         profile()
-        expect(member("default")).to_have_attribute("aria-pressed", "true")
+        expect(member("lin")).to_have_attribute("aria-pressed", "true")
+        expect(member("default")).to_have_attribute("aria-pressed", "false")
         for k in members:
             member(k).tap()
             expect(member(k)).to_have_attribute("aria-pressed", "true")
@@ -133,13 +147,21 @@ with sync_playwright() as pw:
         expect(page.locator(".crewGrid [data-call=true]")).to_have_count(1)
         check("alert1440")
         member("default").tap()
+        field.fill("山河")
         tap("使用此身份")
+        page.reload(wait_until="commit")
+        expect(page.locator(".localOperator")).to_have_attribute("title", "选择调度员 · 山河")
         expect(page.locator(".localOperator [data-portrait]")).to_have_count(0)
+        profile()
+        expect(member("default")).to_have_attribute("aria-pressed", "true")
+        expect(field).to_have_value("山河")
+        member("shen").tap()
+        expect(field).to_have_value(alias)
         if offline:
             assert not any(u.endswith("version.json") for u in requests)
         assert not errors, errors
         print(
-            "PASS all six faces, default, independent aliases, local recovery, alarm state, 12 sizes in both languages"
+            "PASS first portrait, all six faces, plain icon, aliases, local recovery, alarm state, 12 sizes in both languages"
         )
     finally:
         browser.close()

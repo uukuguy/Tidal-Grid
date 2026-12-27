@@ -9,6 +9,44 @@ import { currentRelease, type Release } from './versioning'
 import type { Updates } from './useUpdates'
 import './releases.css'
 
+/** Reviewing is the player's choice. Discovery keeps the shift running. */
+export function UpdatePrompt({
+  release,
+  review,
+  later,
+}: {
+  release: Release
+  review: () => void
+  later: (version: string) => void
+}) {
+  return (
+    <aside
+      className="releasePrompt"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="update-title"
+      aria-describedby="update-summary"
+      data-version={release.version}
+    >
+      <div className="releaseSignal" role="status">
+        <ArrowUpCircle size={17} aria-hidden />
+        <strong>{tr('发现新版本', 'Update available')}</strong>
+        <bdi>v{release.version}</bdi>
+      </div>
+      <h3 id="update-title">{tr(...release.title)}</h3>
+      <p id="update-summary">{tr(...release.changes[0])}</p>
+      <div className="releaseActions">
+        <button className="secondary" onClick={() => later(release.version)}>
+          {tr('稍后提醒', 'Remind me later')}
+        </button>
+        <button className="primary" onClick={review} aria-haspopup="dialog">
+          {tr('查看更新', 'View update')}
+        </button>
+      </div>
+    </aside>
+  )
+}
+
 function Entry({ release, label }: { release: Release; label: string }) {
   return (
     <section className="releaseEntry" data-release={release.version}>
@@ -115,8 +153,8 @@ export function ReleaseNotes({
           </button>
           <p>
             {tr(
-              '进入游戏、切回页面或恢复联网时检查。停留期间每 10 分钟检查一次，不会自动刷新。',
-              'Checks on startup, return to this tab, reconnection and every 10 minutes while visible. Reloading is always up to you.'
+              '进入、切回或恢复联网时检查，前台每 10 分钟再查。发现新版会弹出提示。稍后提醒可静音一小时，页面不会自动刷新。',
+              'Checks on startup, tab return, reconnection and every 10 minutes in the foreground. Snooze the prompt for an hour or choose when to reload.'
             )}
           </p>
         </div>
@@ -167,6 +205,13 @@ export function ReleaseNotes({
       <Entry release={currentRelease} label={tr('当前版本', 'Installed')} />
       <h3>{tr('此前更新', 'Earlier builds')}</h3>
       <dl>
+        <dt>v0.1.0-beta.2 · {tr('风起值班台', 'A change in the weather')}</dt>
+        <dd>
+          {tr(
+            '18 个现场有了独立的时钟和天气。加入六位调度员、名牌和自动版本检查。',
+            'Distinct clocks and weather in 18 scenes, six dispatchers, personal nameplates and automatic update checks.'
+          )}
+        </dd>
         <dt>69dd6d1 · {tr('带教与临场研判', 'Coaching and field calls')}</dt>
         <dd>
           {tr(

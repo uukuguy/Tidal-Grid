@@ -75,6 +75,9 @@ export type Dispatcher = 'default' | (typeof crew)[number]['id']
 export type Badge = { selected: Dispatcher; aliases: Partial<Record<Dispatcher, string>> }
 export const badgeKey = 'tide-file:dispatcher:1'
 export const ordinary = (): Badge => ({ selected: 'default', aliases: {} })
+// The first shift is at System Dispatch. "default" remains the explicit plain-icon
+// option used by older saves and by accounts on the training server.
+const firstWatch = (): Badge => ({ selected: 'lin', aliases: {} })
 export const nameLimit = 18
 const ids = ['default', ...crew.map((p) => p.id)] as const
 
@@ -89,10 +92,10 @@ export function alias(raw: string) {
   return Array.from(clean).slice(0, nameLimit).join('').trim()
 }
 export function parseBadge(raw: string | null): Badge {
-  if (!raw || raw.length > 4096) return ordinary()
+  if (!raw || raw.length > 4096) return firstWatch()
   try {
     const value = JSON.parse(raw)
-    if (!ids.includes(value?.selected)) return ordinary()
+    if (!ids.includes(value?.selected)) return firstWatch()
     const result: Badge = { selected: value.selected, aliases: {} }
     for (const id of ids) {
       const name = value.aliases?.[id]
@@ -101,7 +104,7 @@ export function parseBadge(raw: string | null): Badge {
     }
     return result
   } catch {
-    return ordinary()
+    return firstWatch()
   }
 }
 export const loadBadge = () => parseBadge(read(badgeKey))

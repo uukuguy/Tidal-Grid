@@ -78,7 +78,11 @@ def edition(page):
     expect(page.locator(".updateState")).to_contain_text("已是最新版本")
     expect(page.locator("[data-release]")).to_have_attribute("data-release", version)
     page.keyboard.press("Escape")
+    expect(page.locator(".releasePrompt")).to_have_count(0)
+    expect(page.locator(".localOperator [data-portrait=lin]")).to_be_visible()
+    expect(page.locator(".localOperator")).to_have_attribute("title", "选择调度员 · 林岑")
     page.locator(".topbar .localOperator").click()
+    expect(page.locator("[data-member=lin]")).to_have_attribute("aria-pressed", "true")
     expect(page.locator(".crewGrid [data-member]")).to_have_count(6)
     expect(page.locator("[data-member=default]")).to_be_visible()
     page.keyboard.press("Escape")
@@ -203,9 +207,12 @@ with sync_playwright() as pw:
         expect(p.locator(".networkCanvas")).to_have_attribute("data-links", "59996")
         button(p, "经营区总览").click()
         button(p, "演练中心").click()
-        assert p.locator(".trainingModes [data-page]").evaluate_all(
-            "els=>els.map(e=>e.dataset.page)"
-        ) == ["library", "emergency", "judgment", "composer"]
+        assert p.locator(".trainingModes [data-page]").evaluate_all("els=>els.map(e=>e.dataset.page)") == [
+            "library",
+            "emergency",
+            "judgment",
+            "composer",
+        ]
         button(p, "应急挑战").click()
         incident_cards(p)
         button(p, "席位任务").click()
@@ -272,7 +279,7 @@ with sync_playwright() as pw:
         assert not errors, errors
         report["checks"] = [
             "installed release and same-origin version manifest match",
-            "six optional dispatchers and the default identity",
+            "Lin Cen selected on first watch, six dispatchers and the optional plain icon",
             "Emergency before advanced Field calls, Snowfield blizzard at 17:48:45",
             "guided first watch, live coaching, 16 help topics",
             "English field-call link opens nine cards without replacing the current shift",

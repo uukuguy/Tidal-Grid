@@ -7,6 +7,8 @@ import { tr } from './coach'
 import { Modal } from './ui'
 import watch from './art/crew.webp'
 import responding from './art/crew-alert.webp'
+import portrait from './art/badges/portrait.webp'
+import portraitAlert from './art/badges/portrait-alert.webp'
 import './dispatchers.css'
 
 export function onCall(o: Live) {
@@ -21,9 +23,19 @@ function original(id: Dispatcher) {
 export function badgeName(badge: Badge) {
   return badge.aliases[badge.selected] ?? original(badge.selected)
 }
-export function Portrait({ id, alert = false }: { id: Dispatcher; alert?: boolean }) {
+export function Portrait({
+  id,
+  alert = false,
+  full = false,
+}: {
+  id: Dispatcher
+  alert?: boolean
+  full?: boolean
+}) {
   const idx = crew.findIndex((c) => c.id === id)
   if (idx < 0) return <UserRound aria-hidden />
+  const normal = full ? watch : portrait
+  const alarm = full ? responding : portraitAlert
   return (
     <span
       className="crewPortrait"
@@ -31,7 +43,7 @@ export function Portrait({ id, alert = false }: { id: Dispatcher; alert?: boolea
       data-call={alert || undefined}
       aria-hidden
       style={{
-        backgroundImage: (alert ? 'url("' + responding + '"),' : '') + 'url("' + watch + '")',
+        backgroundImage: (alert ? 'url("' + alarm + '"),' : '') + 'url("' + normal + '")',
         backgroundPosition: (idx % 3) * 50 + '% ' + Math.floor(idx / 3) * 100 + '%',
       }}
     />
@@ -97,7 +109,7 @@ export function DispatcherMenu({
             style={{ '--crew': person.color } as CSSProperties}
             onClick={() => choose(person.id)}
           >
-            <Portrait id={person.id} alert={alert && selected === person.id} />
+            <Portrait id={person.id} alert={alert && selected === person.id} full />
             <span className="crewName">{person.name[en]}</span>
             {selected === person.id && <Check aria-hidden />}
           </button>
@@ -106,7 +118,7 @@ export function DispatcherMenu({
       <div className="crewBio" style={{ '--crew': item?.color ?? 'var(--mint)' } as CSSProperties}>
         <div>
           <strong>{original(selected)}</strong>
-          <span>{item?.background[en] ?? tr('默认身份 · 沿用本班席位', 'Default · Current desk')}</span>
+          <span>{item?.background[en] ?? tr('通用头像 · 沿用本班席位', 'Plain icon · Current desk')}</span>
         </div>
         <p>
           {item
@@ -153,7 +165,7 @@ export function DispatcherMenu({
           onClick={() => choose('default')}
         >
           <UserRound size={16} />
-          {tr('默认身份', 'Default profile')}
+          {tr('通用头像', 'Plain icon')}
         </button>
         <button className="primary" onClick={apply} disabled={long}>
           {tr('使用此身份', 'Use profile')}

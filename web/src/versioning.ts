@@ -30,6 +30,20 @@ export function moreRecent(candidate: string, installed = version) {
 }
 
 export const updatePeriod = 10 * 60_000
+export const reminderDelay = 60 * 60_000
+
+// Acknowledging one release never hides the next. Ignore stale values after a
+// clock reset rather than keeping a player on an old build indefinitely.
+export function reminderDue(version: string, saved: string | null, now = Date.now()): boolean {
+  if (!saved || saved.length > 160) return true
+  try {
+    const { version: deferred, until } = JSON.parse(saved)
+    return version !== deferred || !Number.isSafeInteger(until) || until <= now || until > now + reminderDelay
+  } catch {
+    return true
+  }
+}
+
 export async function readAnnouncement(signal: AbortSignal) {
   const response = await fetch('./version.json', {
     mode: 'same-origin',

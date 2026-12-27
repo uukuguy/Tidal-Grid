@@ -17,10 +17,22 @@ test('the six public portraits have distinct bilingual identities and share no p
   assert.ok(!badgeKey.includes(':desk:'))
 })
 
-test('old, malformed and future preferences fall back independently of the saved simulation', () => {
+test('first watch has a portrait without replacing an explicit plain icon or a named profile', () => {
   for (const data of [null, '{}', 'bad', '{"selected":"admin"}', '[]', 'null']) {
-    assert.deepEqual(parseBadge(data), ordinary())
+    assert.deepEqual(parseBadge(data), { selected: 'lin', aliases: {} })
   }
+  assert.deepEqual(parseBadge(JSON.stringify(ordinary())), { selected: 'default', aliases: {} })
+  assert.deepEqual(parseBadge('{"selected":"default","aliases":{"default":"海风"}}'), {
+    selected: 'default',
+    aliases: { default: '海风' },
+  })
+  for (const { id } of crew) {
+    const profile = { selected: id, aliases: { [id]: 'Night watch' } }
+    assert.deepEqual(parseBadge(JSON.stringify(profile)), profile)
+  }
+})
+
+test('aliases keep player text separate from markup and ignore unknown fields', () => {
   assert.deepEqual(
     parseBadge(
       JSON.stringify({
