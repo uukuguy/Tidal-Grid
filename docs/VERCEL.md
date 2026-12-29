@@ -1,4 +1,4 @@
-# 潮境 · 试玩站和桌面版发布页
+# 潮境 · 试玩站和完整版官网
 
 [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/) · [返回首页](../README.zh-CN.md) · [部署配置](../vercel.json) · [公测版限速与迁移记录](validation/hosted-beta.json)
 
@@ -9,16 +9,16 @@
 | 版本 | Vercel 域名 | 发布安排 |
 | --- | --- | --- |
 | 公开试玩版 | [grid-dispatch-simulation-cockpit.vercel.app](https://grid-dispatch-simulation-cockpit.vercel.app/) | 保留现有项目和域名，玩家可在原浏览器继续演练 |
-| 桌面版官网 | [中文](https://tidal-grid.vercel.app/zh/) · [English](https://tidal-grid.vercel.app/) | 0.2 Alpha 1 已开放[桌面下载](https://tidal-grid.vercel.app/zh/#download)，安装包由 GitHub Release 分发 |
+| 完整版官网 | [中文](https://tidal-grid.vercel.app/zh/) · [English](https://tidal-grid.vercel.app/) | [直接开玩](https://tidal-grid.vercel.app/play/?lang=zh) · [桌面版](https://tidal-grid.vercel.app/zh/#download) · [离线单页与四场练习](https://tidal-grid.vercel.app/zh/#offline) |
 
-### 桌面版 · 独立项目
+### 0.2 Alpha 1 · 独立官网项目
 
 [英文构建说明](../site/README.md) · [中文安装指南](DESKTOP.zh-CN.md) · [发布附件](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [宣传素材](DESKTOP.zh-CN.md#media)
 
-- 从公开仓库根目录运行 `node site/build.mjs` 和 `node site/check.mjs`。将四个安装包和公开清单放在同一目录后，可用 `node site/check.mjs <下载目录>` 检查真实大小和 SHA-256。
+- 从公开仓库根目录运行 `node site/build.mjs` 和 `node site/check.mjs`。构建时从公开发布页读取完整单页 ZIP，或用 `TIDAL_PORTABLE` 指向已下载的 ZIP。构建会校验 ZIP 和 HTML 的大小及 SHA-256，把原图、字体和编译后的客户端拆成同源静态文件，保留第三方许可。运行时无需连接 GitHub。将四个安装包、两个离线 ZIP 和两份校验清单放在同一目录后，可用 `node site/check.mjs <下载目录>` 检查八个附件和两份 HTML。
 - 更新官网时只把公开仓库的 `site/` 目录交给独立项目 `tidal-grid`。构建命令为 `node build.mjs`，静态输出为 `dist`，无需安装依赖。仓库根目录的构建配置留给试玩站。
 - 官网生产环境已设置 `SITE_ORIGIN=https://tidal-grid.vercel.app`，用于生成分享卡片、规范链接和语言链接。可直接访问[英文下载区](https://tidal-grid.vercel.app/#download)或[中文下载区](https://tidal-grid.vercel.app/zh/#download)。
-- 发布后用未登录窗口核对中英文切换、三个视频的拖动和关闭、四个安装包的下载与校验。再检查原试玩站 `/version.json` 和老玩家存档。两份发布分别使用自己的版本号和入口。
+- 发布后用未登录窗口核对中英文切换、三张实机图、三个视频的拖动和关闭、桌面与离线包的下载和校验。进入完整版开一班，推进时钟并重新打开浏览器，确认在原时刻暂停恢复。再检查原试玩站 `/version.json` 和老玩家存档。两份发布分别使用自己的版本号和入口。
 
 2026-12-29 首次上线，从 [公开提交 `5925b1a`](https://github.com/uukuguy/Tidal-Grid/tree/5925b1a2dfdb14ab6a5062147e16a4944cd8f01b/site) 构建。匿名回下载的 43 个文件与本地构建逐字节一致。线上 Chromium 检查覆盖中英文共 30 组视口，六支视频在桌面和手机尺寸下均能播放、拖动和关闭。原试玩站 `0.1.1-beta.3` 的 `/version.json` 与发布前逐字节一致。
 
@@ -26,7 +26,7 @@
 
 GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-Grid)。更新试玩版时，沿用现有 Vercel 项目 `grid-dispatch-simulation-cockpit`，让原域名直接提供页面。请勿将试玩站重定向到正式版。若重新导入仓库，请检查 Vercel 根据仓库名建议的项目名，避免误用 `tidal-grid` 发布试玩版。
 
-浏览器按来源隔离数据。试玩版在 IndexedDB 的 `tide-training-v1` 保存班次与回放，在 localStorage 的 `tide-file` 及其班次键下保存当前进度指针和方案草案。仓库改名无需更改这些键。官网只提供桌面版下载和介绍。桌面版独立存档，打开官网不会迁移试玩记录。
+浏览器按来源隔离数据。试玩版在 IndexedDB 的 `tide-training-v1` 保存班次与回放，在 localStorage 的 `tide-file` 及其班次键下保存当前进度指针和方案草案。仓库改名无需更改这些键。官网中英文完整版共用官网来源下的 `tidal.studio.hanhai/1` 存档。桌面版与离线文件分别存档。官网不会读取、迁移或覆盖原试玩记录。
 
 ## v0.1.1-beta.3 · 公测 03 修订
 

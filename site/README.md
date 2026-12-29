@@ -1,23 +1,28 @@
-# Tidal Grid · Desktop launch site
+# Tidal Grid · 0.2 Alpha 1
 
-[English site](https://tidal-grid.vercel.app/) · [中文官网](https://tidal-grid.vercel.app/zh/) · [Desktop downloads](https://tidal-grid.vercel.app/#download) · [中文下载](https://tidal-grid.vercel.app/zh/#download)
+[Play in English](https://tidal-grid.vercel.app/play/?lang=en) · [中文开玩](https://tidal-grid.vercel.app/play/?lang=zh) · [Desktop installers](https://tidal-grid.vercel.app/#download) · [Full HTML and four drills](https://tidal-grid.vercel.app/#offline) · [中文下载](https://tidal-grid.vercel.app/zh/#offline)
 
-The release notes and downloads are available in [English](../docs/DESKTOP.md) and [简体中文](../docs/DESKTOP.zh-CN.md). The browser trial stays at [its original address](https://grid-dispatch-simulation-cockpit.vercel.app/) with its own save origin and version number.
+Read the [English guide](../docs/DESKTOP.md) or [中文指南](../docs/DESKTOP.zh-CN.md). The [original trial](https://grid-dispatch-simulation-cockpit.vercel.app/) retains its own origin, release cycle and saves.
 
 ## Build from the public checkout
 
-Node.js 22 or later is sufficient. There is no package installation for this site.
+Use Node.js 22 or later at the repository root. No package installation or GitHub credentials are required.
 
 ```sh
 node site/build.mjs
 node site/check.mjs
 ```
 
-Serve `site/dist` as the root of a static site. The English entry point is `/`, Chinese is `/zh/`. Both accept `?lang=en` or `?lang=zh`. Links to downloads work without JavaScript. Images come from the game and its promotional artwork. The 32-second launch trailer includes original music. The two gameplay clips with on-screen instructions are silent. All three load only on request. The bundled Barlow fonts use the [SIL Open Font License](fonts/OFL.txt).
+During the build, Node downloads the full [Portable ZIP](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) from the public prerelease. For an offline build, set `TIDAL_PORTABLE` to the downloaded ZIP path. The builder checks the size and SHA-256 digest of the ZIP and the enclosed HTML before extracting the compiled client, styles, fonts and original WebP images. It retains the third-party notices. The game loads assets from its own origin and needs no release API at runtime.
 
-## Release checks
+Serve `site/dist` as a static root. The English and Chinese launch pages live at `/` and `/zh/`. The three South Port scenes show the outage, the first transfer and the overloaded tie. Select a frame to inspect the uncropped capture. The 32-second trailer has an original score. Both gameplay guides are silent. Videos load on request. The Barlow fonts use the [SIL Open Font License](fonts/OFL.txt).
 
-- Keep the public installer metadata in `assets.json` aligned with the public GitHub prerelease. `release.mjs` holds the tag and exact platform names. Pass the folder containing all four downloaded packages and their checksum list to `node site/check.mjs /path/to/downloads` to verify byte counts and SHA-256 values locally.
-- Update the two desktop guides, both project READMEs, the language-specific media, the landing copy and the GitHub release body together. Keep the original web trial on its own version.
-- Deploy only the contents of `site/` to the dedicated Vercel project `tidal-grid`. It builds with `node build.mjs` and serves `dist`. Production uses `SITE_ORIGIN=https://tidal-grid.vercel.app` to generate canonical, language and social links. Leave the variable unset for local previews. The repository root builds the separate browser trial.
-- Check `/#download`, `/zh/#download`, the language switch, the in-game captures, video seeking and anonymous access to all release downloads. This directory contains no game save data, backend, private repository links or installers.
+- `/play/?lang=en` and `/play/?lang=zh` open the same game and browser profile. The loader scales one same-origin desk on resize. See `vercel.json` for framing and cache headers.
+- `#download` and `#offline` contain ordinary links to the public release. Downloads work with JavaScript disabled. The desktop app, original trial, website and local HTML files have separate storage.
+- The browser game works best with a mouse and a wide screen. Use the offline HTML to play without a connection. Local file storage depends on the browser and the file path.
+
+## Publish and verify
+
+1. Keep `assets.json`, `web-files.json` and `release.mjs` aligned with the public prerelease. To verify all eight release assets, put the four installers, two ZIPs and both checksum lists in a folder, then run `node site/check.mjs /path/to/downloads`. This also checks the HTML in each ZIP.
+2. Update both player guides, both project READMEs, the localized media and copy, and the GitHub release notes. Publish only the contents of `site/` to the dedicated `tidal-grid` project. It runs `node build.mjs` and serves `dist`. Set `SITE_ORIGIN=https://tidal-grid.vercel.app` in production for canonical, language and social links. The repository root builds the separate original trial.
+3. In a signed-out browser test both languages, all three captures, clip seeking and downloads. Start a watch, advance the clock and reopen it paused. Verify the original trial’s version and resume an existing watch on its original domain. Keep the site free of save data, credentials, private links and development sources.
