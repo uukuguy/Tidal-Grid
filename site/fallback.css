@@ -1,0 +1,16 @@
+/* Plain links still play the video or open the original screenshot without JavaScript. */
+body .switches,
+body [data-next],
+body .hashes button {
+  display: none;
+}
+body .mode-list button {
+  pointer-events: none;
+  color: inherit;
+}
+body .mode-list button .story {
+  display: block;
+}
+body .screen img[data-src] {
+  display: none;
+}

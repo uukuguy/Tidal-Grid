@@ -2,6 +2,8 @@
 
 [简体中文](#离线试玩) · [Release notes](../docs/RELEASES.md) · [Play online](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Player guide](../README.md)
 
+Looking for **Desktop 0.2 Alpha 1**? [Choose a desktop installer](../docs/DESKTOP.md). The files below run in a browser.
+
 | Download | What you get |
 | --- | --- |
 | [ZIP · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip) | Extract the archive and open `index.html` in a desktop browser. |
@@ -13,6 +15,8 @@ Choose one game download. If you see source text instead of a download, use the 
 **Moving a save.** Open the old copy in the browser you played in. Choose **Archive → Export backup**. Open the new copy and select **Archive → Import backup**. Check your latest shift before removing the old file. Your web and offline saves are separate. The offline edition does not check for updates.
 
 ## 离线试玩
+
+要找**桌面版 0.2 Alpha 1**？[选择电脑安装包](../docs/DESKTOP.zh-CN.md)。下方为浏览器试玩版。
 
 [更新说明](../docs/RELEASES.zh-CN.md) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [玩家指南](../README.zh-CN.md)
 

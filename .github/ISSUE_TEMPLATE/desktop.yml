@@ -1,0 +1,49 @@
+name: 'Tidal Grid Desktop · 潮境桌面版'
+description: 'Report a download problem or share game feedback / 反馈下载、安装或游戏问题'
+title: '[Desktop 0.2 Alpha 1] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Download and setup](https://github.com/uukuguy/Tidal-Grid/blob/main/docs/DESKTOP.md) · [下载与安装](https://github.com/uukuguy/Tidal-Grid/blob/main/docs/DESKTOP.zh-CN.md)
+
+        This issue will be public. Omit names, personal paths, sign-in details, saves, and operational data. Redact screenshots before sharing.
+        反馈会公开显示。请隐去姓名、个人路径和登录信息，勿上传存档或真实电网数据。分享截图前请先脱敏。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 'System / 系统'
+      options:
+        - 'macOS · Apple Silicon'
+        - 'macOS · Intel'
+        - 'Windows · x64'
+        - 'Linux · amd64'
+        - 'Other / 其他'
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 'System version and game build / 系统版本与游戏构建号'
+      placeholder: '0.2 Alpha 1 · 3b847b0'
+  - type: dropdown
+    id: area
+    attributes:
+      label: 'Where / 发生位置'
+      options:
+        - 'Download or installation / 下载与安装'
+        - 'Home or guided drill / 首页与带练'
+        - 'Endless / 无尽调度'
+        - 'Regional campaign / 区域战役'
+        - 'Grid campaign / 全网战役'
+        - 'Save or recovery / 存档与恢复'
+        - 'Something else / 其他'
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 'What happened and what did you expect? / 发生了什么，原本期待怎样？'
+      description: 'For play feedback, include the desk, difficulty and simulation time if known. For downloads, include the filename and the error message. / 游戏问题可写席位、难度和模拟时刻。下载问题请附包名及错误提示。'
+    validations:
+      required: true

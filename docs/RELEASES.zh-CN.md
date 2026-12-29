@@ -2,6 +2,8 @@
 
 # 潮境 · 试玩版更新记录
 
+[《潮境》桌面版 0.2 Alpha 1](DESKTOP.zh-CN.md) 有独立的下载、更新说明和本机存档。下方记录适用于网页试玩版。
+
 ## v0.1.1-beta.3 · 公测 03 修订 · 首班名牌
 
 2026 年 12 月 27 日 · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip) · [单页版、校验值与存档迁移](../release/README.md#离线试玩)

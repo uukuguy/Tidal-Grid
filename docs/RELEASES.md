@@ -2,6 +2,8 @@
 
 # Tidal Grid · Trial release notes
 
+[Tidal Grid Desktop · 0.2 Alpha 1](DESKTOP.md) has its own downloads, release notes and local saves. The updates below apply to the browser trial.
+
 ## v0.1.1-beta.3 · Public Beta 03 patch · First-watch portraits
 
 27 December 2026 · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip) · [Single HTML, checksums and moving saves](../release/README.md)

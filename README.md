@@ -1,5 +1,34 @@
 <p align="center"><strong>English</strong>　·　<a href="README.zh-CN.md">简体中文</a></p>
 
+[![Tidal Grid 0.2 Alpha 1 · Keep the lights on. Desktop preview available now.](site/media/launch-en.jpg)](docs/DESKTOP.md)
+
+# Tidal Grid · 潮境
+
+**Desktop 0.2 Alpha 1**　[Setup and release notes](docs/DESKTOP.md) · [50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Posters and clips](docs/DESKTOP.md#media) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+
+South Port, 06:24. Bridge substation trips. You restore power to 72 groups of customers, only to see one circuit hit **111.2%**. Repairs will take time. Do you defer some demand or try a different supply route?
+
+| Computer | Choose for | Direct download |
+| --- | --- | --- |
+| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Apple-Silicon.zip) |
+| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Intel.zip) |
+| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Windows-x64-Setup.exe) |
+| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Linux-amd64.deb) |
+
+[All downloads](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [SHA-256 checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-SHA256SUMS.txt) · [Report an issue](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)　Play offline on a synthetic grid. The Windows and Mac previews are unsigned, and the Mac builds are unnotarized. If your system blocks a build, keep security protections enabled and try the browser game below.
+
+**First watch? Press 2 at Home.** The South Port drill starts paused. Follow the map through isolation, transfer, overload relief and restoration. Press **1** to go Endless in any of 41 areas, **3** for a regional campaign or **4** to play *Three Days in Hanhai* from eight regional desks or System Dispatch.
+
+[![In-game view of all eight regions from System Dispatch in Three Days in Hanhai](site/media/world-en.webp)](docs/DESKTOP.md)
+
+[**South Port · 66-second drill**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Same circuit, different timing. Why +5 or +2?](docs/DESKTOP.md) · [中文桌面版指南](docs/DESKTOP.zh-CN.md)
+
+Desktop and trial saves are separate. This repository hosts the browser trial, desktop downloads and launch materials. Desktop development sources remain private.
+
+---
+
+## Browser trial · Public Beta 03
+
 <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en"><img width="100%" src="docs/images/cover-en.webp" alt="Tidal Grid · Public Beta 03. A line trips in Yungang at 19:30:45."></a>
 
 <p align="center">
@@ -10,7 +39,7 @@
   <a href="docs/RELEASES.md">Release notes</a>
 </p>
 
-# Tidal Grid · Power Grid Dispatch Simulator
+### Tidal Grid · Power Grid Dispatch Simulator
 
 At 19:30:45, both breakers on Yungang’s Bay–Hub line trip. Two other lines are overloaded. A spare circuit is live at one end. The thermal plant can ramp down, but it needs time. **Which order goes first?**
 
