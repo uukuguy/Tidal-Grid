@@ -4,9 +4,13 @@
 
 # 潮境 · Tidal Grid
 
-**桌面先行版 0.2 Alpha 1**　[桌面版官网](https://tidal-grid.vercel.app/zh/) · [安装与更新说明](docs/DESKTOP.zh-CN.md) · [**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [51 秒实机](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [海报与短片](docs/DESKTOP.zh-CN.md#media) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
+[**立即开玩 · 0.2 Alpha 1 完整版**](https://tidal-grid.vercel.app/play/?lang=zh)　·　[桌面安装包](https://tidal-grid.vercel.app/zh/#download)　·　[离线单页与练习](https://tidal-grid.vercel.app/zh/#offline)　·　[原试玩版 · 继续旧档](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
+
+[中文官网](https://tidal-grid.vercel.app/zh/) · [玩法和安装说明](docs/DESKTOP.zh-CN.md) · [32 秒实机预告](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [51 秒实机](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [海报与短片](docs/DESKTOP.zh-CN.md#media)
 
 南港 06:24，新桥站跳闸。你让 72 组用户重新用上了电，却看到另一条线路冲到 **111.2%**。抢修还需要时间。先让出一部分负荷，还是重新安排供电路径？
+
+**离线玩**　[完整单页版 · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) · [四场复盘练习 · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-Replay-3b847b0.zip) · [两个 ZIP 的校验清单](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Web-SHA256SUMS.txt)。解压后用电脑浏览器打开 HTML。四场练习各自存档，转入无尽后继续保存。
 
 | 电脑 | 选择 | 直接下载 |
 | --- | --- | --- |
@@ -15,7 +19,7 @@
 | **Windows · x64** | 64 位安装程序 | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Windows-x64-Setup.exe) |
 | **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Linux-amd64.deb) |
 
-[所有安装包](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [SHA-256 校验](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-SHA256SUMS.txt) · [提交反馈](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)　桌面版为单人离线游戏，使用合成电网。Mac 和 Windows 先行包暂未签名，Mac 未公证。遇到系统拦截请保留安全设置，可先玩下方的网页试玩版。
+[所有下载](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [桌面版 SHA-256](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-SHA256SUMS.txt) · [公开反馈区](https://github.com/uukuguy/Tidal-Grid/issues)　桌面版为单人离线游戏，使用合成电网。Mac 和 Windows 先行包暂未签名，Mac 未公证。遇到系统拦截请保留安全设置，可先[在线玩完整版](https://tidal-grid.vercel.app/play/?lang=zh)。
 
 **第一次玩，首页按 2。** 南港带练从暂停的故障现场开始，跟着光带走完隔离、转供、控限与恢复。按 **1** 在 41 个辖区中挑一个开始无尽调度。想打战役，按 **3** 守一个区域，或按 **4** 加入《瀚海的三天》，从八个区域调度席和总调度席中选一个。
 
@@ -23,7 +27,7 @@
 
 [**南港首班 · 66 秒带练**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [云港同一条线路，为什么一次 +5，一次 +2？](docs/DESKTOP.zh-CN.md) · [English desktop guide](docs/DESKTOP.md)
 
-桌面版与下方试玩版各自保存进度。这个仓库维护网页试玩版、桌面下载入口和发布资料。桌面版的研发源码保留在私库。
+在线完整版、桌面版、离线文件和下方原试玩版分别存档。回到原浏览器、原网址或同一路径下的文件续玩。这里提供试玩版源码、官网、成品下载和发布资料，Studio 研发源码保留在私库。
 
 ---
 
@@ -290,7 +294,7 @@ npm run build
 npm start
 ```
 
-打开 [127.0.0.1:3000](http://127.0.0.1:3000)。服务版使用独立计算线程、SQLite 和 WebSocket，增加教员编排、任务分配、考试与复核。开发时另开终端执行 `npm run dev`，Vite 会将 `/api` 转发到 3000 端口。运行服务需要 `tsx`。
+打开 `http://127.0.0.1:3000`。服务版使用独立计算线程、SQLite 和 WebSocket，增加教员编排、任务分配、考试与复核。开发时另开终端执行 `npm run dev`，Vite 会将 `/api` 转发到 3000 端口。运行服务需要 `tsx`。
 
 <details>
 <summary><strong>配置、自检与故障排查</strong></summary>

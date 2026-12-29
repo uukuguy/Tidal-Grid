@@ -4,9 +4,13 @@
 
 # Tidal Grid · 潮境
 
-**Desktop 0.2 Alpha 1**　[Desktop site](https://tidal-grid.vercel.app/) · [Setup and release notes](docs/DESKTOP.md) · [**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Posters and clips](docs/DESKTOP.md#media) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+[**Play the full 0.2 Alpha 1**](https://tidal-grid.vercel.app/play/?lang=en)　·　[Desktop installers](https://tidal-grid.vercel.app/#download)　·　[Offline HTML and drills](https://tidal-grid.vercel.app/#offline)　·　[Resume the original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+
+[Website](https://tidal-grid.vercel.app/) · [How to play and install](docs/DESKTOP.md) · [32-second launch trailer](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Posters and clips](docs/DESKTOP.md#media)
 
 South Port, 06:24. Bridge substation trips. You restore power to 72 groups of customers, only to see one circuit hit **111.2%**. Repairs will take time. Do you defer some demand or try a different supply route?
+
+**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-Replay-3b847b0.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
 
 | Computer | Choose for | Direct download |
 | --- | --- | --- |
@@ -15,7 +19,7 @@ South Port, 06:24. Bridge substation trips. You restore power to 72 groups of cu
 | **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Windows-x64-Setup.exe) |
 | **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Linux-amd64.deb) |
 
-[All downloads](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [SHA-256 checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-SHA256SUMS.txt) · [Report an issue](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)　Play offline on a synthetic grid. The Windows and Mac previews are unsigned, and the Mac builds are unnotarized. If your system blocks a build, keep security protections enabled and try the browser game below.
+[All downloads](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [Desktop checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-SHA256SUMS.txt) · [Public issues](https://github.com/uukuguy/Tidal-Grid/issues)　Play offline on a synthetic grid. The Windows and Mac previews are unsigned, and the Mac builds are unnotarized. If your system blocks a build, keep security protections enabled and [play the full game online](https://tidal-grid.vercel.app/play/?lang=en).
 
 **First watch? Press 2 at Home.** The South Port drill starts paused. Follow the map through isolation, transfer, overload relief and restoration. Press **1** to go Endless in any of 41 areas, **3** for a regional campaign or **4** to play *Three Days in Hanhai* from eight regional desks or System Dispatch.
 
@@ -23,7 +27,7 @@ South Port, 06:24. Bridge substation trips. You restore power to 72 groups of cu
 
 [**South Port · 66-second drill**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Same circuit, different timing. Why +5 or +2?](docs/DESKTOP.md) · [中文桌面版指南](docs/DESKTOP.zh-CN.md)
 
-Desktop and trial saves are separate. This repository hosts the browser trial, desktop downloads and launch materials. Desktop development sources remain private.
+The web game, desktop app, offline files and original trial have separate saves. Reopen the same address or file in the same browser to continue. This repository hosts the trial source, website, downloads and launch materials. Studio development sources remain private.
 
 ---
 
@@ -290,7 +294,7 @@ npm run build
 npm start
 ```
 
-Open [127.0.0.1:3000](http://127.0.0.1:3000). The service uses worker threads, SQLite and WebSockets. It adds instructors, assignment, exams and review. During development, `npm run dev` in another terminal proxies `/api` to port 3000. The service uses `tsx` at runtime.
+Open `http://127.0.0.1:3000`. The service uses worker threads, SQLite and WebSockets. It adds instructors, assignment, exams and review. During development, `npm run dev` in another terminal proxies `/api` to port 3000. The service uses `tsx` at runtime.
 
 <details>
 <summary><strong>Configuration, verification and troubleshooting</strong></summary>

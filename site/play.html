@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>潮境 · Tidal Grid — 0.2 Alpha 1</title>
+    <meta name="theme-color" content="#06131e" />
+    <meta
+      name="description"
+      content="潮境 · 进入瀚海调度席。Play the full Tidal Grid 0.2 Alpha 1 in your browser."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./play.css" />
+    <script defer src="./play.js"></script>
+  </head>
+  <body>
+    <main id="stage">
+      <div id="loading" role="status">
+        <div class="intro">
+          <img width="58" height="58" src="/icon.svg" alt="" />
+          <h1>潮境</h1>
+          <p class="edition">TIDAL GRID　 /　0.2 ALPHA 1</p>
+          <div class="flow" aria-hidden="true"></div>
+          <p id="state">正在接入瀚海 · Connecting</p>
+          <p id="advice"></p>
+          <button type="button" id="retry" hidden>重新加载</button>
+          <noscript>须启用 JavaScript。 Enable JavaScript to play.</noscript>
+        </div>
+        <nav>
+          <a class="home" href="/zh/">官网 / Home</a
+          ><a class="offline" href="/zh/#offline">离线版 / Offline</a>
+        </nav>
+      </div>
+    </main>
+    <aside id="phone">
+      <p id="rotate"></p>
+      <div>
+        <a class="home" href="/zh/">官网</a
+        ><a id="trial" href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh">原试玩版</a>
+      </div>
+    </aside>
+  </body>
+</html>

@@ -3,8 +3,18 @@ import assert from 'node:assert/strict'
 import { readFileSync, statSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createHash } from 'node:crypto'
-import { downloads, checksum, repository, release, trial, build } from './release.mjs'
+import { sha256, extract } from './game.mjs'
+import {
+  downloads,
+  checksum,
+  offline,
+  webChecksum,
+  play,
+  repository,
+  release,
+  trial,
+  build,
+} from './release.mjs'
 
 const site = dirname(fileURLToPath(import.meta.url))
 const dist = join(site, 'dist')
@@ -18,11 +28,27 @@ const families = {
 }
 assert.deepEqual(downloads.map((d) => d.id).sort(), Object.keys(families).sort())
 assert.equal(new Set(downloads.map((d) => d.sha256)).size, downloads.length)
-const integrity = downloads
-  .slice()
-  .sort((a, b) => (a.name < b.name ? -1 : 1))
-  .map((d) => d.sha256 + '  ' + d.name + '\n')
-  .join('')
+const integrity = (items) =>
+  items
+    .slice()
+    .sort((a, b) => (a.name < b.name ? -1 : 1))
+    .map((d) => d.sha256 + '  ' + d.name + '\n')
+    .join('')
+const production = 'https://tidal-grid.vercel.app'
+// Validate destinations without matching the development commands in README.
+function checkLinks(text) {
+  for (const [, link] of text.matchAll(/(?:href="|\]\()([^"\s)]+)/g)) {
+    if (!/^(?:[a-z]+:|\/\/)/i.test(link)) continue
+    assert.ok(
+      link.startsWith(trial) ||
+        link.startsWith(production + '/') ||
+        link === repository ||
+        link.startsWith(repository + '/'),
+      'Unexpected public link: ' + link
+    )
+    assert.doesNotMatch(link, /issues\/new|releases\/tag\/untagged-|\/login\b/)
+  }
+}
 for (const lang of ['en', 'zh']) {
   const page = read(join(dist, lang === 'zh' ? 'zh/index.html' : 'index.html'))
   const suffix = lang === 'zh' ? '.zh-CN.md' : '.md'
@@ -32,17 +58,46 @@ for (const lang of ['en', 'zh']) {
   assert.ok(page.includes(`lang="${lang === 'zh' ? 'zh-CN' : 'en'}"`))
   assert.ok(page.includes(`<a class="language" href="${lang === 'zh' ? '/' : '/zh/'}"`))
   assert.ok(page.includes(repository + '/blob/main/docs/DESKTOP' + suffix))
-  assert.ok(!page.includes('-' + wrong + '.webp') && !page.includes('-' + wrong + '.mp4'))
+  assert.ok(
+    !page.includes('-' + wrong + '.webp') &&
+      !page.includes('-' + wrong + '.mp4') &&
+      !page.includes('-' + wrong + '.jpg')
+  )
   assert.ok(!page.includes('<video'), 'Gameplay should load on request')
   assert.ok(!/src="https?:/.test(page), 'The site must start without third-party requests')
   assert.ok(!/localhost|file:\/\/|untagged-|[a-z]+_pat_|\/workspace\//.test(page))
   for (const ref of page.matchAll(/\b(?:href|src|data-src|srcset)="(\/[^"]*)"/g)) {
-    const file = join(dist, ref[1].endsWith('/') ? ref[1] + 'index.html' : ref[1])
+    const { pathname } = new URL(ref[1], production)
+    const file = join(dist, pathname.endsWith('/') ? pathname + 'index.html' : pathname)
     assert.ok(statSync(file).isFile(), ref[1])
   }
+  assert.ok(page.includes('<a class="primary" href="' + play(lang) + '"'))
+  assert.ok(page.includes('href="#offline"') && page.includes('id="offline"'))
+  const shots = [
+    'lights-out-' + lang + '.webp',
+    'scene-link-' + lang + '.jpg',
+    'scene-scheme-' + lang + '.jpg',
+  ]
+  const captures = shots.map((name, i) => {
+    assert.ok(page.includes('href="/media/' + name + '" data-photo="' + i + '"'))
+    assert.ok(read(guide).includes('/media/' + name))
+    return sha256(readFileSync(join(dist, 'media', name)))
+  })
+  assert.equal(new Set(captures).size, 3)
   const docs = [read(guide), read(readme)]
   for (const text of [page, ...docs]) {
-    for (const link of [release, checksum, trial + '?lang=' + lang]) assert.ok(text.includes(link), link)
+    checkLinks(text)
+    assert.ok(text.includes((text === page ? '' : production) + play(lang)))
+    for (const d of offline) {
+      const line = text.split('\n').find((l) => l.includes(d.url))
+      assert.equal(text.split(d.url).length, 2, d.name)
+      if (text === page) {
+        assert.ok(line.includes('data-target="' + d.id + '"'))
+        assert.ok(text.includes(d.sha256) && text.includes(d.mb + ' MiB'))
+      } else assert.ok(line.includes('ZIP · ' + d.mb + ' MiB'))
+    }
+    for (const link of [repository + '/issues', release, checksum, webChecksum, trial + '?lang=' + lang])
+      assert.ok(text.includes(link), link)
     for (const clip of ['guide', 'dispatch', 'trailer']) {
       assert.ok(text.includes(clip + '-' + lang + '.mp4'), clip)
     }
@@ -68,18 +123,49 @@ for (const lang of ['en', 'zh']) {
 }
 for (const f of readdirSync(dist, { recursive: true })) {
   if (statSync(join(dist, f)).isFile()) {
-    assert.ok(/\.(?:css|txt|svg|js|html|woff2|mp4|webp|jpg)$/.test(f))
+    assert.ok(/\.(?:css|txt|svg|js|html|woff2?|mp4|webp|jpg)$/.test(f))
     assert.ok(!/\.map\.|\.env|\.git|\.vercel/.test(f))
+  }
+}
+checkLinks(read(join(dist, 'play/index.html')))
+const desk = join(dist, 'play/desk')
+const shell = read(join(desk, 'index.html'))
+const assets = readdirSync(join(desk, 'static'))
+assert.equal(assets.filter((file) => file.endsWith('.webp')).length, 51)
+assert.equal(assets.filter((file) => /\.woff2?$/.test(file)).length, 12)
+assert.equal(assets.filter((file) => file.endsWith('.js')).length, 1)
+assert.ok(shell.includes('id="third-party-notices"'))
+for (const file of assets) {
+  const bytes = readFileSync(join(desk, 'static', file))
+  assert.equal(sha256(bytes).slice(0, 20), file.split('.')[0])
+  if (file.endsWith('.css') || file.endsWith('.js')) assert.ok(shell.includes('./static/' + file))
+  if (file.endsWith('.js')) {
+    const js = bytes.toString('utf8')
+    assert.ok(js.includes(repository))
+    assert.doesNotMatch(
+      js,
+      /Tidal-Grid-Studio|localhost|127\.0\.0\.1|sourceMappingURL=|file:\/\/|\/workspace\//
+    )
+    for (const image of assets.filter((f) => f.endsWith('.webp'))) assert.ok(js.includes('./static/' + image))
   }
 }
 if (process.argv[2]) {
   const folder = resolve(process.argv[2])
-  assert.equal(read(join(folder, checksum.split('/').pop())), integrity)
-  for (const d of downloads) {
-    const file = join(folder, d.name)
-    assert.equal(statSync(file).size, d.size)
-    assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'), d.sha256)
+  for (const [list, items] of [
+    [checksum, downloads],
+    [webChecksum, offline],
+  ]) {
+    assert.equal(read(join(folder, list.split('/').pop())), integrity(items))
+    for (const d of items) {
+      const file = join(folder, d.name)
+      assert.equal(statSync(file).size, d.size)
+      const bytes = readFileSync(file)
+      if (d.html) extract(bytes, d)
+      else assert.equal(sha256(bytes), d.sha256)
+    }
   }
-  console.log('Verified every local release asset against the public manifest.')
+  console.log('Verified all eight release assets including both offline HTML payloads.')
 }
-console.log('Verified both languages, media, README links, chip and OS labels, file sizes and checksums.')
+console.log(
+  'Verified play, three distinct captures per language, public links, documentation and game assets.'
+)

@@ -1,16 +1,26 @@
-**English** · [简体中文](DESKTOP.zh-CN.md) · [Project home](../README.md) · [Desktop site](https://tidal-grid.vercel.app/) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+**English** · [简体中文](DESKTOP.zh-CN.md) · [Project home](../README.md) · [Website](https://tidal-grid.vercel.app/) · [Play now](https://tidal-grid.vercel.app/play/?lang=en) · [Original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
-# Tidal Grid · Desktop 0.2 Alpha 1
+# Tidal Grid · 0.2 Alpha 1
 
 [![Tidal Grid · Keep the lights on.](../site/media/launch-en.jpg)](https://tidal-grid.vercel.app/)
 
 **South Port, 06:24.** Bridge substation trips. Seventy-two groups of customers lose power, including the emergency centre. The crew needs the fault isolated before repairs can start. Two backup circuits can bring everyone back, but one of them will run hot. What do you do first?
 
-[**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [South Port drill · 66 seconds](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [What is a minute worth? · 50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [Feedback](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)
+[**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [South Port drill · 66 seconds](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [What is a minute worth? · 50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [Feedback](https://github.com/uukuguy/Tidal-Grid/issues)
+
+## Take the desk in your browser
+
+[**Play the full 0.2 Alpha 1**](https://tidal-grid.vercel.app/play/?lang=en)　No account or installation needed. Let the map load on your first visit. A computer and mouse work best. Rotate phones to landscape. Press **2** on Home to practise at South Port without changing your active watch.
+
+**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-Replay-3b847b0.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
+
+- **Full HTML** includes the guided drill, Endless, regional campaigns and grid campaigns. It uses the same dispatch rules as the desktop game.
+- **Four drills** lets you retry each incident from its original state. Before changing devices, export each case in **Settings and saves** and import it in the other device’s gallery.
+- Each ZIP contains one HTML file. Use a normal browser window with local storage enabled. Keep the same browser profile, filename and path. Some browsers restrict saves for local files. Check save status before closing.
 
 ## Download the desktop game
 
-**0.2 Alpha 1 · Build `3b847b0`**　Single player · Offline · English and Simplified Chinese · Synthetic grid · Local saves. Pick one package for your computer. On a phone, [try the original browser game](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en).
+**0.2 Alpha 1 · Build `3b847b0`**　Single player · Offline · English and Simplified Chinese · Synthetic grid · Local saves. Pick one installer for your computer.
 
 | Computer | Choose for | Direct download |
 | --- | --- | --- |
@@ -51,11 +61,11 @@ Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha1-3b847b0-Window
 
 Start the **South Port drill**. The clock is paused at 06:24. Follow the cue to Bridge substation. Hover over a switch in the right panel and find its contact on the map. A closed switch can carry zero current. Check all three contacts before sending in the crew.
 
-| Blackout · 72 groups out | One transfer · 36 out | Two transfers · everyone back |
+| Blackout · 72 groups out | One transfer · 36 out | Power restored · tie at 111.2% |
 | --- | --- | --- |
-| [![Dark streets after the trip](../site/media/lights-out-en.webp)](../site/media/lights-out-en.webp) | [![One backup circuit in service](../site/media/lights-half-en.webp)](../site/media/lights-half-en.webp) | [![A fully lit neighbourhood](../site/media/lights-back-en.webp)](../site/media/lights-back-en.webp) |
+| [![Dark streets after the trip](../site/media/lights-out-en.webp)](../site/media/lights-out-en.webp) | [![One backup circuit in service](../site/media/scene-link-en.jpg)](../site/media/scene-link-en.jpg) | [![One-line diagram with the overloaded 110 kV tie](../site/media/scene-scheme-en.jpg)](../site/media/scene-scheme-en.jpg) |
 
-Same instant, same camera. With both connections in service, the tie reaches **111.2%**. Deferring 22 MW brings it down to **88.0%** in this case. Try again. Can you keep the emergency centre and pumps powered with a smaller deferral?
+Find the dark neighbourhood, trace the emergency centre’s backup supply, then check the one-line diagram. With both connections in service the tie reaches **111.2%**. Deferring 22 MW brings it down to **88.0%** in this case. Can you keep the emergency centre and pumps powered with a smaller deferral?
 
 [![The first South Port cue and the switches connected to Bridge](../site/media/south-en.webp)](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4)
 
@@ -96,7 +106,7 @@ These runs used the same Yungang Beginner opening, #381. Both rewards require th
 
 ## Save and resume
 
-Before quitting, check that the watch is saved. The game restores the saved watch paused. The [original browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) and desktop game keep separate saves. Keep your trial browser profile and site data. The GitHub links on Home and in Settings and saves open the public project.
+Check **Settings and saves** before leaving. The full game reopens your saved watch paused. The website, desktop app, offline files and [original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) save separately. Keep your original browser profile and site data. Both website languages share one save.
 
 Before upgrading, close the game and back up the entire `Shifts` folder. Keep the current save and its previous copy. Older versions may not understand newer records.
 
@@ -106,7 +116,7 @@ Before upgrading, close the game and back up the entire `Shifts` folder. Keep th
 | Windows | `%APPDATA%\Tidal Grid Studio\Shifts` |
 | Linux | `~/.config/Tidal Grid Studio/Shifts` or `$XDG_CONFIG_HOME/Tidal Grid Studio/Shifts` |
 
-[Send a report](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml) with your platform, package, desk, difficulty and simulation time. Omit personal information from public issues. This game runs on a synthetic grid and is unsuitable for real dispatch operations.
+Browse [public issues](https://github.com/uukuguy/Tidal-Grid/issues) without an account. To report a problem, sign in to GitHub and choose **New issue → Tidal Grid 0.2 Alpha 1**. Include the build, OS, browser or package, desk, difficulty and simulation time. Keep saves, personal data and real operational data private. This game uses a synthetic grid and is unsuitable for real dispatch operations.
 
 <a id="media"></a>
 ## Launch media
@@ -117,6 +127,6 @@ The trailer uses this desktop build and an original score. Both instructional cl
 
 [**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [Landscape poster](../site/media/launch-en.jpg) · [Vertical poster](../site/media/poster-en.jpg) · [South Port drill · 66 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Yungang gameplay · 50 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [中文素材](DESKTOP.zh-CN.md#media)
 
-> **Keep the lights on.** At 06:24, Bridge substation trips. You bring a whole neighbourhood back to life, only to see one circuit hit 111.2%. What happens if you act one minute earlier? Tidal Grid Desktop Alpha 1 is available now. Take your first watch, then play *Three Days in Hanhai* from another desk.
+> **Keep the lights on.** At 06:24, Bridge substation trips. You bring a whole neighbourhood back to life, only to see one circuit hit 111.2%. What happens if you act one minute earlier? Play Tidal Grid 0.2 Alpha 1 online or offline. Take your first watch, then play *Three Days in Hanhai* from another desk.
 
-[Download and share](https://tidal-grid.vercel.app/#download) · [Play in your browser](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Back to the project](../README.md)
+[Download and share](https://tidal-grid.vercel.app/#download) · [Play now](https://tidal-grid.vercel.app/play/?lang=en) · [Resume the original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Back to the project](../README.md)

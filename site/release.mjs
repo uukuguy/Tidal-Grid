@@ -1,4 +1,4 @@
-// The public tag holds the desktop binaries. Only this directory is built for the landing page.
+// The four installers and the two HTML editions have separate checksum lists.
 import { readFileSync } from 'node:fs'
 export const repository = 'https://github.com/uukuguy/Tidal-Grid'
 export const trial = 'https://grid-dispatch-simulation-cockpit.vercel.app/'
@@ -24,3 +24,21 @@ export const downloads = targets.map((t) => {
   return { ...t, name, ...data, mb: (data.size / 1048576).toFixed(1), url: asset + name }
 })
 if (Object.keys(manifest).length !== downloads.length) throw new Error('Review the public download list')
+
+export const webChecksum = asset + 'TidalGridStudio-0.2-Alpha1-' + build + '-Web-SHA256SUMS.txt'
+const webFiles = JSON.parse(readFileSync(new URL('./web-files.json', import.meta.url), 'utf8'))
+export const offline = ['portable', 'replay'].map((id) => {
+  const name =
+    'TidalGridStudio-0.2-Alpha1-' + (id === 'portable' ? build + '-Portable' : 'Replay-' + build) + '.zip'
+  const item = webFiles[name]
+  if (
+    !item ||
+    !/^[\w.-]+\.html$/.test(item.html) ||
+    ![item.sha256, item.htmlSha256].every((v) => /^[a-f0-9]{64}$/.test(v)) ||
+    ![item.size, item.htmlBytes].every((n) => Number.isSafeInteger(n) && n > 0 && n < 100 * 1024 ** 2)
+  )
+    throw new Error('Invalid web release metadata for ' + name)
+  return { ...item, name, id, mb: (item.size / 1048576).toFixed(1), url: asset + name }
+})
+if (Object.keys(webFiles).length !== offline.length) throw new Error('Review the web download list')
+export const play = (language) => '/play/?lang=' + language

@@ -1,16 +1,26 @@
-[English](DESKTOP.md) · **简体中文** · [项目首页](../README.zh-CN.md) · [桌面版官网](https://tidal-grid.vercel.app/zh/) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
+[English](DESKTOP.md) · **简体中文** · [项目首页](../README.zh-CN.md) · [官网](https://tidal-grid.vercel.app/zh/) · [立即开玩](https://tidal-grid.vercel.app/play/?lang=zh) · [原试玩版](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
 
-# 潮境 · 桌面先行版 0.2 Alpha 1
+# 潮境 · 0.2 Alpha 1
 
 [![潮境 · 万家灯火，在你手中。](../site/media/launch-zh.jpg)](https://tidal-grid.vercel.app/zh/)
 
 **06:24，南港新桥站跳闸。** 72 组用户失去供电，急救中心就在其中。抢修队要等故障隔离才能进场。你能把灯先点亮，但另一条线路已经很热了。下一道指令，你会发给谁？
 
-[**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [看 66 秒南港带练](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [早一分钟，值多少分？实机对照 51 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [问题反馈](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)
+[**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [看 66 秒南港带练](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [早一分钟，值多少分？实机对照 51 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [问题反馈](https://github.com/uukuguy/Tidal-Grid/issues)
+
+## 在浏览器接班
+
+[**立即开玩 · 0.2 Alpha 1 完整版**](https://tidal-grid.vercel.app/play/?lang=zh)　无需登录或安装。初次进入请等地图加载，建议用电脑和鼠标，手机请横屏。首页按 **2** 体验南港首班带练。带练可重复，不会覆盖正在进行的值守。
+
+**离线玩**　[完整单页版 · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) · [四场复盘练习 · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-Replay-3b847b0.zip) · [两个 ZIP 的校验清单](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Web-SHA256SUMS.txt)。解压后用电脑浏览器打开 HTML。四场练习各自存档，转入无尽后继续保存。
+
+- **完整单页版**包含首页带练、无尽调度、区域战役和全网战役。桌面完整版与网页完整版沿用同一套调度规则。
+- **四场复盘练习**可以从四个现场分别接手，重练时可回到原题。换设备前，在「设置与存档」逐场导出备份，在另一台设备的练习选集导入。
+- 每个 ZIP 只有一个 HTML。使用允许本地存储的常规浏览器窗口。离线续玩请保持原文件名、路径和浏览器配置。部分浏览器会限制本地文件存档，先核对保存状态再退出。
 
 ## 桌面下载
 
-**0.2 Alpha 1 · 构建 `3b847b0`**　单人离线 · 简体中文和英文 · 合成电网 · 本机存档。按电脑配置选一个包。手机可以[直接玩网页版](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)。
+**0.2 Alpha 1 · 构建 `3b847b0`**　单人离线 · 简体中文和英文 · 合成电网 · 本机存档。按电脑配置选择一个安装包。
 
 | 电脑 | 选择 | 直接下载 |
 | --- | --- | --- |
@@ -51,11 +61,11 @@ Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha1-3b847b0-Window
 
 进入 **南港复盘练习**，时钟停在 06:24。跟着沙盘光带找到新桥站，悬停右栏开关，看图上哪一个触点被圈出。线路显示零潮流时，开关仍可能处在合位。检查完所有相连开关，再让抢修队进场。
 
-| 新桥失电 · 72 组 | 一次转供 · 剩 36 组 | 两次转供 · 0 组 |
+| 新桥失电 · 72 组 | 一次转供 · 剩 36 组 | 全部复电 · 联络线 111.2% |
 | --- | --- | --- |
-| [![故障时的街区](../site/media/lights-out-zh.webp)](../site/media/lights-out-zh.webp) | [![一路备用供电](../site/media/lights-half-zh.webp)](../site/media/lights-half-zh.webp) | [![街区的灯全部亮起](../site/media/lights-back-zh.webp)](../site/media/lights-back-zh.webp) |
+| [![故障时的街区](../site/media/lights-out-zh.webp)](../site/media/lights-out-zh.webp) | [![南港联络转供，急救中心恢复](../site/media/scene-link-zh.jpg)](../site/media/scene-link-zh.jpg) | [![单线图显示 110 kV 联络线越限](../site/media/scene-scheme-zh.jpg)](../site/media/scene-scheme-zh.jpg) |
 
-三张图取自同一时刻、同一镜头。两侧全接，灯都亮了，联络线却达到 **111.2%**。在这个工况下，让出 22 MW 可以把它降到 **88.0%**。再试一次，先保急救中心和泵站，看看能不能少让一点电。
+先看停电街区，再看急救中心的转供路径，最后切到单线图核对负载率。两侧全接，联络线达到 **111.2%**。在这个工况下，让出 22 MW 可以把它降到 **88.0%**。再试一次，先保急救中心和泵站，看看能不能少让一点电。
 
 [![南港首班，站内相连开关和图上的操作引导](../site/media/south-zh.webp)](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4)
 
@@ -96,7 +106,7 @@ Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha1-3b847b0-Window
 
 ## 续玩和升级
 
-退出前确认本班已经保存。重开后从保存的班次暂停恢复。桌面版与[原网页试玩版](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)分别保存，互不覆盖。试玩版请保留原浏览器与站点数据。首页右上角和「设置与存档」中的 GitHub 按钮都能回到公开仓库。
+退出前到「设置与存档」确认本班已经保存。完整版下次打开会暂停在上次保存的时刻。官网、桌面版、离线文件和[原试玩版](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)分别保存。请保留原浏览器配置与站点数据。切换中英文不切换官网档案。
 
 升级桌面版前完全退出游戏，备份整个 `Shifts` 文件夹，保留当前档和上一份备份。新版记录可能无法用旧程序读取。
 
@@ -106,7 +116,7 @@ Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha1-3b847b0-Window
 | Windows | `%APPDATA%\Tidal Grid Studio\Shifts` |
 | Linux | `~/.config/Tidal Grid Studio/Shifts` 或 `$XDG_CONFIG_HOME/Tidal Grid Studio/Shifts` |
 
-[提交问题或手感反馈](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)时，请附系统、包名、席位、难度与模拟时刻。公开反馈请隐去个人信息。游戏使用合成电网，不能用于真实调度。
+在[公开反馈区](https://github.com/uukuguy/Tidal-Grid/issues)可以直接查看已知问题。提交新问题需登录 GitHub，选择 **New issue → Tidal Grid 0.2 Alpha 1**。请附版本、操作系统、浏览器或包名、席位、难度和模拟时刻。不要上传存档、个人信息或真实电网数据。游戏只使用合成电网，不能用于真实调度。
 
 <a id="media"></a>
 ## 发布素材
@@ -117,6 +127,6 @@ Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha1-3b847b0-Window
 
 [**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [横版海报](../site/media/launch-zh.jpg) · [手机竖版海报](../site/media/poster-zh.jpg) · [南港带练 66 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [云港实机 51 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [English media](DESKTOP.md#media)
 
-> **万家灯火，在你手中。** 06:24，南港新桥站跳闸。你让一整条街重新亮起，却看见另一条线路冲到 111.2%。下一道指令，提前一分钟，结局会不同吗？《潮境》桌面先行版 0.2 Alpha 1 开放下载。从第一班到《瀚海的三天》，换个席位再试一次。
+> **万家灯火，在你手中。** 06:24，南港新桥站跳闸。你让一整条街重新亮起，却看见另一条线路冲到 111.2%。下一道指令，提前一分钟，结局会不同吗？《潮境》0.2 Alpha 1 现可在线或离线游玩。从第一班到《瀚海的三天》，换个席位再试一次。
 
-[下载与分享](https://tidal-grid.vercel.app/zh/#download) · [继续在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [返回项目](../README.zh-CN.md)
+[下载与分享](https://tidal-grid.vercel.app/zh/#download) · [立即开玩](https://tidal-grid.vercel.app/play/?lang=zh) · [继续原试玩版](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [返回项目](../README.zh-CN.md)

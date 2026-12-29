@@ -1,0 +1,16 @@
+{
+  "TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip": {
+    "size": 37769865,
+    "sha256": "7343a8a5443cbcdf752bd4d9f4b09e5baae319ad92acd919287023b8b35f2eef",
+    "html": "TidalGridStudio-0.2-Alpha1-3b847b0.html",
+    "htmlBytes": 50926717,
+    "htmlSha256": "c8af7db93c8f748d690cea2d95f5454a917e8afb1323ce6d9b8cd739d47efe20"
+  },
+  "TidalGridStudio-0.2-Alpha1-Replay-3b847b0.zip": {
+    "size": 39600260,
+    "sha256": "665ed455774610377b91664db6240baef9d05539833c2b7ce26fc5a295024f1a",
+    "html": "TidalGridStudio-Casebook.html",
+    "htmlBytes": 53600353,
+    "htmlSha256": "ba08128eccf35336cf7a8f4fe6dddd12a77f3b791264dd3c18c72c6e2debcadb"
+  }
+}

@@ -16,7 +16,7 @@
   // A player switching languages from Downloads should stay at Downloads.
   const keepSection = () => {
     const target = new URL(language.href)
-    target.hash = /^#(watch|download|modes|top)$/.test(location.hash) ? location.hash : ''
+    target.hash = /^#(watch|download|modes|offline|top)$/.test(location.hash) ? location.hash : ''
     language.href = target.href
   }
   keepSection()
@@ -37,6 +37,8 @@
     states.forEach((el, k) => {
       el.hidden = k !== i
     })
+    for (const el of all('[data-signal], [data-cut]'))
+      el.hidden = Number(el.dataset.signal ?? el.dataset.cut) !== i
     const { nextTitle, remaining } = states[i].dataset
     one('.reading strong').textContent = remaining
     one('.reading').classList.toggle('restored', remaining === '0')

@@ -1,8 +1,20 @@
-import { copyFileSync, mkdirSync, writeFileSync, readdirSync, lstatSync } from 'node:fs'
+import { copyFileSync, readFileSync, mkdirSync, writeFileSync, readdirSync, lstatSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { copy } from './copy.mjs'
-import { repository, trial, version, build, release, downloads, checksum } from './release.mjs'
+import {
+  repository,
+  trial,
+  version,
+  build,
+  release,
+  downloads,
+  checksum,
+  offline,
+  webChecksum,
+  play,
+} from './release.mjs'
+import { buildGame } from './game.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const out = join(root, 'dist')
@@ -36,14 +48,15 @@ const html = (lang) => {
     route = zh ? '/zh/' : '/'
   const notes = repository + '/blob/main/docs/DESKTOP' + (zh ? '.zh-CN' : '') + '.md'
   const web = trial + '?lang=' + lang
+  const launch = play(lang)
   const mark = `<a class="brand" href="#top" aria-label="${t.brand} · ${t.top}">${symbol}<span>${zh ? '潮境<small>TIDAL GRID</small>' : 'TIDAL GRID'}</span></a>`
   const media = (key) => '/media/' + key + '-' + lang
   const film = (id, label, duration, name) =>
     `<a class="film film-${id}" href="${media(id)}.mp4" data-caption="${name}" data-sound="${id === 'trailer' ? t.score : t.quiet}"><i>${icon('play')}</i>${label} <time>${duration}</time></a>`
-  const picture = (id, alt, width, height, active, index) =>
-    `<a class="screen" href="${media(id)}.webp" data-photo="${index}" data-caption="${alt}" aria-label="${t.zoom} · ${alt}" ${active ? '' : 'hidden'}>
-        <img decoding="async" width="${width}" height="${height}" data-src="${media(id)}.webp" alt="${alt}">
-        <noscript><img loading="lazy" decoding="async" width="${width}" height="${height}" src="${media(id)}.webp" alt="${alt}"></noscript>
+  const picture = (id, alt, width, height, active, index, ext = 'webp') =>
+    `<a class="screen" href="${media(id)}.${ext}" data-photo="${index}" data-caption="${alt}" aria-label="${t.zoom} · ${alt}" ${active ? '' : 'hidden'}>
+        <img decoding="async" width="${width}" height="${height}" data-src="${media(id)}.${ext}" alt="${alt}">
+        <noscript><img loading="lazy" decoding="async" width="${width}" height="${height}" src="${media(id)}.${ext}" alt="${alt}"></noscript>
         <span class="zoom">${icon('expand')}</span></a>`
   return `<!doctype html>
 <html lang="${t.lang}">
@@ -100,10 +113,13 @@ const html = (lang) => {
       <h1>${t.headline}</h1>
       <p>${t.intro}</p>
       <div class="actions">
-        <a class="primary" href="#download">${icon('download')} <span>${zh ? t.cta : 'Download<span class="on-pc"> for desktop</span>'}</span></a>
+        <a class="primary" href="${launch}" aria-label="${t.cta} · ${t.browser}">${icon('play')} ${t.cta}</a>
         ${film('trailer', t.play, '00:32', t.trailer)}
       </div>
-      <div class="platforms">macOS <span>·</span> Windows <span>·</span> Linux</div>
+      <div class="platforms">
+        <a href="#download">${icon('download')}${t.desktop}</a>
+        <a href="#offline">${icon('download')}${t.single}</a>
+      </div>
     </div>
     <div class="wrap stats">
       <dl>${['8', '11,964', '12,468', '41'].map((n, i) => `<div><dt>${t.metrics[i]}</dt><dd>${n}</dd></div>`).join('')}</dl>
@@ -124,10 +140,11 @@ const html = (lang) => {
     </div>
     <figure>
       <div class="sequence" data-group="steps">
-        ${['out', 'half', 'back'].map((k, i) => picture('lights-' + k, t.steps[i][3], 1440, 900, i === 0, i)).join('')}
+        ${['lights-out', 'scene-link', 'scene-scheme'].map((k, i) => picture(k, t.steps[i][3], 1440, 900, i === 0, i, i ? 'jpg' : 'webp')).join('')}
+        ${t.field.map((label, i) => `<span data-signal="${i}" ${i ? 'hidden' : ''}><i></i>${label}</span>`).join('')}
         <div class="reading" aria-live="polite"><strong>72</strong><span>${t.dark}</span></div>
       </div>
-      <figcaption>${t.gallery}</figcaption>
+      <figcaption class="story-caption">${t.cuts.map((label, i) => `<b data-cut="${i}" ${i ? 'hidden' : ''}>0${i + 1} / 03　${label}</b>`).join('')}<span>${t.gallery}</span></figcaption>
     </figure>
     <aside class="lesson">
       ${film('guide', t.guide, t.guideTime, t.guideTitle)}
@@ -190,15 +207,42 @@ const html = (lang) => {
         .join('')}
     </details>
   </section>
+  <section id="offline" class="wrap section">
+    <div class="eyebrow"><b>HTML</b> ${version}</div>
+    <h2>${t.webTitle}</h2><p>${t.webIntro}</p>
+    <div class="editions" role="group" aria-label="${t.webLead}">
+      ${offline
+        .map(
+          (d, i) => `<a class="edition" data-target="${d.id}" href="${d.url}">
+        <img loading="lazy" src="${media(i ? 'south' : 'menu')}.webp" alt="">
+        <div><strong>${t.webNames[i]}</strong><p>${t.webText[i]}</p>
+        <span class="file">${t.webCta} ZIP　${d.mb} MiB ${icon('download')}</span></div>
+      </a>`
+        )
+        .join('')}
+    </div>
+    <div class="caution">${icon('info')}<span>${t.saveNote}</span></div>
+    <div class="resources"><a href="${launch}">${t.cta} ${icon('play')}</a>
+      <a href="${webChecksum}">${t.webSums} ${icon('download')}</a></div>
+    <details class="hashes" data-copied="${t.copied}" data-pick="${t.pick}"><summary>${t.webHashes}</summary>
+      ${offline
+        .map(
+          (d, i) => `<div><span>${t.webNames[i]}</span><code>${d.sha256}</code>
+        <button type="button" aria-live="polite" aria-label="${t.copy} SHA-256 · ${t.webNames[i]}">${t.copy}</button></div>`
+        )
+        .join('')}
+    </details>
+  </section>
   <section class="last">
     <img loading="lazy" src="/media/train.webp" width="1672" height="941" alt="">
-    <div class="wrap section"><h2>${t.footerTitle}</h2><p>${t.footerText}</p><a class="primary" href="${web}">${t.footCta} ${icon('up')}</a></div>
+    <div class="wrap section"><h2>${t.footerTitle}</h2><p>${t.footerText}</p><a class="primary" href="${launch}">${icon('play')} ${t.footCta}</a>
+      <a class="legacy" href="${web}">${t.altTrial} ${icon('up')}</a></div>
   </section>
 </main>
 <footer class="wrap"><div>${mark}<span>${t.foot}</span></div>
   <nav aria-label="Tidal Grid"><a href="${repository}">GitHub ${icon('up')}</a>
   <a href="${notes}#media">${t.press} ${icon('up')}</a>
-  <a href="${repository}/issues/new?template=desktop.yml">${t.feedback} ${icon('up')}</a></nav>
+  <a href="${repository}/issues">${t.feedback} ${icon('up')}</a></nav>
 </footer>
 <dialog aria-labelledby="caption">
   <div class="dialog-bar"><strong id="caption"></strong><button aria-label="${t.close}" class="close" type="button">${icon('close')}</button></div>
@@ -219,6 +263,7 @@ for (const file of ['hanhai', 'skyline', 'train']) allowed.add('media/' + file +
 for (const lang of ['en', 'zh']) {
   for (const file of [
     'lights-out',
+    // Older shared links to the original, fixed-camera comparison.
     'lights-half',
     'lights-back',
     'world',
@@ -229,6 +274,7 @@ for (const lang of ['en', 'zh']) {
     'south',
   ])
     allowed.add(`media/${file}-${lang}.webp`)
+  for (const file of ['scene-link', 'scene-scheme']) allowed.add(`media/${file}-${lang}.jpg`)
   for (const file of ['dispatch', 'guide', 'trailer']) allowed.add(`media/${file}-${lang}.mp4`)
   for (const file of ['launch', 'poster', 'preview']) allowed.add(`media/${file}-${lang}.jpg`)
   const doc = html(lang)
@@ -240,6 +286,21 @@ for (const file of allowed) {
   mkdirSync(dirname(join(out, file)), { recursive: true })
   copyFileSync(join(root, file), join(out, file))
 }
+function emit(relative, bytes) {
+  if (
+    !/^play\/(desk\/(static\/[a-f0-9]{20}\.(webp|js|css|woff2?)|index\.html)|play\.(js|css)|index\.html)$/.test(
+      relative
+    )
+  )
+    throw new Error('Unexpected play file ' + relative)
+  const file = join(out, relative)
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, bytes)
+  allowed.add(relative)
+}
+for (const ext of ['html', 'js', 'css'])
+  emit('play/' + (ext === 'html' ? 'index.html' : 'play.' + ext), readFileSync(join(root, 'play.' + ext)))
+await buildGame(emit)
 for (const path of readdirSync(out, { recursive: true })) {
   const rel = path.replaceAll('\\', '/')
   if (!lstatSync(join(out, path)).isDirectory() && !allowed.has(rel))
@@ -247,7 +308,7 @@ for (const path of readdirSync(out, { recursive: true })) {
 }
 console.log(
   'Built English and Chinese pages with',
-  downloads.length,
+  downloads.length + offline.length,
   'downloads and',
   allowed.size,
   'public files.'

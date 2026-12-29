@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  font:
+    500 15px/1.6 system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  background: #05111c;
+  color: #edfcff;
+}
+body {
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  display: grid;
+  place-items: center;
+}
+main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+iframe {
+  display: block;
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+  border: 0;
+  background: #05111c;
+  opacity: 0;
+}
+.ready iframe {
+  opacity: 1;
+}
+#loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  text-align: center;
+  overflow: auto;
+  background:
+    linear-gradient(180deg, #04132396, #031321ba 35%, #02111bee),
+    url('/media/hanhai.webp') center/cover;
+}
+.intro {
+  padding: 24px 18px 80px;
+  max-width: 32rem;
+}
+.intro img {
+  width: 58px;
+  height: 58px;
+}
+p,
+h1 {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(38px, 7vmin, 75px);
+  line-height: 1.3;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+}
+h1:lang(en) {
+  letter-spacing: -0.045em;
+  padding: 0;
+}
+.edition {
+  color: #66fada;
+  font-size: 12px;
+  letter-spacing: 0.19em;
+  font-weight: 700;
+  margin-top: 7px;
+}
+.flow {
+  height: 2px;
+  width: min(75%, 256px);
+  margin: 38px auto 23px;
+  background: #357170;
+  overflow: hidden;
+}
+.flow:after {
+  content: '';
+  display: block;
+  width: 68%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #60f4d5, white, #60f4d5, transparent);
+  animation: travel 1.45s ease-in-out infinite;
+}
+@keyframes travel {
+  from {
+    transform: translateX(-101%);
+  }
+  to {
+    transform: translateX(151%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow:after {
+    animation: none;
+    width: 100%;
+  }
+}
+.trouble .flow {
+  background: #fdc875;
+}
+.trouble .flow:after {
+  display: none;
+}
+#state {
+  font-size: 18px;
+  font-weight: 700;
+}
+#advice,
+aside {
+  color: #c0d1dc;
+  font-size: 14px;
+  margin-top: 9px;
+}
+nav,
+aside div {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+nav {
+  position: absolute;
+  bottom: 14px;
+}
+a {
+  display: inline-block;
+  color: #72f1dc;
+  padding: 12px 0;
+  text-underline-offset: 5px;
+}
+button {
+  background: #63edd2;
+  margin: 13px 0;
+  color: #02161f;
+  padding: 10px 23px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+aside {
+  display: none;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .ready {
+    align-content: center;
+    background:
+      linear-gradient(#00101ee6, #021323f7),
+      url('/media/skyline.webp') center/cover;
+  }
+  .ready main {
+    height: min(75vw, 63dvh);
+    box-shadow: 0 0 45px #0008;
+  }
+  .ready aside {
+    display: block;
+    text-align: center;
+    padding: 10px 20px 0;
+  }
+}
+@media (max-height: 460px) {
+  .intro {
+    padding: 10px 24px 56px;
+  }
+  .intro img {
+    display: none;
+  }
+  .flow {
+    margin: 15px auto;
+  }
+  nav {
+    bottom: 0;
+  }
+}
