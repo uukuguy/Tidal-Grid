@@ -1,4 +1,4 @@
-# 在 Vercel 发布潮境试玩版
+# 潮境 · 试玩站和桌面版发布页
 
 [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/) · [返回首页](../README.zh-CN.md) · [部署配置](../vercel.json) · [公测版限速与迁移记录](validation/hosted-beta.json)
 
@@ -9,7 +9,18 @@
 | 版本 | Vercel 域名 | 发布安排 |
 | --- | --- | --- |
 | 公开试玩版 | [grid-dispatch-simulation-cockpit.vercel.app](https://grid-dispatch-simulation-cockpit.vercel.app/) | 保留现有项目和域名，玩家可在原浏览器继续演练 |
-| 正式版 | `tidal-grid.vercel.app` | 仅列入发布计划，尚未预订。正式版上线时核对可用性并单独绑定 |
+| 桌面版发布页 | `tidal-grid.vercel.app` | [0.2 Alpha 1 已在 GitHub 开放下载](DESKTOP.zh-CN.md)。独立站代码已就绪，域名待核实和绑定 |
+
+### 桌面版 · 独立项目
+
+[英文构建说明](../site/README.md) · [中文安装指南](DESKTOP.zh-CN.md) · [发布附件](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [宣传素材](DESKTOP.zh-CN.md#media)
+
+- 从公开仓库根目录运行 `node site/build.mjs` 和 `node site/check.mjs`。将四个安装包和公开清单放在同一目录后，可用 `node site/check.mjs <下载目录>` 检查真实大小和 SHA-256。
+- 单独创建或选择桌面发布项目，根目录选 `site`。构建命令为 `node build.mjs`，静态输出为 `dist`。无需安装依赖。只向此项目交付公开宣传页。安装包通过 GitHub Release 下载。
+- 核对域名归属后，把 `SITE_ORIGIN` 设为确认的 HTTPS 地址，末尾不带斜杠。用它生成分享卡片、规范链接和语言链接。英文首页为 `/`，中文首页为 `/zh/`。下载区可以用 `/#download` 或 `/zh/#download` 直达。
+- 发布后用未登录窗口核对中英文切换、三个视频的拖动和关闭、四个安装包的下载与校验。再检查原试玩站 `/version.json` 和老玩家存档。两份发布分别使用自己的版本号和入口。
+
+### 网页试玩版 · 原项目
 
 GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-Grid)。更新试玩版时，沿用现有 Vercel 项目 `grid-dispatch-simulation-cockpit`，让原域名直接提供页面。请勿将试玩站重定向到正式版。若重新导入仓库，请检查 Vercel 根据仓库名建议的项目名，避免误用 `tidal-grid` 发布试玩版。
 
