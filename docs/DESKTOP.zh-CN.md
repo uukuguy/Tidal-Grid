@@ -6,7 +6,7 @@
 
 **06:24，南港新桥站跳闸。** 72 组用户失去供电，急救中心就在其中。抢修队要等故障隔离才能进场。你能把灯先点亮，但另一条线路已经很热了。下一道指令，你会发给谁？
 
-[看 66 秒南港带练](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [早一分钟，值多少分？实机对照 51 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [问题反馈](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)
+[**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [看 66 秒南港带练](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [早一分钟，值多少分？实机对照 51 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [发布页](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [问题反馈](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)
 
 ## 桌面下载
 
@@ -111,7 +111,11 @@ Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha1-3b847b0-Window
 <a id="media"></a>
 ## 发布素材
 
-[横版海报](../site/media/launch-zh.jpg) · [手机竖版海报](../site/media/poster-zh.jpg) · [南港带练 66 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [云港实机 51 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [English media](DESKTOP.md#media)
+[![从一条街，到一整张网 · 潮境 32 秒桌面预告](../site/media/preview-zh.jpg)](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4)
+
+预告片取自本次桌面包，含原创配乐。下面两段教学实录带画面说明，静音观看即可。
+
+[**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [横版海报](../site/media/launch-zh.jpg) · [手机竖版海报](../site/media/poster-zh.jpg) · [南港带练 66 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [云港实机 51 秒](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [English media](DESKTOP.md#media)
 
 > **万家灯火，在你手中。** 06:24，南港新桥站跳闸。你让一整条街重新亮起，却看见另一条线路冲到 111.2%。下一道指令，提前一分钟，结局会不同吗？《潮境》桌面先行版 0.2 Alpha 1 开放下载。从第一班到《瀚海的三天》，换个席位再试一次。
 

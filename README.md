@@ -4,7 +4,7 @@
 
 # Tidal Grid · 潮境
 
-**Desktop 0.2 Alpha 1**　[Setup and release notes](docs/DESKTOP.md) · [50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Posters and clips](docs/DESKTOP.md#media) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+**Desktop 0.2 Alpha 1**　[Setup and release notes](docs/DESKTOP.md) · [**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Posters and clips](docs/DESKTOP.md#media) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
 South Port, 06:24. Bridge substation trips. You restore power to 72 groups of customers, only to see one circuit hit **111.2%**. Repairs will take time. Do you defer some demand or try a different supply route?
 
@@ -19,7 +19,7 @@ South Port, 06:24. Bridge substation trips. You restore power to 72 groups of cu
 
 **First watch? Press 2 at Home.** The South Port drill starts paused. Follow the map through isolation, transfer, overload relief and restoration. Press **1** to go Endless in any of 41 areas, **3** for a regional campaign or **4** to play *Three Days in Hanhai* from eight regional desks or System Dispatch.
 
-[![In-game view of all eight regions from System Dispatch in Three Days in Hanhai](site/media/world-en.webp)](docs/DESKTOP.md)
+[![Play the 32-second trailer · From one street to the whole grid](site/media/preview-en.jpg)](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4)
 
 [**South Port · 66-second drill**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Same circuit, different timing. Why +5 or +2?](docs/DESKTOP.md) · [中文桌面版指南](docs/DESKTOP.zh-CN.md)
 

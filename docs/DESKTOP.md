@@ -6,7 +6,7 @@
 
 **South Port, 06:24.** Bridge substation trips. Seventy-two groups of customers lose power, including the emergency centre. The crew needs the fault isolated before repairs can start. Two backup circuits can bring everyone back, but one of them will run hot. What do you do first?
 
-[South Port drill · 66 seconds](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [What is a minute worth? · 50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [Feedback](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)
+[**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [South Port drill · 66 seconds](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [What is a minute worth? · 50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [Feedback](https://github.com/uukuguy/Tidal-Grid/issues/new?template=desktop.yml)
 
 ## Download the desktop game
 
@@ -111,7 +111,11 @@ Before upgrading, close the game and back up the entire `Shifts` folder. Keep th
 <a id="media"></a>
 ## Launch media
 
-[Landscape poster](../site/media/launch-en.jpg) · [Vertical poster](../site/media/poster-en.jpg) · [South Port drill · 66 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Yungang gameplay · 50 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [中文素材](DESKTOP.zh-CN.md#media)
+[![Play the 32-second trailer · From one street to the whole grid](../site/media/preview-en.jpg)](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4)
+
+The trailer uses this desktop build and an original score. Both instructional clips use on-screen captions and have no audio.
+
+[**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [Landscape poster](../site/media/launch-en.jpg) · [Vertical poster](../site/media/poster-en.jpg) · [South Port drill · 66 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Yungang gameplay · 50 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [中文素材](DESKTOP.zh-CN.md#media)
 
 > **Keep the lights on.** At 06:24, Bridge substation trips. You bring a whole neighbourhood back to life, only to see one circuit hit 111.2%. What happens if you act one minute earlier? Tidal Grid Desktop Alpha 1 is available now. Take your first watch, then play *Three Days in Hanhai* from another desk.
 

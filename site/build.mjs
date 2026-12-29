@@ -39,7 +39,7 @@ const html = (lang) => {
   const mark = `<a class="brand" href="#top" aria-label="${t.brand} · ${t.top}">${symbol}<span>${zh ? '潮境<small>TIDAL GRID</small>' : 'TIDAL GRID'}</span></a>`
   const media = (key) => '/media/' + key + '-' + lang
   const film = (id, label, duration, name) =>
-    `<a class="film film-${id}" href="${media(id)}.mp4" data-caption="${name}"><i>${icon('play')}</i>${label} <time>${duration}</time></a>`
+    `<a class="film film-${id}" href="${media(id)}.mp4" data-caption="${name}" data-sound="${id === 'trailer' ? t.score : t.quiet}"><i>${icon('play')}</i>${label} <time>${duration}</time></a>`
   const picture = (id, alt, width, height, active, index) =>
     `<a class="screen" href="${media(id)}.webp" data-photo="${index}" data-caption="${alt}" aria-label="${t.zoom} · ${alt}" ${active ? '' : 'hidden'}>
         <img decoding="async" width="${width}" height="${height}" data-src="${media(id)}.webp" alt="${alt}">
@@ -101,7 +101,7 @@ const html = (lang) => {
       <p>${t.intro}</p>
       <div class="actions">
         <a class="primary" href="#download">${icon('download')} <span>${zh ? t.cta : 'Download<span class="on-pc"> for desktop</span>'}</span></a>
-        ${film('dispatch', t.play, t.duration, t.film)}
+        ${film('trailer', t.play, '00:32', t.trailer)}
       </div>
       <div class="platforms">macOS <span>·</span> Windows <span>·</span> Linux</div>
     </div>
@@ -156,6 +156,10 @@ const html = (lang) => {
             .join('')}
         </div>
       </div>
+      <aside class="lesson time-play">
+        ${film('dispatch', t.compare, t.duration, t.film)}
+        <span>${t.timing}</span>
+      </aside>
       <div class="details"><span>${icon('clock')}${t.time}</span><span>${t.labels}</span></div>
     </div>
   </section>
@@ -225,8 +229,8 @@ for (const lang of ['en', 'zh']) {
     'south',
   ])
     allowed.add(`media/${file}-${lang}.webp`)
-  for (const file of ['dispatch', 'guide']) allowed.add(`media/${file}-${lang}.mp4`)
-  for (const file of ['launch', 'poster']) allowed.add(`media/${file}-${lang}.jpg`)
+  for (const file of ['dispatch', 'guide', 'trailer']) allowed.add(`media/${file}-${lang}.mp4`)
+  for (const file of ['launch', 'poster', 'preview']) allowed.add(`media/${file}-${lang}.jpg`)
   const doc = html(lang)
   writeFileSync(join(out, lang === 'zh' ? 'zh/index.html' : 'index.html'), doc)
 }

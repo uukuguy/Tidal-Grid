@@ -4,7 +4,7 @@
 
 # 潮境 · Tidal Grid
 
-**桌面先行版 0.2 Alpha 1**　[安装与更新说明](docs/DESKTOP.zh-CN.md) · [51 秒实机](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [海报与短片](docs/DESKTOP.zh-CN.md#media) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
+**桌面先行版 0.2 Alpha 1**　[安装与更新说明](docs/DESKTOP.zh-CN.md) · [**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [51 秒实机](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [海报与短片](docs/DESKTOP.zh-CN.md#media) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
 
 南港 06:24，新桥站跳闸。你让 72 组用户重新用上了电，却看到另一条线路冲到 **111.2%**。抢修还需要时间。先让出一部分负荷，还是重新安排供电路径？
 
@@ -19,7 +19,7 @@
 
 **第一次玩，首页按 2。** 南港带练从暂停的故障现场开始，跟着光带走完隔离、转供、控限与恢复。按 **1** 在 41 个辖区中挑一个开始无尽调度。想打战役，按 **3** 守一个区域，或按 **4** 加入《瀚海的三天》，从八个区域调度席和总调度席中选一个。
 
-[![《瀚海的三天》实机 · 总调度席看八个区域联网运行](site/media/world-zh.webp)](docs/DESKTOP.zh-CN.md)
+[![从一条街，到一整张网 · 潮境 32 秒桌面预告](site/media/preview-zh.jpg)](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4)
 
 [**南港首班 · 66 秒带练**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-zh.mp4) · [云港同一条线路，为什么一次 +5，一次 +2？](docs/DESKTOP.zh-CN.md) · [English desktop guide](docs/DESKTOP.md)
 

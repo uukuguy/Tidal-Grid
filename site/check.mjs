@@ -43,7 +43,9 @@ for (const lang of ['en', 'zh']) {
   const docs = [read(guide), read(readme)]
   for (const text of [page, ...docs]) {
     for (const link of [release, checksum, trial + '?lang=' + lang]) assert.ok(text.includes(link), link)
-    assert.ok(text.includes('guide-' + lang + '.mp4') && text.includes('dispatch-' + lang + '.mp4'))
+    for (const clip of ['guide', 'dispatch', 'trailer']) {
+      assert.ok(text.includes(clip + '-' + lang + '.mp4'), clip)
+    }
     for (const d of downloads) {
       const [label, suffix] = families[d.id]
       assert.ok(

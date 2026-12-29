@@ -102,6 +102,7 @@
         original.href = link.href
         one('#caption').textContent = link.dataset.caption
         one('.dialog-bottom span').hidden = !film
+        one('.dialog-bottom span').textContent = link.dataset.sound || ''
         const media = document.createElement(film ? 'video' : 'img')
         if (film) {
           media.controls = true

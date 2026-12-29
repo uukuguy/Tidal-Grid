@@ -11,7 +11,7 @@ node site/build.mjs
 node site/check.mjs
 ```
 
-Serve `site/dist` as the root of a static site. The English entry point is `/`, Chinese is `/zh/`. Both accept `?lang=en` or `?lang=zh`. Links to downloads work without JavaScript. Images come from the game and its promotional artwork. The two silent gameplay films load on demand. The bundled Barlow fonts use the [SIL Open Font License](fonts/OFL.txt).
+Serve `site/dist` as the root of a static site. The English entry point is `/`, Chinese is `/zh/`. Both accept `?lang=en` or `?lang=zh`. Links to downloads work without JavaScript. Images come from the game and its promotional artwork. The 32-second launch trailer includes original music. The two gameplay clips with on-screen instructions are silent. All three load only on request. The bundled Barlow fonts use the [SIL Open Font License](fonts/OFL.txt).
 
 ## Release checks
 

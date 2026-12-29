@@ -1573,3 +1573,31 @@ dialog::backdrop {
     transform: none;
   }
 }
+
+.time-play {
+  margin-top: 40px;
+}
+@media (max-width: 1000px) {
+  .time-play {
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-bottom: 23px;
+  }
+}
+@media (max-width: 420px) {
+  .time-play .film {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .time-play .film i {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 360px) {
+  .time-play .film time {
+    display: none;
+  }
+}
