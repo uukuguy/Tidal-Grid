@@ -16,11 +16,18 @@
 [英文构建说明](../site/README.md) · [中文安装指南](DESKTOP.zh-CN.md) · [发布附件](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [宣传素材](DESKTOP.zh-CN.md#media)
 
 - 从公开仓库根目录运行 `node site/build.mjs` 和 `node site/check.mjs`。构建时从公开发布页读取完整单页 ZIP，或用 `TIDAL_PORTABLE` 指向已下载的 ZIP。构建会校验 ZIP 和 HTML 的大小及 SHA-256，把原图、字体和编译后的客户端拆成同源静态文件，保留第三方许可。运行时无需连接 GitHub。将四个安装包、两个离线 ZIP 和两份校验清单放在同一目录后，可用 `node site/check.mjs <下载目录>` 检查八个附件和两份 HTML。
+- 若所在网络要求使用 `HTTPS_PROXY`，且 `node --help` 中有 `--use-env-proxy`，使用 `node --use-env-proxy site/build.mjs`。也可将公开 ZIP 传入 `TIDAL_PORTABLE` 完全离线构建。不要把代理凭据写进仓库或前端。
 - 更新官网时只把公开仓库的 `site/` 目录交给独立项目 `tidal-grid`。构建命令为 `node build.mjs`，静态输出为 `dist`，无需安装依赖。仓库根目录的构建配置留给试玩站。
 - 官网生产环境已设置 `SITE_ORIGIN=https://tidal-grid.vercel.app`，用于生成分享卡片、规范链接和语言链接。可直接访问[英文下载区](https://tidal-grid.vercel.app/#download)或[中文下载区](https://tidal-grid.vercel.app/zh/#download)。
 - 发布后用未登录窗口核对中英文切换、三张实机图、三个视频的拖动和关闭、桌面与离线包的下载和校验。进入完整版开一班，推进时钟并重新打开浏览器，确认在原时刻暂停恢复。再检查原试玩站 `/version.json` 和老玩家存档。两份发布分别使用自己的版本号和入口。
 
 2026-12-29 首次上线，从 [公开提交 `5925b1a`](https://github.com/uukuguy/Tidal-Grid/tree/5925b1a2dfdb14ab6a5062147e16a4944cd8f01b/site) 构建。匿名回下载的 43 个文件与本地构建逐字节一致。线上 Chromium 检查覆盖中英文共 30 组视口，六支视频在桌面和手机尺寸下均能播放、拖动和关闭。原试玩站 `0.1.1-beta.3` 的 `/version.json` 与发布前逐字节一致。
+
+同日开放[在线完整版](https://tidal-grid.vercel.app/play/?lang=zh)和[两种离线单页](https://tidal-grid.vercel.app/zh/#offline)，游戏构建仍为 `3b847b0`。线上 117 个文件与[公开构建](https://github.com/uukuguy/Tidal-Grid/tree/1e4ad41e3e3c5ce40251dd28f86be6e471fc44fd/site)逐字节一致。复核时使用独立浏览器配置，不接触玩家的本机数据。
+
+- 未登录访问官网、发布页、README 和安装指南中的 41 个外部地址。直接下载四个桌面包、两个单页包和两份清单，核对文件名、大小和 SHA-256。
+- 两种语言各测 15 组视口。首页按 **2** 进入南港带练，比较街区、转供现场与单线图。复电后失电用户从 72 组降至 36 组、再到 0 组，联络线负载率达到 111.2%。
+- 区域战役从 06:00 推进到 06:04，关闭浏览器再开，主档相同且时钟暂停。切换中英文保留本班。由「原试玩版」返回原站，班次和调度员不变。
 
 ### 网页试玩版 · 原项目
 

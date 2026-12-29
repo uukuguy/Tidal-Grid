@@ -15,11 +15,17 @@ node site/check.mjs
 
 During the build, Node downloads the full [Portable ZIP](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) from the public prerelease. For an offline build, set `TIDAL_PORTABLE` to the downloaded ZIP path. The builder checks the size and SHA-256 digest of the ZIP and the enclosed HTML before extracting the compiled client, styles, fonts and original WebP images. It retains the third-party notices. The game loads assets from its own origin and needs no release API at runtime.
 
+If your network requires `HTTPS_PROXY`, use `node --use-env-proxy site/build.mjs` on Node versions that list that flag in `node --help`. You can also use `TIDAL_PORTABLE` on an offline machine. Keep any proxy credentials out of the checkout.
+
 Serve `site/dist` as a static root. The English and Chinese launch pages live at `/` and `/zh/`. The three South Port scenes show the outage, the first transfer and the overloaded tie. Select a frame to inspect the uncropped capture. The 32-second trailer has an original score. Both gameplay guides are silent. Videos load on request. The Barlow fonts use the [SIL Open Font License](fonts/OFL.txt).
 
 - `/play/?lang=en` and `/play/?lang=zh` open the same game and browser profile. The loader scales one same-origin desk on resize. See `vercel.json` for framing and cache headers.
 - `#download` and `#offline` contain ordinary links to the public release. Downloads work with JavaScript disabled. The desktop app, original trial, website and local HTML files have separate storage.
 - The browser game works best with a mouse and a wide screen. Use the offline HTML to play without a connection. Local file storage depends on the browser and the file path.
+
+## Production checks · 2026-12-29
+
+All 117 live files matched the [web build](https://github.com/uukuguy/Tidal-Grid/tree/1e4ad41e3e3c5ce40251dd28f86be6e471fc44fd/site). Anonymous checks covered 41 external links across the website, player guides, READMEs and release notes, including eight downloads verified by filename, size and SHA-256. Both languages passed at 15 viewport sizes. A regional watch resumed paused at 06:04, and the original trial reopened with its previous dispatcher and watch. See the [deployment notes](../docs/VERCEL.md) for the reproduction steps in Chinese.
 
 ## Publish and verify
 
