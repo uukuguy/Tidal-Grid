@@ -9,22 +9,24 @@
 | 版本 | Vercel 域名 | 发布安排 |
 | --- | --- | --- |
 | 公开试玩版 | [grid-dispatch-simulation-cockpit.vercel.app](https://grid-dispatch-simulation-cockpit.vercel.app/) | 保留现有项目和域名，玩家可在原浏览器继续演练 |
-| 桌面版发布页 | `tidal-grid.vercel.app` | [0.2 Alpha 1 已在 GitHub 开放下载](DESKTOP.zh-CN.md)。独立站代码已就绪，域名待核实和绑定 |
+| 桌面版官网 | [中文](https://tidal-grid.vercel.app/zh/) · [English](https://tidal-grid.vercel.app/) | 0.2 Alpha 1 已开放[桌面下载](https://tidal-grid.vercel.app/zh/#download)，安装包由 GitHub Release 分发 |
 
 ### 桌面版 · 独立项目
 
 [英文构建说明](../site/README.md) · [中文安装指南](DESKTOP.zh-CN.md) · [发布附件](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [宣传素材](DESKTOP.zh-CN.md#media)
 
 - 从公开仓库根目录运行 `node site/build.mjs` 和 `node site/check.mjs`。将四个安装包和公开清单放在同一目录后，可用 `node site/check.mjs <下载目录>` 检查真实大小和 SHA-256。
-- 单独创建或选择桌面发布项目，根目录选 `site`。构建命令为 `node build.mjs`，静态输出为 `dist`。无需安装依赖。只向此项目交付公开宣传页。安装包通过 GitHub Release 下载。
-- 核对域名归属后，把 `SITE_ORIGIN` 设为确认的 HTTPS 地址，末尾不带斜杠。用它生成分享卡片、规范链接和语言链接。英文首页为 `/`，中文首页为 `/zh/`。下载区可以用 `/#download` 或 `/zh/#download` 直达。
+- 更新官网时只把公开仓库的 `site/` 目录交给独立项目 `tidal-grid`。构建命令为 `node build.mjs`，静态输出为 `dist`，无需安装依赖。仓库根目录的构建配置留给试玩站。
+- 官网生产环境已设置 `SITE_ORIGIN=https://tidal-grid.vercel.app`，用于生成分享卡片、规范链接和语言链接。可直接访问[英文下载区](https://tidal-grid.vercel.app/#download)或[中文下载区](https://tidal-grid.vercel.app/zh/#download)。
 - 发布后用未登录窗口核对中英文切换、三个视频的拖动和关闭、四个安装包的下载与校验。再检查原试玩站 `/version.json` 和老玩家存档。两份发布分别使用自己的版本号和入口。
+
+2026-12-29 首次上线，从 [公开提交 `5925b1a`](https://github.com/uukuguy/Tidal-Grid/tree/5925b1a2dfdb14ab6a5062147e16a4944cd8f01b/site) 构建。匿名回下载的 43 个文件与本地构建逐字节一致。线上 Chromium 检查覆盖中英文共 30 组视口，六支视频在桌面和手机尺寸下均能播放、拖动和关闭。原试玩站 `0.1.1-beta.3` 的 `/version.json` 与发布前逐字节一致。
 
 ### 网页试玩版 · 原项目
 
 GitHub 仓库已更名为 [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-Grid)。更新试玩版时，沿用现有 Vercel 项目 `grid-dispatch-simulation-cockpit`，让原域名直接提供页面。请勿将试玩站重定向到正式版。若重新导入仓库，请检查 Vercel 根据仓库名建议的项目名，避免误用 `tidal-grid` 发布试玩版。
 
-浏览器按来源隔离数据。试玩版在 IndexedDB 的 `tide-training-v1` 保存班次与回放，在 localStorage 的 `tide-file` 及其班次键下保存当前进度指针和方案草案。仓库改名无需更改这些键。正式版上线前应在独立环境验证试玩版 JSON 备份的导入和去重，跨域跳转无法自动带走存档。
+浏览器按来源隔离数据。试玩版在 IndexedDB 的 `tide-training-v1` 保存班次与回放，在 localStorage 的 `tide-file` 及其班次键下保存当前进度指针和方案草案。仓库改名无需更改这些键。官网只提供桌面版下载和介绍。桌面版独立存档，打开官网不会迁移试玩记录。
 
 ## v0.1.1-beta.3 · 公测 03 修订
 

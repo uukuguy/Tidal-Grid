@@ -1,10 +1,10 @@
 <p align="center"><a href="README.md">English</a>　·　<strong>简体中文</strong></p>
 
-[![潮境 0.2 Alpha 1 · 万家灯火，在你手中。桌面先行版开放下载](site/media/launch-zh.jpg)](docs/DESKTOP.zh-CN.md)
+[![潮境 0.2 Alpha 1 · 万家灯火，在你手中。桌面先行版开放下载](site/media/launch-zh.jpg)](https://tidal-grid.vercel.app/zh/)
 
 # 潮境 · Tidal Grid
 
-**桌面先行版 0.2 Alpha 1**　[安装与更新说明](docs/DESKTOP.zh-CN.md) · [**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [51 秒实机](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [海报与短片](docs/DESKTOP.zh-CN.md#media) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
+**桌面先行版 0.2 Alpha 1**　[桌面版官网](https://tidal-grid.vercel.app/zh/) · [安装与更新说明](docs/DESKTOP.zh-CN.md) · [**32 秒实机预告**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-zh.mp4) · [51 秒实机](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-zh.mp4) · [海报与短片](docs/DESKTOP.zh-CN.md#media) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
 
 南港 06:24，新桥站跳闸。你让 72 组用户重新用上了电，却看到另一条线路冲到 **111.2%**。抢修还需要时间。先让出一部分负荷，还是重新安排供电路径？
 
@@ -259,7 +259,7 @@
 
 网页在打开、切回、恢复联网和前台每 10 分钟检查更新。弹窗中点**查看更新**可读说明，点**稍后提醒**可将此版本的提示推迟一小时。随时可以点**试玩版**查看版本号。仍停留在公测 02 的页面会先点亮角标，更早的网页需要保存后手动刷新一次。离线版不会联网检查。
 
-**老玩家无需迁移存档。** GitHub 仓库更名为 `Tidal-Grid` 后，用原来的浏览器和用户配置打开[原试玩地址](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)即可继续。正式版计划使用 `tidal-grid.vercel.app`，浏览器会分别保存两个站点的数据。
+**老玩家无需迁移存档。** GitHub 仓库更名为 `Tidal-Grid` 后，用原来的浏览器和用户配置打开[原试玩地址](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)即可继续。[桌面版官网](https://tidal-grid.vercel.app/zh/)提供独立安装包。桌面版在电脑上单独存档，试玩进度留在原浏览器。
 
 已有存档首次升级会保留原来的难度。想按成绩自动成长，可在演练中心选择 **自动**。同一浏览器的带教偏好单独保存。
 

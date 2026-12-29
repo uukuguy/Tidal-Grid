@@ -2,7 +2,7 @@
 
 # 潮境 · 试玩版更新记录
 
-[《潮境》桌面版 0.2 Alpha 1](DESKTOP.zh-CN.md) 有独立的下载、更新说明和本机存档。下方记录适用于网页试玩版。
+[《潮境》桌面版 0.2 Alpha 1](DESKTOP.zh-CN.md) 有独立的[下载页](https://tidal-grid.vercel.app/zh/#download)、更新说明和本机存档。下方记录适用于网页试玩版。
 
 ## v0.1.1-beta.3 · 公测 03 修订 · 首班名牌
 

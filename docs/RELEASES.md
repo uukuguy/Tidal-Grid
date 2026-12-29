@@ -2,7 +2,7 @@
 
 # Tidal Grid · Trial release notes
 
-[Tidal Grid Desktop · 0.2 Alpha 1](DESKTOP.md) has its own downloads, release notes and local saves. The updates below apply to the browser trial.
+[Tidal Grid Desktop · 0.2 Alpha 1](DESKTOP.md) has its own [download page](https://tidal-grid.vercel.app/#download), release notes and local saves. The updates below apply to the browser trial.
 
 ## v0.1.1-beta.3 · Public Beta 03 patch · First-watch portraits
 

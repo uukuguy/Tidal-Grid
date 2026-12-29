@@ -1,8 +1,8 @@
-[English](DESKTOP.md) · **简体中文** · [项目首页](../README.zh-CN.md) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
+[English](DESKTOP.md) · **简体中文** · [项目首页](../README.zh-CN.md) · [桌面版官网](https://tidal-grid.vercel.app/zh/) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
 
 # 潮境 · 桌面先行版 0.2 Alpha 1
 
-[![潮境 · 万家灯火，在你手中。](../site/media/launch-zh.jpg)](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1)
+[![潮境 · 万家灯火，在你手中。](../site/media/launch-zh.jpg)](https://tidal-grid.vercel.app/zh/)
 
 **06:24，南港新桥站跳闸。** 72 组用户失去供电，急救中心就在其中。抢修队要等故障隔离才能进场。你能把灯先点亮，但另一条线路已经很热了。下一道指令，你会发给谁？
 
@@ -119,4 +119,4 @@ Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha1-3b847b0-Window
 
 > **万家灯火，在你手中。** 06:24，南港新桥站跳闸。你让一整条街重新亮起，却看见另一条线路冲到 111.2%。下一道指令，提前一分钟，结局会不同吗？《潮境》桌面先行版 0.2 Alpha 1 开放下载。从第一班到《瀚海的三天》，换个席位再试一次。
 
-[下载与分享](https://github.com/uukuguy/Tidal-Grid/blob/main/docs/DESKTOP.zh-CN.md) · [继续在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [返回项目](../README.zh-CN.md)
+[下载与分享](https://tidal-grid.vercel.app/zh/#download) · [继续在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [返回项目](../README.zh-CN.md)

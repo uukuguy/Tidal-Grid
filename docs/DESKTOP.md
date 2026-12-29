@@ -1,8 +1,8 @@
-**English** · [简体中文](DESKTOP.zh-CN.md) · [Project home](../README.md) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+**English** · [简体中文](DESKTOP.zh-CN.md) · [Project home](../README.md) · [Desktop site](https://tidal-grid.vercel.app/) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
 # Tidal Grid · Desktop 0.2 Alpha 1
 
-[![Tidal Grid · Keep the lights on.](../site/media/launch-en.jpg)](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1)
+[![Tidal Grid · Keep the lights on.](../site/media/launch-en.jpg)](https://tidal-grid.vercel.app/)
 
 **South Port, 06:24.** Bridge substation trips. Seventy-two groups of customers lose power, including the emergency centre. The crew needs the fault isolated before repairs can start. Two backup circuits can bring everyone back, but one of them will run hot. What do you do first?
 
@@ -119,4 +119,4 @@ The trailer uses this desktop build and an original score. Both instructional cl
 
 > **Keep the lights on.** At 06:24, Bridge substation trips. You bring a whole neighbourhood back to life, only to see one circuit hit 111.2%. What happens if you act one minute earlier? Tidal Grid Desktop Alpha 1 is available now. Take your first watch, then play *Three Days in Hanhai* from another desk.
 
-[Download and share](https://github.com/uukuguy/Tidal-Grid/blob/main/docs/DESKTOP.md) · [Play in your browser](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Back to the project](../README.md)
+[Download and share](https://tidal-grid.vercel.app/#download) · [Play in your browser](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Back to the project](../README.md)

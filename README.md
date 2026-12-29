@@ -1,10 +1,10 @@
 <p align="center"><strong>English</strong>　·　<a href="README.zh-CN.md">简体中文</a></p>
 
-[![Tidal Grid 0.2 Alpha 1 · Keep the lights on. Desktop preview available now.](site/media/launch-en.jpg)](docs/DESKTOP.md)
+[![Tidal Grid 0.2 Alpha 1 · Keep the lights on. Desktop preview available now.](site/media/launch-en.jpg)](https://tidal-grid.vercel.app/)
 
 # Tidal Grid · 潮境
 
-**Desktop 0.2 Alpha 1**　[Setup and release notes](docs/DESKTOP.md) · [**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Posters and clips](docs/DESKTOP.md#media) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+**Desktop 0.2 Alpha 1**　[Desktop site](https://tidal-grid.vercel.app/) · [Setup and release notes](docs/DESKTOP.md) · [**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Posters and clips](docs/DESKTOP.md#media) · [Browser trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
 South Port, 06:24. Bridge substation trips. You restore power to 72 groups of customers, only to see one circuit hit **111.2%**. Repairs will take time. Do you defer some demand or try a different supply route?
 
@@ -259,7 +259,7 @@ The same portrait appears in the top bar and the mission brief. Select it to swi
 
 The web edition checks on startup, tab return, reconnection and every 10 minutes in the foreground. Choose **View update** to read the details or **Remind me later** to silence that version for one hour. The **Trial** badge still opens the notes. Beta 02 tabs show the badge alone. Save and refresh once if your tab predates Beta 02. Offline files never check online.
 
-**Returning players** can continue at the [original trial address](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) in the same browser profile. The GitHub rename to `Tidal-Grid` leaves your saves in place. The full release is planned for `tidal-grid.vercel.app`. Browsers keep each site's data separate.
+**Returning players** can continue at the [original trial address](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) in the same browser profile. The GitHub rename to `Tidal-Grid` leaves your saves in place. The [desktop site](https://tidal-grid.vercel.app/) offers a separate download. The desktop game saves locally and your trial progress stays in your browser.
 
 An existing profile keeps its saved difficulty on upgrade. Select **Auto** in Training to progress with your clears. The browser remembers coaching preferences separately.
 

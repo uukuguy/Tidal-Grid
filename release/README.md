@@ -2,7 +2,7 @@
 
 [简体中文](#离线试玩) · [Release notes](../docs/RELEASES.md) · [Play online](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Player guide](../README.md)
 
-Looking for **Desktop 0.2 Alpha 1**? [Choose a desktop installer](../docs/DESKTOP.md). The files below run in a browser.
+Looking for **Desktop 0.2 Alpha 1**? [Choose a desktop installer](https://tidal-grid.vercel.app/#download) or [read the setup guide](../docs/DESKTOP.md). The files below run in a browser.
 
 | Download | What you get |
 | --- | --- |
@@ -16,7 +16,7 @@ Choose one game download. If you see source text instead of a download, use the 
 
 ## 离线试玩
 
-要找**桌面版 0.2 Alpha 1**？[选择电脑安装包](../docs/DESKTOP.zh-CN.md)。下方为浏览器试玩版。
+要找**桌面版 0.2 Alpha 1**？[选择电脑安装包](https://tidal-grid.vercel.app/zh/#download)或[查看安装说明](../docs/DESKTOP.zh-CN.md)。下方为浏览器试玩版。
 
 [更新说明](../docs/RELEASES.zh-CN.md) · [在线试玩](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh) · [玩家指南](../README.zh-CN.md)
 
