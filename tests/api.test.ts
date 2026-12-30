@@ -59,6 +59,8 @@ test('HTTP, WS, review permissions, restart and immutable exam branch', async (t
   for (const [k, op] of Object.entries({
     advance: { seconds: 30 },
     watch: { version: 0 },
+    'follow-order': { version: 0 },
+    'order-impact': { version: 0 },
     'source-round': { version: 0, scope: 'lab', level: 1 },
     'source-view': {},
     'source-answer': {},

@@ -1,10 +1,13 @@
 import { tiers, type Tier } from '../engine/difficulty'
+import { objective } from '../engine/objective'
+import { relayCourse } from '../engine/relay'
 import { Episode } from '../engine/episode'
 import { mission } from '../engine/mission'
 import { initialStates, portfolio } from '../engine/model'
 import { courses, generate, type Create } from '../engine/scenario'
 
 export type BriefBook = {
+  peakTargets: Record<string, number>
   phrases: [string, string][]
   choices: Record<string, [number[], number[]]>
 }
@@ -16,6 +19,7 @@ export type BriefBook = {
 export function compileBriefings(): BriefBook {
   const phrases: BriefBook['phrases'] = [],
     choices: BriefBook['choices'] = {}
+  const peakTargets: Record<string, number> = {}
   const ids = new Map<string, number>()
   function phrase(a: string, b: string) {
     const key = a + '\0' + b
@@ -41,11 +45,19 @@ export function compileBriefings(): BriefBook {
             { scenario, exam: false, grid: start.grid, frames: start.frames, s: start.s },
             0
           )!
+          if (
+            tier === 'standard' &&
+            snapshot === 'evening' &&
+            relayCourse(id) &&
+            scenario.course.model === model
+          ) {
+            peakTargets[id] = objective({ scenario, grid: start.grid, frames: start.frames })!.target
+          }
           choices[[model, snapshot, id, tier].join('/')] = [
             goals.progress.list.map(({ id, title }) => phrase(id, title)),
             goals.items.map(({ title, description }) => phrase(title, description)),
           ]
         }
     }
-  return { phrases, choices }
+  return { phrases, choices, peakTargets }
 }

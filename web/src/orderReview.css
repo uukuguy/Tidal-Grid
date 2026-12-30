@@ -1,0 +1,445 @@
+.impactRail {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  background: #102638;
+  align-items: stretch;
+  container-type: inline-size;
+  z-index: 7;
+}
+.impactRail .missionRibbon {
+  flex: 1;
+  min-width: 0;
+}
+.impactOpen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  margin-left: auto;
+  position: relative;
+  min-height: 30px;
+  color: #96fae8;
+  background: linear-gradient(110deg, #123944, #134950);
+  padding: 0 16px;
+  border-left: 1px solid #2a626c;
+  border-top: 1px solid #32616a;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.impactOpen:hover,
+.impactOpen[aria-expanded='true'] {
+  background: #1c545f;
+  color: white;
+}
+.impactSmall {
+  display: none;
+}
+.afterCard {
+  position: absolute;
+  right: 10px;
+  bottom: calc(100% + 8px + var(--coach-gap, 0px));
+  width: min(390px, calc(100% - 20px));
+  z-index: 7;
+  max-height: min(537px, var(--board-room, calc(100dvh - 338px)));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #477383;
+  border-radius: 12px;
+  background: linear-gradient(140deg, #112d3bf9, #0b1c2cfb 68%);
+  box-shadow: 0 16px 38px #0007;
+  color: #dceaf4;
+  outline: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.afterCard button:focus-visible,
+.impactOpen:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+}
+.afterCard button {
+  white-space: nowrap;
+}
+.afterHead,
+.afterActions,
+.afterAsset,
+.afterSignal,
+.afterTabs,
+.afterWait {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.afterHead {
+  border-bottom: 1px solid #345263;
+  color: #88eadb;
+  font-size: 14px;
+  background: #163749;
+  padding: 0 10px 0 14px;
+  flex: none;
+}
+.afterHead button {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  width: 32px;
+  color: #bed5e5;
+}
+.afterHead button:hover {
+  color: white;
+}
+.afterBody {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px 14px 4px;
+}
+.afterTabs {
+  gap: 2px;
+  border-radius: 6px;
+  background: #06131e;
+  margin-bottom: 7px;
+  padding: 3px;
+}
+.afterTabs button {
+  flex: 1;
+  min-height: 27px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #abc7d9;
+}
+.afterTabs button[aria-pressed='true'] {
+  background: #214d5e;
+  color: white;
+}
+.afterAsset {
+  font-size: 12px;
+  width: 100%;
+  color: #b0e4ff;
+  padding: 4px 0;
+  text-align: left;
+}
+.afterAsset span {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.afterAsset small {
+  font-size: 11px;
+  margin-left: auto;
+  flex: none;
+  color: #a7c4d6;
+}
+.afterAsset svg {
+  flex: none;
+}
+.afterAsset:hover,
+.afterPoint:hover {
+  color: white;
+  text-decoration: underline;
+}
+.afterSignal {
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+.afterSignal strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+.afterSignal span {
+  color: #a7c4d6;
+  font-size: 11px;
+}
+.afterSignal[data-effect='up'] strong,
+.afterTable b[data-safe='true'],
+.afterTable span[data-safe='true'] {
+  color: #75ebca;
+}
+.afterSignal[data-effect='down'] strong,
+.afterTable b[data-safe='false'],
+.afterTable span[data-safe='false'] {
+  color: #ffc483;
+}
+.afterTrace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #94b1c2;
+  font-size: 10px;
+  padding: 4px 0 9px;
+}
+.afterTrace svg {
+  flex: auto;
+  height: 40px;
+  min-width: 0;
+  background: linear-gradient(to bottom, #2f55607d 1px, transparent 1px) 0 0/100% 13px;
+}
+.afterTrace span {
+  flex: none;
+  line-height: 1.9;
+}
+.afterTrace path {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke: #62e7d8;
+  vector-effect: non-scaling-stroke;
+}
+.afterTrace path.prior {
+  stroke: #b1c4e2;
+  stroke-dasharray: 4 4;
+  stroke-width: 1.5;
+}
+.afterTable > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+  padding: 4px 0;
+  border-top: 1px solid #263e50;
+}
+.afterTable > div > span {
+  color: #a6bed0;
+}
+.afterTable b {
+  text-align: right;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.afterTable b:nth-child(2) {
+  color: #b5c7dd;
+}
+.afterTable .afterGoal {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.afterLegend b::before {
+  content: '';
+  width: 11px;
+  display: inline-block;
+  border-top: 2px solid #62e7d8;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.afterLegend b:nth-child(2)::before {
+  border-top: 2px dashed #b1c4e2;
+}
+.afterPoint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: #b3e6ff;
+  font-size: 12px;
+  column-gap: 4px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-height: 24px;
+}
+.afterPoint span {
+  font-size: 10px;
+  color: #9cb7cc;
+}
+.afterBody p {
+  color: #a4bed0;
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 7px 0;
+}
+.afterBody .afterNote {
+  color: #ffca8d;
+}
+.afterWait {
+  min-height: 82px;
+  color: #9bdbc9;
+  justify-content: center;
+}
+.afterActions {
+  flex-wrap: wrap;
+  border-top: 1px solid #2a4553;
+  padding: 8px 12px 10px;
+  flex: none;
+}
+.afterActions:empty {
+  display: none;
+}
+.afterActions button {
+  flex: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #d2e4f4;
+  padding: 0 7px;
+  min-height: 34px;
+  font-size: 12px;
+  background: #193848;
+  border: 1px solid #315767;
+  border-radius: 6px;
+}
+.afterActions button[data-order-step] {
+  background: #184c50;
+  color: #93f7da;
+  border-color: #29887e;
+}
+.afterActions button:hover:not(:disabled) {
+  filter: brightness(1.25);
+}
+@container (max-width: 944px) {
+  .impactRail .missionRibbon {
+    gap: clamp(6px, 1.4cqw, 15px);
+    padding-inline: 10px;
+    justify-content: space-between;
+  }
+  .impactRail .missionRibbon strong {
+    padding-right: 6px;
+  }
+  .impactOpen {
+    padding: 0 10px;
+  }
+}
+@container (max-width: 812px) {
+  .impactRail .missionRibbon .ribbonLimit {
+    display: none;
+  }
+}
+@container (max-width: 723px) {
+  .impactRail .missionRibbon .longLabel,
+  .impactRail .missionRibbon strong > svg:first-child {
+    display: none;
+  }
+  .impactRail .missionRibbon .shortLabel {
+    display: inline;
+  }
+  .impactRail .missionRibbon strong,
+  .impactRail .starStep {
+    gap: 3px;
+  }
+  .impactRail .missionRibbon strong {
+    border: 0;
+    padding: 0;
+  }
+  .impactRail .missionRibbon {
+    gap: 4px;
+    padding-inline: 7px;
+  }
+}
+@container (max-width: 505px) {
+  .impactOpen {
+    font-size: 11px;
+    gap: 4px;
+    padding: 0 7px;
+  }
+  .impactOpen span:not(.impactSmall) {
+    display: none;
+  }
+  .impactSmall {
+    display: inline;
+  }
+  .impactRail .missionRibbon strong > svg {
+    display: none;
+  }
+  .afterBody {
+    padding: 7px 10px 4px;
+  }
+  .afterTable > div {
+    gap: 5px;
+  }
+  .afterActions {
+    padding: 7px;
+    gap: 5px;
+  }
+  .afterActions button {
+    min-height: 36px;
+  }
+}
+@container (max-width: 364px) {
+  .impactOpen svg {
+    display: none;
+  }
+  .impactRail .missionRibbon {
+    padding-inline: 4px;
+    gap: 2px;
+  }
+  .impactRail .missionRibbon .starStep {
+    gap: 1px;
+  }
+  .afterActions button {
+    font-size: 11px;
+    padding-inline: 4px;
+    gap: 3px;
+  }
+}
+@media (max-height: 700px) {
+  .afterCard {
+    max-height: var(--board-room, calc(100dvh - 282px));
+  }
+}
+@media (max-height: 539px) {
+  .impactOpen {
+    min-height: 26px;
+  }
+  .afterCard {
+    position: fixed;
+    width: min(375px, calc(100vw - 16px));
+    top: 8px;
+    bottom: auto;
+    right: 8px;
+    max-height: calc(100dvh - 16px);
+    z-index: 24;
+  }
+}
+@media (max-height: 359px) {
+  .impactOpen {
+    position: absolute;
+    right: 8px;
+    bottom: 40px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .afterCard {
+    animation: afterRise 0.16s ease-out;
+  }
+  .afterWait svg {
+    animation: afterWhirl 0.9s linear infinite;
+  }
+  @keyframes afterRise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes afterWhirl {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+/* The card already shows the live receipt. Suppress its duplicate toast. */
+.field:has(.afterCard) .feedback .toast:not(.error) {
+  display: none;
+}
+@media (max-height: 720px) {
+  .afterCard .afterTrace {
+    display: none;
+  }
+  .afterCard .afterBody {
+    padding-top: 5px;
+  }
+  .afterCard .afterTable > div {
+    padding-block: 3px;
+  }
+}

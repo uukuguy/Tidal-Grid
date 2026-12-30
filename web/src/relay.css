@@ -1,0 +1,249 @@
+.relayChoice {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+}
+.relayChoice > div,
+.relayChoice strong,
+.relayChoice button,
+.relayInfo strong,
+.relayInfo button,
+.relayStrip,
+.relayLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.relayChoice strong {
+  margin-right: auto;
+  white-space: nowrap;
+  color: #9ce7de;
+  font-size: 12px;
+}
+.relayChoice small {
+  color: #a4bfcf;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.relayChoice button {
+  padding: 6px 9px;
+  min-height: 30px;
+  border-radius: 6px;
+  background: #0a1d2e;
+  font-size: 12px;
+  border: 1px solid #345268;
+  color: #c0d6e7;
+  white-space: nowrap;
+}
+.relayChoice button svg,
+.relayMedal,
+.relayInfo[data-relay-earned='true'] strong {
+  color: #ffcf81;
+}
+.relayChoice button[aria-pressed='true'] {
+  background: #17494d;
+  border-color: #3e968a;
+  color: #a0f0da;
+}
+.relayChoice button:hover,
+.relayChoice button:focus-visible {
+  border-color: #6bc9bb;
+}
+.relayInfo {
+  border-radius: 9px;
+  border: 1px solid #295665;
+  background: linear-gradient(135deg, #143441, #0d2132);
+  margin: 12px 0;
+  padding: 13px;
+  color: #add9e9;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.relayInfo strong {
+  color: #82e6d2;
+  font-size: 14px;
+  font-weight: 600;
+}
+.relayInfo > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 9px;
+}
+.relayInfo > div > span {
+  border-left: 2px solid #5e8fa6;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  background: #0a1b28b3;
+  padding: 6px 10px;
+  font-variant-numeric: tabular-nums;
+  color: #c0e2f8;
+  font-size: 14px;
+}
+.relayInfo > div > span[data-window='met'] {
+  border-color: var(--mint);
+}
+.relayInfo > div > span[data-window='missed'] {
+  border-color: #ffb56d;
+}
+.relayInfo small {
+  color: #acc4d6;
+  font-size: 12px;
+}
+.relayInfo button {
+  font-size: 12px;
+  color: #8ce7dc;
+  padding: 4px 0;
+}
+.modal .relayInfo p {
+  font-size: 12px;
+  color: #abc3d5;
+  margin: 8px 0 0;
+}
+.relayStrip {
+  color: #bdd7e7;
+  background: linear-gradient(105deg, #153949, #112433);
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  border-top: 1px solid #335b6b;
+  padding: 4px clamp(10px, 1.6vw, 29px);
+  gap: clamp(8px, 2vw, 30px);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.relayStrip:hover,
+.relayStrip:focus-visible {
+  background: #1d4053;
+}
+.relayLabel {
+  font-weight: 550;
+  color: #c4f5ed;
+}
+.relayStrip strong,
+.relayStrip b {
+  color: #eef7ff;
+  font-weight: 600;
+}
+.relayStrip[data-aim='in'] strong,
+.relayStrip[data-aim='end'] strong {
+  color: #86ecd6;
+}
+.relayStrip:is([data-aim='high'], [data-aim='low'], [data-aim='check']) strong {
+  color: #ffc980;
+}
+.relayStrip strong span {
+  font-weight: 500;
+  color: #ccdfea;
+}
+.relayStrip > svg {
+  margin-left: auto;
+}
+.relayStrip em,
+.relayNext {
+  font-style: normal;
+  font-size: 12px;
+}
+.relayHold {
+  font-size: 12px;
+  padding: 3px 5px;
+  min-width: 70px;
+  text-align: center;
+  border-radius: 4px;
+  color: #f5ffff;
+  background: linear-gradient(90deg, #206858 var(--held), #0e2333 var(--held));
+  border: 1px solid #467084;
+}
+@media (max-width: 1090px), (max-height: 720px) {
+  .relayStrip {
+    font-size: 12px;
+    gap: 10px;
+    min-height: 30px;
+    padding-block: 2px;
+  }
+  .relayInfo {
+    padding: 9px;
+  }
+}
+@media (max-width: 710px) {
+  .relayNext {
+    display: none;
+  }
+  .relayStrip {
+    font-size: 11px;
+    gap: 5px;
+    padding-inline: 7px;
+    justify-content: space-between;
+  }
+  .relayStrip em,
+  .relayHold {
+    font-size: 11px;
+  }
+  .relayStrip > svg,
+  .relayLabel svg {
+    display: none;
+  }
+  .relayHold {
+    min-width: 0;
+    padding: 2px 4px;
+  }
+  .relayChoice button {
+    font-size: 11px;
+    padding: 3px 6px;
+    min-height: 28px;
+  }
+}
+@media (max-width: 410px) {
+  .relayChoice strong small,
+  .relayLabel b {
+    display: none;
+  }
+  .relayInfo {
+    font-size: 12px;
+  }
+  .relayInfo small {
+    font-size: 11px;
+  }
+  .relayInfo > div > span {
+    padding: 5px;
+  }
+}
+@media (max-width: 358px) {
+  .relayChoice strong,
+  .relayChoice small {
+    font-size: 10px;
+  }
+  .relayChoice button {
+    padding-inline: 4px;
+  }
+  .relayStrip,
+  .relayStrip em,
+  .relayHold {
+    font-size: 10px;
+  }
+  .relayStrip {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+}
+@media (max-height: 530px), (max-width: 540px) and (max-height: 720px) {
+  .relayChoice > small {
+    display: none;
+  }
+  .relayChoice {
+    margin-top: 4px;
+  }
+  .relayStrip {
+    min-height: 24px;
+    font-size: 11px;
+    gap: 8px;
+  }
+}
+
+.relayLabel .relayCut,
+.modal .relayInfo .relayCut {
+  color: #ffd094;
+}

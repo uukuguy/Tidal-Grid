@@ -128,7 +128,8 @@ export class Episode {
     return (
       !this.exam &&
       !this.scenario.latency &&
-      (['合成应急挑战', '自主编排'].includes(this.scenario.source) ||
+      (!!this.scenario.opts.relay ||
+        ['合成应急挑战', '自主编排'].includes(this.scenario.source) ||
         (this.scenario.training?.tier ?? 'standard') !== 'standard')
     )
   }

@@ -1,3 +1,4 @@
+import { relayCourse } from './relay'
 import { tiers, difficulty, secondaryFault } from './difficulty'
 import { ProgramSchema, compileProgram } from './program'
 import { stationWeather } from './weather'
@@ -96,6 +97,7 @@ export const CreateSchema = z
     course: z.string().optional(),
     tier: z.enum(tiers).optional(),
     intro: z.literal('first-watch-1').optional(),
+    relay: z.enum(['early', 'late']).optional(),
     clock: z.literal('watch-1').optional(),
     program: ProgramSchema.optional(),
     mode: z.enum(['practice', 'exam']).default('practice'),
@@ -216,6 +218,19 @@ export function generate(opts: Create, director: Director = {}, grid = demoGrid(
     (lesson.model === 'union' && !grid.model.areas.length)
   )
     throw Error('课程与电网不匹配')
+  if (
+    opts.relay &&
+    (opts.mode !== 'practice' ||
+      opts.program ||
+      opts.intro ||
+      opts.clock ||
+      opts.snapshot !== 'evening' ||
+      opts.model !== lesson.model ||
+      !relayCourse(lesson.id) ||
+      !lesson.gain ||
+      Object.keys(director).length)
+  )
+    throw Error('追峰接力仅用于区域晚峰共训练习')
   const joint = !!grid.model.areas.length
   const local = portfolio.find((p) => p.id === lesson.model)!
   const area = grid.model.areas.find((a) => a.name === local.short)

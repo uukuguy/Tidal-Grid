@@ -35,6 +35,8 @@ import { places } from './Territory'
 import { Inspector } from './Inspector'
 import { Header, Footer, Stats, type Notice } from './Hud'
 import { time, num } from './ui'
+import { RelayStrip } from './Relay'
+import { OrderReview } from './OrderReview'
 import { MissionRibbon } from './WinConditions'
 import { resultTitle, statusFor } from './missionStatus'
 import './deck.css'
@@ -151,6 +153,21 @@ function App({ initialBadge }: { initialBadge: Badge }) {
         !statusFor(prior.mission).locked
       ) {
         notify('本局已无法通关 · ' + statusFor(next.mission).reasons[0].text)
+      } else if (
+        next.mission?.relay &&
+        prior.mission?.relay &&
+        next.mission.relay.count > prior.mission.relay.count
+      ) {
+        if (audioEnabled.current) sound('start')
+        notify(
+          next.mission.relay.count === 2
+            ? tr(
+                '两段履约 · 守至三星交班可得接力章',
+                'Both windows met · hand over with 3 stars to earn the medal'
+              )
+            : tr('接力达成一段 · 检查下一段的出力区间', 'One window met · check the next output band'),
+          'ok'
+        )
       } else if (next.mission?.items[1].done && !prior.mission?.items[1].done) {
         if (audioEnabled.current) sound('start')
         notify('已连续复稳 ' + next.mission.required + ' 秒 · 继续监视至交班', 'ok')
@@ -580,6 +597,8 @@ function App({ initialBadge }: { initialBadge: Badge }) {
         updates.later(updates.next.version)
         return
       }
+      if ((e.target as Element)?.closest?.('.releasePrompt, .afterCard, .impactOpen') && e.code === 'Space')
+        return
       if ((e.target as Element)?.closest?.('.releasePrompt')) return
       if (e.code === 'Space') {
         e.preventDefault()
@@ -731,12 +750,22 @@ function App({ initialBadge }: { initialBadge: Badge }) {
       } else notify(r.message, 'ok')
     })
   }
-  function branch(v: number) {
+  function branch(v: number, retryHere = false) {
     if (!live) return
     void work(async () => {
       const next = await call<Live>('branch', live.id, { v })
       if (live.phase === 'running' && live.canPause) await call('pause', live.id, {})
       enter(next)
+      if (retryHere) {
+        // Preserve the place where the player made the decision, not a
+        // future draft from the discarded timeline.
+        setSelected(selected)
+        setArea(area)
+        setView(view)
+        setFilter(filter)
+        remember(lens)
+        plans.reset({ single: plans.single, lane: 0, steps: [[], []] })
+      }
       notify('已创建独立练习分支 · 原始记录保留', 'ok')
     })
   }
@@ -924,6 +953,7 @@ function App({ initialBadge }: { initialBadge: Badge }) {
               </button>
             )}
           </div>
+          {o.mission?.relay && <RelayStrip o={o} relay={o.mission.relay} open={() => open('guide')} />}
           {cue && (
             <Coach
               key={o.id + cue.key}
@@ -936,7 +966,19 @@ function App({ initialBadge }: { initialBadge: Badge }) {
               showSettings={() => open('preferences')}
             />
           )}
-          {o.mission && <MissionRibbon goal={o.mission} open={open} objective={o.course.goal} />}
+          <OrderReview
+            key={o.id}
+            o={o}
+            replaying={!!past}
+            covered={covered || mobile}
+            busy={busy || !up}
+            run={run}
+            select={select}
+            retry={(v) => branch(v, true)}
+            original={(id) => archive(id, false)}
+          >
+            {o.mission && <MissionRibbon goal={o.mission} open={open} objective={o.course.goal} />}
+          </OrderReview>
         </div>
         {mobile && (
           <button aria-label="关闭设备栏" className="mobileCover" onClick={() => setMobile(false)} />

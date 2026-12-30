@@ -1,4 +1,5 @@
 import type { Episode, Frame } from './episode'
+import { relayReading } from './relay'
 import { difficulty, secondBlock } from './difficulty'
 import { dispatchLog } from './dispatchLog'
 import { dispatchMeters, turnBlock } from './judgment'
@@ -386,6 +387,9 @@ export function mission(ep: MissionInput, v = ep.s.v, violation?: Violation | bo
     if (restored && !secondaryLive) progress.lost++
   }
   return {
+    ...(ep.scenario.opts.relay && task
+      ? { relay: relayReading(ep.scenario.opts.relay, training.tier, task, frames, v, full) }
+      : {}),
     version: dutyLimit != null ? 'practice-4' : challenge.version,
     dutyRisk: dutyLimit != null ? { exposure, limit: dutyLimit, exposed, riskBegan, overBudget } : undefined,
     // Evidence for the player, derived from this frame prefix. Never persisted

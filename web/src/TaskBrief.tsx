@@ -3,6 +3,8 @@ import { useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, Flag, Star, Focus } from 'lucide-react'
 import book from 'virtual:briefings'
+import { RelayPreview } from './Relay'
+import type { Relay } from '../../engine/relay'
 import { difficulty, tierNames, type Tier } from '../../engine/difficulty'
 import type { Course } from '../../engine/scenario'
 import { Modal, time } from './ui'
@@ -25,6 +27,7 @@ type Preset = {
   snapshot: string
   tier: Tier
   context: string
+  relay?: Relay
   launch: ReactNode
 }
 function StageGuide({ course, preset }: { course: Course; preset: Preset }) {
@@ -69,6 +72,7 @@ function StageGuide({ course, preset }: { course: Course; preset: Preset }) {
                 风险上限 {limits.riskSeconds} 秒{limits.orders ? ' · ' + limits.orders + ' 令' : ''}
               </span>
             </div>
+            {preset.relay && <RelayPreview course={course.id} route={preset.relay} tier={tier} />}
             <div className="guideColumns">
               <WinRule />
               <section aria-label="阶段目标">

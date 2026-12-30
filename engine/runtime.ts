@@ -18,6 +18,8 @@ import {
 import { CommandSchema } from './commands'
 import { study, StudySchema } from './planning'
 import { watch } from './watch'
+import { relayChange, relayStop, type Relay } from './relay'
+import { compareRuns, followOrder, lastOrder, orderImpact, type OrderMark } from './orderImpact'
 import { Investigation, HuntStart, HuntView, HuntAnswer } from './hunt'
 
 export type Actor = { id: string; role: 'learner' | 'instructor' | 'admin' | 'local' }
@@ -33,6 +35,7 @@ export type Listing = {
   version: number
   parent?: string
   stars?: number
+  relay?: { side: Relay; earned: boolean }
   lessonId?: string
   tier?: import('./difficulty').Tier
 }
@@ -84,6 +87,14 @@ const reviewSchema = z
 export function listing(room: Room): Listing {
   const { ep } = room,
     s = ep.s
+  const final =
+    ep.end && !ep.exam
+      ? mission(
+          ep,
+          ep.s.v,
+          findings(ep).find((f) => f.verdict === '不符合')
+        )
+      : undefined
   return {
     id: ep.id,
     owner: room.owner,
@@ -97,14 +108,10 @@ export function listing(room: Room): Listing {
     parent: ep.parent?.id,
     tier: ep.exam ? undefined : (ep.scenario.training?.tier ?? 'standard'),
     lessonId: ep.exam || ep.scenario.opts.program ? undefined : ep.scenario.course.id,
-    stars:
-      ep.end && !ep.exam
-        ? mission(
-            ep,
-            ep.s.v,
-            findings(ep).find((f) => f.verdict === '不符合')
-          )?.stars
-        : undefined,
+    stars: final?.stars,
+    ...(ep.scenario.opts.relay && !ep.exam
+      ? { relay: { side: ep.scenario.opts.relay, earned: !!final?.relay?.earned } }
+      : {}),
   }
 }
 export function trend(e: Episode, v = e.s.v) {
@@ -124,13 +131,14 @@ export function trend(e: Episode, v = e.s.v) {
   }))
 }
 export type Trends = ReturnType<typeof trend>
-export type Live = Observation & { trends: Trends; mission?: Mission }
+export type Live = Observation & { trends: Trends; mission?: Mission; lastOrder?: OrderMark }
 function observe(e: Episode, v = e.s.v): Live {
   const obs = e.observe(v)
   const violation = e.exam ? undefined : findings(e, obs.meterVersion).find((f) => f.verdict === '不符合')
   return {
     ...obs,
     trends: trend(e, obs.meterVersion),
+    ...(v === e.s.v ? { lastOrder: lastOrder(e) } : {}),
     mission: mission(e, obs.meterVersion, violation),
   }
 }
@@ -200,7 +208,13 @@ export class Runtime {
     clearTimeout(this.timers.get(e.id))
     this.timers.delete(e.id)
     if (e.s.phase !== 'running') return
-    const dt = Math.min(e.scenario.config.step, e.s.speed, ...e.s.pending.map((a) => a.due! - e.s.t))
+    const relay = e.scenario.opts.relay ? mission(e)?.relay : undefined
+    const dt = Math.min(
+      e.scenario.config.step,
+      e.s.speed,
+      relayStop(relay) ?? Infinity,
+      ...e.s.pending.map((a) => a.due! - e.s.t)
+    )
     const tick = setTimeout(
       () => {
         this.serial(async () => {
@@ -216,9 +230,11 @@ export class Runtime {
           // The first-watch fault pauses at the same measured boundary
           // whether the player chose 1× or 30×. The clock action is recorded.
           if (
-            e.scenario.opts.intro &&
             e.s.phase === 'running' &&
-            e.s.alarms.some((a) => a.origin > at && a.id.startsWith('trip:'))
+            ((e.scenario.opts.intro && e.s.alarms.some((a) => a.origin > at && a.id.startsWith('trip:'))) ||
+              (relay &&
+                (relayChange(relay, mission(e)?.relay) ||
+                  e.s.alarms.some((a) => a.origin > at && a.level === 'critical'))))
           )
             e.setClock(false)
           await this.save(room)
@@ -377,6 +393,30 @@ export class Runtime {
         const input = op === 'source-view' ? HuntView.parse(data) : HuntAnswer.parse(data)
         if (!task || task.key !== input.key) throw new RequestError('本局辨源已失效，请重新开始', 409)
         return 'view' in input ? task.read(e, input.view) : task.answer(e, input.bus)
+      }
+      case 'order-impact':
+      case 'follow-order': {
+        if (room.owner !== actor.id || e.exam || e.scenario.latency) deny()
+        if (z.object({ version: z.number().int().nonnegative() }).strict().parse(data).version !== e.s.v)
+          throw new RequestError('工况已变，请重新核对', 409)
+        if (op === 'follow-order') {
+          followOrder(e)
+          break
+        }
+        if (e.s.phase === 'running') throw new RequestError('请先暂停连续运行')
+        const result = orderImpact(e)
+        let original
+        if (e.parent && e.parent.id !== e.id) {
+          // The parent may be absent in an imported subset. Never block
+          // the local review or expose inaccessible records in that case.
+          try {
+            const prior = await this.load(e.parent.id, actor)
+            if (prior.owner === room.owner) original = compareRuns(e, prior.ep)
+          } catch {
+            original = undefined
+          }
+        }
+        return { result, original }
       }
       case 'study': {
         if (e.scenario.latency || e.exam) deny('该课程关闭推演')

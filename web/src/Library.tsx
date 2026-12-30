@@ -35,7 +35,9 @@ import {
   Wind,
   Zap,
 } from 'lucide-react'
-import { Difficulty, useRecords } from './Difficulty'
+import { RelayChoice } from './Relay'
+import { relayCourse, type Relay } from '../../engine/relay'
+import { Difficulty, useDutyRecords } from './Difficulty'
 import { tierNames } from '../../engine/difficulty'
 import provinces from '../../data/areas.json'
 import { num, time, type View } from './ui'
@@ -130,7 +132,8 @@ export function Library(p: DialogProps) {
   const [snap, setSnap] = useState(catalog.snapshots.find((s) => s.name === o.snapshot)?.id ?? 'evening')
   const [seed, setSeed] = useState(20261224)
   const tier = p.learning.next
-  const best = useRecords(catalog.actor.id, tier)
+  const { best, medals } = useDutyRecords(catalog.actor.id, tier)
+  const [route, chooseRoute] = useState<Relay>()
   const [view, setView] = useState<View>(
     initial === 'union' ? 'national' : p.libraryDesk || p.view === 'wiring' ? 'scene' : p.view
   )
@@ -186,6 +189,8 @@ export function Library(p: DialogProps) {
   }
   const first = view === 'national' && model !== national ? 'scene' : view
   const docked = useDockedBrief()
+  const hasRelay = relayCourse(c.id) && model.id === c.model && snap === 'evening'
+  const relay = hasRelay ? route : undefined
   const launch = (
     <button
       className="primary"
@@ -193,7 +198,15 @@ export function Library(p: DialogProps) {
       disabled={busy || !Number.isInteger(seed) || seed < 0 || seed > 4294967295}
       onClick={() =>
         start(
-          { tier, course: c.id, model: model.id, snapshot: snap, seed, mode: 'practice' },
+          {
+            tier,
+            course: c.id,
+            model: model.id,
+            snapshot: snap,
+            seed,
+            mode: 'practice',
+            ...(relay ? { relay } : {}),
+          },
           undefined,
           first
         )
@@ -210,11 +223,15 @@ export function Library(p: DialogProps) {
         model: model.id,
         snapshot: snap,
         tier,
+        relay,
         context:
           scope + ' · ' + (joint ? '八区互联 · ' : '') + catalog.snapshots.find((s) => s.id === snap)!.name,
         launch,
       }}
     >
+      {hasRelay && (
+        <RelayChoice course={c.id} tier={tier} medals={medals} route={route} choose={chooseRoute} />
+      )}
       {head && (
         <div className="dutyPath">
           <b>总调度席</b>

@@ -17,6 +17,7 @@ import { shortReading } from './FieldReadings'
 import type { Mission } from '../../engine/mission'
 import { time, num, type Panel } from './ui'
 import type { Live } from '../../engine/runtime'
+import { RelayReport } from './Relay'
 import { MissionReview } from './WinConditions'
 import { nextTarget, specific, statusFor } from './missionStatus'
 export function Stars({ value, items }: { value: number; items?: Mission['items'] }) {
@@ -127,6 +128,7 @@ export function Milestones({ goal, seek }: { goal: Mission; seek?: (v: number) =
   const ended = goal.complete || goal.handover.early
   return (
     <section className={'milestones ' + (goal.stars === 3 ? 'mastered' : '')}>
+      {goal.relay && <RelayReport relay={goal.relay} ended={ended} seek={seek} />}
       <MissionReview goal={goal} seek={seek} />
       <div className="stageRules">
         <strong>{tierNames[goal.training.tier]}档</strong> · 连续复稳 {goal.required} 秒

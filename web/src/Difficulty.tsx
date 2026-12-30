@@ -9,6 +9,9 @@ import { call } from './client'
 import './difficulty.css'
 
 export function useRecords(actor: string, tier: Tier) {
+  return useDutyRecords(actor, tier).best
+}
+export function useDutyRecords(actor: string, tier: Tier) {
   const [scores, set] = useState<Listing[]>([])
   useEffect(() => {
     let active = true
@@ -26,7 +29,12 @@ export function useRecords(actor: string, tier: Tier) {
     if (row.lessonId && row.stars && (row.tier ?? 'standard') === tier)
       best[row.lessonId] = Math.max(best[row.lessonId] ?? 0, row.stars)
   }
-  return best
+  const medals = new Set(
+    scores
+      .filter((r) => r.lessonId && r.relay?.earned && r.tier === tier)
+      .map((r) => r.lessonId + '/' + r.relay!.side)
+  )
+  return { best, medals }
 }
 export function TierButtons({ learning }: { learning: Learning }) {
   const { choice, choose, next: tier } = learning

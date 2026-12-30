@@ -61,7 +61,10 @@ export function NextShift({ p, goal }: { p: DialogProps; goal: Mission }) {
               'Expert adds a trip and missing readings. Check both ends and leave time to restore service.'
             )
   const extra = !cleared && extraCoaching(l, current, sameDifficulty)
-  if (!cleared && key == null && !extra) return null
+  const relay = goal.relay
+  const evening = relay && catalog.courses.find((c) => c.id === current)
+  const other = relay?.side === 'early' ? 'late' : 'early'
+  if (!cleared && key == null && !extra && !evening) return null
   return (
     <section className="nextShift" aria-label={tr('下一班', 'Next shift')}>
       {extra && (
@@ -102,6 +105,41 @@ export function NextShift({ p, goal }: { p: DialogProps; goal: Mission }) {
           >
             {tr('下一班', 'Next')} · {next.title} · {tier}
             <ArrowRight size={15} />
+          </button>
+        </div>
+      )}
+      {relay && evening && (
+        <div className="varyShift">
+          <span>
+            {tr('追峰接力', 'Peak relay')} · {tierNames[sameDifficulty]}
+          </span>
+          {!relay.earned && (
+            <button data-retry="relay" disabled={busy} onClick={() => p.branch(0)}>
+              <GitFork size={14} />
+              {tr('原题重练', 'Repeat')}
+            </button>
+          )}
+          <button
+            data-retry="reverse"
+            disabled={busy}
+            onClick={() =>
+              start(
+                {
+                  tier: sameDifficulty,
+                  model: evening.model,
+                  course: current,
+                  mode: 'practice',
+                  snapshot: 'evening',
+                  seed: fresh(),
+                  relay: other,
+                },
+                undefined,
+                'scene'
+              )
+            }
+          >
+            <Shuffle size={14} />
+            {other === 'early' ? tr('换成先冲高', 'Try early crest') : tr('换成后冲高', 'Try late crest')}
           </button>
         </div>
       )}

@@ -120,6 +120,15 @@ export function Archive({ open, archive, o, busy, catalog, learning }: DialogPro
                   {e.id === o.id && <small className="mint">当前</small>}
                 </strong>
                 <small>
+                  {e.relay && (
+                    <span className={e.relay.earned ? 'relayMedal' : ''}>
+                      {e.relay.earned ? '◆ ' : ''}
+                      {e.relay.side === 'early'
+                        ? tr('接力先高', 'Early crest')
+                        : tr('接力后高', 'Late crest')}{' '}
+                      ·{' '}
+                    </span>
+                  )}
                   {e.parent ? '分支 · ' : ''}
                   {e.model} ·{' '}
                   {e.mode === 'exam' ? '考试' : '练习 · ' + tierNames[e.tier ?? 'standard'] + '档'}
