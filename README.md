@@ -31,15 +31,15 @@ The web game, desktop app, offline files and original trial have separate saves.
 
 ---
 
-## Browser trial · Public Beta 03
+## Browser trial · Public Beta 04
 
-<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en"><img width="100%" src="docs/images/cover-en.webp" alt="Tidal Grid · Public Beta 03. A line trips in Yungang at 19:30:45."></a>
+<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en"><img width="100%" src="docs/images/cover-en.webp" alt="Tidal Grid · Public Beta 04. A line trips in Yungang at 19:30:45."></a>
 
 <p align="center">
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en">Play in your browser</a></strong>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=emergency">Open emergency challenges</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en&view=judgment">Field calls</a>　/　
-  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip">Download offline ZIP</a>　/　
+  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.4/release/Tidal-Grid-v0.1.1-beta.4-offline.zip">Download offline ZIP</a>　/　
   <a href="docs/RELEASES.md">Release notes</a>
 </p>
 
@@ -49,15 +49,23 @@ At 19:30:45, both breakers on Yungang’s Bay–Hub line trip. Two other lines a
 
 Coordinate all eight regions from System Dispatch or run one regional grid. Time keeps moving between orders. Replay a switching decision down to the second. A shift is one playthrough, from taking the desk to handing it over or ending early.
 
-**Trial · Public Beta 03 · v0.1.1-beta.3** · Single player · English and Simplified Chinese · Synthetic training data · No account required
+**Trial · Public Beta 04 · v0.1.1-beta.4** · Single player · English and Simplified Chinese · Synthetic training data · No account required
 
 Your first watch starts with one of six dispatchers chosen at random and saved in this browser. Select the portrait to switch or rename. Web update notices let you keep playing.
 
-[Offline downloads and save migration](release/README.md) · [Meet the dispatchers](docs/images/portrait-03-1-en.jpg) · [In-game release notes](docs/images/version-03-1-en.jpg)
+[Offline downloads and save migration](release/README.md) · [Meet the dispatchers](docs/images/portrait-03-1-en.jpg) · [Beta 04 release notes](docs/RELEASES.md)
 
 [![System Dispatch across all eight regions. Bright paths mark priority corridors.](docs/images/first-watch-en.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
 Use **EN** or **中文** in the top bar or an open dialog to switch languages. The map, charts and mission brief change together. Your browser remembers the choice. The **GitHub** icon opens [uukuguy/Tidal-Grid](https://github.com/uukuguy/Tidal-Grid) in a new tab.
+
+### What if you had held that order?
+
+[![A retry in Yungang relieves the busiest circuit by 5.3 percentage points](docs/images/order-04-en.jpg)](docs/images/order-04-en.jpg)
+
+In practice, select **Last order** to compare up to 30 seconds of actual play with the same interval minus your order. Select peak loading to find the line. Retry before the order, compare at the same instant and return to the original shift whenever you like.
+
+Ready for another evening peak? Open **Training → Desk missions → Yungang → Shared → Evening Ramp** and choose **Early crest** or **Late crest**. Allow for plant ramps to hold the two output bands in sequence. Hit both and hand over with three stars to earn a [relay medal](docs/RELEASES.md).
 
 ## Start a shift
 
@@ -273,7 +281,7 @@ Before changing device, browser, domain or file location, use **Archive → Expo
 
 ## Run locally
 
-**Play offline.** For a direct download, choose the [ZIP · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip). You can also right-click [`index.html` · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/index.html) and choose **Save link as**. Extract the ZIP if needed and open `index.html` in a desktop browser. The file includes the solver, terrain, fonts and synthetic data. [File checksums and download help](release/README.md)
+**Play offline.** For a direct download, choose the [ZIP · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.4/release/Tidal-Grid-v0.1.1-beta.4-offline.zip). You can also right-click [`index.html` · 25.6 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.4/release/index.html) and choose **Save link as**. Extract the ZIP if needed and open `index.html` in a desktop browser. The file includes the solver, terrain, fonts and synthetic data. [File checksums and download help](release/README.md)
 
 The web and offline editions keep separate saves. Use **Archive → Export backup** before switching editions or replacing the file. Open the new copy and select **Import backup**.
 

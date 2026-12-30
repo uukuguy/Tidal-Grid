@@ -197,7 +197,9 @@ with sync_playwright() as pw:
         expect(p.locator(".coachDock")).to_have_attribute("data-cue", "start")
         expect(p.locator(".missionMain .tierTag")).to_have_text("跟班")
         p.keyboard.press("F1")
-        expect(p.locator("[data-topic]")).to_have_count(16)
+        expect(p.locator("[data-topic]")).to_have_count(18)
+        for topic in ("relay", "impact", "balance"):
+            expect(p.locator(f"[data-topic={topic}]")).to_have_count(1)
         p.keyboard.press("Escape")
         p.locator(".missionRibbon").click()
         expect(p.locator(".winRule")).to_contain_text("集齐三星才通关")
@@ -286,7 +288,7 @@ with sync_playwright() as pw:
             "installed release and same-origin version manifest match",
             "random first portrait saved locally, six dispatchers and the optional plain icon",
             "Emergency before advanced Field calls, Snowfield blizzard at 17:48:45",
-            "guided first watch, live coaching, 16 help topics",
+            "guided first watch, live coaching, 18 help topics including relay, order impact and power balance",
             "English field-call link opens nine cards without replacing the current shift",
             "50,000 buses and 59,996 links",
             "saved clock and two-shift backup",

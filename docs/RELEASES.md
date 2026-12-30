@@ -2,7 +2,21 @@
 
 # Tidal Grid · Trial release notes
 
-[Tidal Grid 0.2 Alpha 1](DESKTOP.md) has its own saves. [Play now](https://tidal-grid.vercel.app/play/?lang=en), [download a desktop build](https://tidal-grid.vercel.app/#download) or [get the offline HTML and drills](https://tidal-grid.vercel.app/#offline). The notes below cover the original trial.
+[Tidal Grid 0.2 Alpha 2](DESKTOP.md) has its own saves. [Play now](https://tidal-grid.vercel.app/play/?lang=en), [download a desktop build](https://tidal-grid.vercel.app/#download) or [get the offline HTML and drills](https://tidal-grid.vercel.app/#offline). The notes below cover the original trial.
+
+## v0.1.1-beta.4 · Public Beta 04 · Peak relay
+
+30 December 2026 · [Download offline ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.4/release/Tidal-Grid-v0.1.1-beta.4-offline.zip) · [Single HTML, checksums and moving saves](../release/README.md)
+
+**Did that order help?** Set Bay Plant to 310 MW in Yungang. Thirty seconds later the busiest circuit reaches 119.2%. Without that order it would have reached 116.4%. Retry at 230 MW and the peak falls to 113.9%. The line is still overloaded. Where can you reroute power while keeping enough reserve?
+
+[![A retry lowers peak loading by 5.3 percentage points compared with the original order](images/order-04-en.jpg)](images/order-04-en.jpg)
+
+- **Last order**　In practice, select **Last order** or **Delta** on small screens. Replay up to 30 elapsed seconds without that order, keeping earlier orders and external events aligned. Select peak loading to locate the line. When retries are available, branch before the order and return to the original at any time. Exams, delayed readings and missing measurements limit this comparison.
+- **[Peak relay](images/relay-04-en.jpg)**　Open **Training → Desk missions → Yungang → Shared → Evening Ramp** and choose **Early crest** or **Late crest**. Watch **Gain** and allow time for orders and ramps. Hold actual generation inside each band for an uninterrupted stretch. Overloads, missing readings and outstanding orders interrupt the count. Complete both windows and hand over with three stars for a medal. Each tier has 16 medals across eight regions. Standard stars are unchanged.
+- **[Power balance](images/exchange-04-en.jpg)**　Select net import or export in the top bar. Anlan starts with 574 MW of local generation and 78.4 MW of imports serving 648 MW of demand plus 4.4 MW of losses. After an outage only served demand counts. This quasi-static power flow does not simulate frequency dynamics.
+
+Use the original trial address to keep shifts, portraits, plans and stars. Export an **Archive** backup before replacing an offline file. The trial and the full game use separate save formats.
 
 ## v0.1.1-beta.3 · Public Beta 03 patch · First-watch portraits
 

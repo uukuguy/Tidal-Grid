@@ -31,15 +31,15 @@
 
 ---
 
-## 网页试玩版 · 公测 03
+## 网页试玩版 · 公测 04
 
-<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh"><img width="100%" src="docs/images/cover-zh.webp" alt="潮境 · 电网调度模拟驾驶舱 · 公测 03 · 试玩版。云港湾枢线于 19:30:45 跳闸。"></a>
+<a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh"><img width="100%" src="docs/images/cover-zh.webp" alt="潮境 · 电网调度模拟驾驶舱 · 公测 04 · 试玩版。云港湾枢线于 19:30:45 跳闸。"></a>
 
 <p align="center">
   <strong><a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh">在线试玩</a></strong>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=emergency">直达应急挑战</a>　/　
   <a href="https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh&view=judgment">临场研判</a>　/　
-  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip">下载离线包 ZIP</a>　/　
+  <a href="https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.4/release/Tidal-Grid-v0.1.1-beta.4-offline.zip">下载离线包 ZIP</a>　/　
   <a href="docs/RELEASES.zh-CN.md">更新说明</a>
 </p>
 
@@ -49,15 +49,23 @@
 
 坐上总调度席，协调八区之间的支援。也可以接手一个区域电网，从告警一路查到失电的母线。调度指令有执行回执。交班后可以回到下令的那一秒，试试另一种处置顺序。
 
-**试玩版 · 公测 03 · v0.1.1-beta.3** · 单人演练 · 简体中文与英文 · 合成教学数据 · 无需注册
+**试玩版 · 公测 04 · v0.1.1-beta.4** · 单人演练 · 简体中文与英文 · 合成教学数据 · 无需注册
 
 第一次接班会随机选中六位调度员中的一位，自动在本机保存名牌。点击顶栏头像即可换人或改名。网页版发现更新会弹出提示，演练可继续运行。
 
-[离线下载与存档迁移](release/README.md#离线试玩) · [调度员名牌](docs/images/portrait-03-1.jpg) · [实机版本说明](docs/images/version-03-1.jpg)
+[离线下载与存档迁移](release/README.md#离线试玩) · [调度员名牌](docs/images/portrait-03-1.jpg) · [公测 04 更新说明](docs/RELEASES.zh-CN.md)
 
 [![瀚海互联经营区总览，八区的送受电方向与重点通道](docs/images/first-watch.jpg)](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=zh)
 
 在顶部工具栏或打开的弹窗中点 **EN** 或 **中文**，地图、图表和任务简介会同步切换。浏览器会记住语言选择。点 **GitHub** 图标，可在新标签页打开 [Tidal-Grid 仓库](https://github.com/uukuguy/Tidal-Grid)。
+
+### 同一条线路，少下这一令会怎样？
+
+[![云港海湾电厂调到 310 MW 后，最高负载率比不下令高 2.8 个百分点](docs/images/order-04-zh.jpg)](docs/images/order-04-zh.jpg)
+
+练习中点 **本令回看**，比较已经过去的 30 秒。点负载率定位线路，选 **令前重试** 换个办法，两局对到同一时刻再看，原局随时可以回来。
+
+还想多守一轮晚峰？在 **演练中心 → 席位任务 → 云港 → 八区共训 → 晚峰爬坡** 选 **先冲高** 或 **后冲高**。留意机组爬坡，在两次开窗中分别守稳指定的增发区间。两段都过且三星交班，才能拿到这枚[接力章](docs/RELEASES.zh-CN.md)。
 
 ## 第一次接班
 
@@ -273,7 +281,7 @@
 
 ## 在本机运行
 
-**离线试玩。** 下载 [ZIP 压缩包 · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/Tidal-Grid-v0.1.1-beta.3-offline.zip) 并解压，或者右键点击 [单页版 · 25.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.3/release/index.html)，选择「链接另存为」。用桌面浏览器打开 `index.html` 即可游玩，仿真内核、地形、字体和合成数据都在文件里。[文件校验和下载帮助](release/README.md#离线试玩)
+**离线试玩。** 下载 [ZIP 压缩包 · 18.5 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.4/release/Tidal-Grid-v0.1.1-beta.4-offline.zip) 并解压，或者右键点击 [单页版 · 25.6 MB](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.4/release/index.html)，选择「链接另存为」。用桌面浏览器打开 `index.html` 即可游玩，仿真内核、地形、字体和合成数据都在文件里。[文件校验和下载帮助](release/README.md#离线试玩)
 
 网站和离线版各自保存进度。切换前或替换文件前，在原版中选择 **复盘档案 → 导出备份**，然后在新版中选择 **导入备份**。
 

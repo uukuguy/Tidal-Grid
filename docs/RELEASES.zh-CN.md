@@ -2,7 +2,21 @@
 
 # 潮境 · 试玩版更新记录
 
-[《潮境》0.2 Alpha 1](DESKTOP.zh-CN.md) 可[直接玩完整版](https://tidal-grid.vercel.app/play/?lang=zh)、[下载桌面版](https://tidal-grid.vercel.app/zh/#download)或[下载离线单页与四场练习](https://tidal-grid.vercel.app/zh/#offline)。原试玩版单独存档，下方更新记录只适用于原试玩版。
+[《潮境》0.2 Alpha 2](DESKTOP.zh-CN.md) 可[直接玩完整版](https://tidal-grid.vercel.app/play/?lang=zh)、[下载桌面版](https://tidal-grid.vercel.app/zh/#download)或[下载离线单页与四场练习](https://tidal-grid.vercel.app/zh/#offline)。原试玩版单独存档，下方更新记录只适用于原试玩版。
+
+## v0.1.1-beta.4 · 公测 04 · 追峰接力
+
+2026 年 12 月 30 日 · [下载离线 ZIP](https://github.com/uukuguy/Tidal-Grid/raw/refs/tags/v0.1.1-beta.4/release/Tidal-Grid-v0.1.1-beta.4-offline.zip) · [单页版、校验值与存档迁移](../release/README.md#离线试玩)
+
+**这一令，究竟帮了谁？** 云港海湾电厂出力调到 310 MW，30 秒后最忙的线路到了 119.2%。如果不下令，同一时刻只有 116.4%。回到令前改试 230 MW，线路回到 113.9%，仍然越限。接下来要看供电路径和剩余备用。
+
+[![本令回看显示不下令和实际操作在同一时刻的差别](images/order-04-zh.jpg)](images/order-04-zh.jpg)
+
+- **本令回看**　练习中点沙盘下方的「本令回看」，窄屏点「对照」。对齐外部事件和之前的指令，只去掉刚才那一令，最多看已经走过的 30 秒。点最高负载率定位线路。允许重试时可从令前另开一局，保留原局。考试、延迟和量测缺失会限制回看。
+- **[追峰接力](images/relay-04-zh.jpg)**　在 **演练中心 → 席位任务 → 云港 → 八区共训 → 晚峰爬坡** 选「先冲高」或「后冲高」。看本地**实增**，给执行和爬坡留时间。在两段窗口各连续守住一个出力区间，越限、缺测或仍有待执行令会打断计时。两段达成且三星交班才得接力章。八区都能加练，每档难度各有 16 枚。常规三星规则不变。
+- **[功率平衡](images/exchange-04-zh.jpg)**　点顶栏净受入或净送出，核对本地发电与区外交换。安澜开局的 574 MW 本地发电加 78.4 MW 受入，正好覆盖 648 MW 负荷和 4.4 MW 网损。失供后只计已供负荷。这里用的是准静态潮流，不能据此推断动态频率。
+
+沿用原试玩网址，历史班次、头像、草案和星级继续保留。离线用户换文件前请先在 **复盘档案** 导出备份。完整版与试玩版各用自己的存档格式。
 
 ## v0.1.1-beta.3 · 公测 03 修订 · 首班名牌
 
