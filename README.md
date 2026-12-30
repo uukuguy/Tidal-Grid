@@ -10,16 +10,16 @@
 
 **Start the second crane?** The Egret is waiting. Two cranes could finish 85 minutes sooner, but the feeder may trip in 20. [Try the controls](https://tidal-grid.vercel.app/#cranes) · [What’s new](docs/DESKTOP.md#alpha2)
 
-**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-13de615.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
+**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-5462ed3.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
 
 | Computer | Choose for | Direct download |
 | --- | --- | --- |
-| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip) |
-| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Intel.zip) |
-| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe) |
-| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb) |
+| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Apple-Silicon.zip) |
+| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Intel.zip) |
+| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Windows-x64-Setup.exe) |
+| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Linux-amd64.deb) |
 
-[All downloads](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2) · [Desktop checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-SHA256SUMS.txt) · [Public issues](https://github.com/uukuguy/Tidal-Grid/issues)　Play offline on a synthetic grid. The Windows and Mac previews are unsigned, and the Mac builds are unnotarized. If your system blocks a build, keep security protections enabled and [play the full game online](https://tidal-grid.vercel.app/play/?lang=en).
+[All downloads](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2) · [Desktop checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-SHA256SUMS.txt) · [Public issues](https://github.com/uukuguy/Tidal-Grid/issues)　Play offline on a synthetic grid. The Windows and Mac previews are unsigned, and the Mac builds are unnotarized. If your system blocks a build, keep security protections enabled and [play the full game online](https://tidal-grid.vercel.app/play/?lang=en).
 
 **First watch? Press 2 at Home.** The South Port drill starts paused. Follow the map through isolation, transfer, overload relief and restoration. Press **1** to go Endless in any of 41 areas, **3** for a regional campaign or **4** to play *Three Days in Hanhai* from eight regional desks or System Dispatch.
 

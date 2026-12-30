@@ -12,7 +12,7 @@
 
 [**立即开玩 · 0.2 Alpha 2 完整版**](https://tidal-grid.vercel.app/play/?lang=zh)　无需登录或安装。初次进入请等地图加载，建议用电脑和鼠标，手机请横屏。首页按 **2** 体验南港首班带练。带练可重复，不会覆盖正在进行的值守。
 
-**离线玩**　[完整单页版 · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Portable.zip) · [四场复盘练习 · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-13de615.zip) · [两个 ZIP 的校验清单](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Web-SHA256SUMS.txt)。解压后用电脑浏览器打开 HTML。四场练习各自存档，转入无尽后继续保存。
+**离线玩**　[完整单页版 · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Portable.zip) · [四场复盘练习 · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-5462ed3.zip) · [两个 ZIP 的校验清单](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Web-SHA256SUMS.txt)。解压后用电脑浏览器打开 HTML。四场练习各自存档，转入无尽后继续保存。
 
 - **完整单页版**包含首页带练、无尽调度、区域战役和全网战役。桌面完整版与网页完整版沿用同一套调度规则。
 - **四场复盘练习**可以从四个现场分别接手，重练时可回到原题。换设备前，在「设置与存档」逐场导出备份，在另一台设备的练习选集导入。
@@ -33,6 +33,15 @@
 | 双机 | 74 MW | 101.9% | 持续供电可在 07:46 完工，但照此约 20 分钟就会跳闸 |
 
 先点风险行在沙盘定位。试算不会下令。选上方档位才会执行。可以设 **5、15 或 30 分钟** 后暂停复查，存档重开仍然有效。复查时看实际交付与线路温度，由你决定是否换档。云港之外，各地的制氢、蓄冰、连铸等负荷有各自的约束。
+
+### 错峰交付 · 两批都准时，还能把晚峰留给居民吗？
+
+[![云港区域战役，错峰交付仪表给出 08:15 至 09:18 的用电预算和交班均值](images/peak-delivery.webp)](images/peak-delivery.webp)
+
+在**区域战役**或**区域无尽**中，点沙盘上的错峰提示，或依次按 **W、R**。看云港这班的右栏，08:15 到 09:18 能用 19.4 MWh。吊机多开一会儿能赶上交货，却可能吃完下一段高峰要留的余量。换到澜川，还要看应约前已经送了多少电。
+
+- 连续两批各交付至少 90%，保持支线安全、生产连续，且峰段用电或提前送电都在本批预算内。成功交班才点亮成就。错过它仍能过关，分数和星级照常计算。
+- 仪表下方是剩余各批需要达到的平均交付率。按 **B** 查哪一批中断了连交。切回首页看别的席位后，继续原班会回到刚才选中的设备、缩放和图层。
 
 ### 四场离线练习，八项加练
 
@@ -68,16 +77,16 @@
 
 ## 桌面下载
 
-**0.2 Alpha 2 · 构建 `13de615`**　单人离线 · 简体中文和英文 · 合成电网 · 本机存档。按电脑配置选择一个安装包。
+**0.2 Alpha 2 · 构建 `5462ed3`**　单人离线 · 简体中文和英文 · 合成电网 · 本机存档。按电脑配置选择一个安装包。
 
 | 电脑 | 选择 | 直接下载 |
 | --- | --- | --- |
-| **macOS · Apple Silicon** | M 系列芯片 | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip) |
-| **macOS · Intel** | Intel 处理器 | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Intel.zip) |
-| **Windows · x64** | 64 位安装程序 | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe) |
-| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb) |
+| **macOS · Apple Silicon** | M 系列芯片 | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Apple-Silicon.zip) |
+| **macOS · Intel** | Intel 处理器 | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Intel.zip) |
+| **Windows · x64** | 64 位安装程序 | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Windows-x64-Setup.exe) |
+| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Linux-amd64.deb) |
 
-[下载 SHA-256 校验清单](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-SHA256SUMS.txt) · [打开所有附件](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2)
+[下载 SHA-256 校验清单](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-SHA256SUMS.txt) · [打开所有附件](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2)
 
 > **先行版提示**　macOS 与 Windows 包尚未做发行签名，Mac 包也未公证，系统可能拦截。请保留系统安全设置。遇到拦截可先玩网页版，反馈时注明系统版本和包名。Linux 包已在桌面环境实测。Mac 与 Windows 已查验包结构、架构和应用内容，仍待真机验证。
 
@@ -92,13 +101,13 @@
 在下载目录打开终端。挑选与你的文件对应的一行，核对输出与清单中同名文件的 64 位十六进制值。校验值能帮助发现误下和损坏，发行签名仍需另行核验。
 
 ```bash
-shasum -a 256 TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip
-shasum -a 256 TidalGridStudio-0.2-Alpha2-13de615-Intel.zip
-sha256sum TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb
+shasum -a 256 TidalGridStudio-0.2-Alpha2-5462ed3-Apple-Silicon.zip
+shasum -a 256 TidalGridStudio-0.2-Alpha2-5462ed3-Intel.zip
+sha256sum TidalGridStudio-0.2-Alpha2-5462ed3-Linux-amd64.deb
 ```
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe
+Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha2-5462ed3-Windows-x64-Setup.exe
 ```
 
 </details>

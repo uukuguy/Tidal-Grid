@@ -10,16 +10,16 @@
 
 **第二台岸桥，开吗？** 白鹭号在等。开双机能提前 85 分钟装完，但云港 260 号线可能只撑得住 20 分钟。[在官网试三档](https://tidal-grid.vercel.app/zh/#cranes) · [本版新增玩法](docs/DESKTOP.zh-CN.md#alpha2)
 
-**离线玩**　[完整单页版 · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Portable.zip) · [四场复盘练习 · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-13de615.zip) · [两个 ZIP 的校验清单](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Web-SHA256SUMS.txt)。解压后用电脑浏览器打开 HTML。四场练习各自存档，转入无尽后继续保存。
+**离线玩**　[完整单页版 · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Portable.zip) · [四场复盘练习 · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-5462ed3.zip) · [两个 ZIP 的校验清单](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Web-SHA256SUMS.txt)。解压后用电脑浏览器打开 HTML。四场练习各自存档，转入无尽后继续保存。
 
 | 电脑 | 选择 | 直接下载 |
 | --- | --- | --- |
-| **macOS · Apple Silicon** | M 系列芯片 | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip) |
-| **macOS · Intel** | Intel 处理器 | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Intel.zip) |
-| **Windows · x64** | 64 位安装程序 | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe) |
-| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb) |
+| **macOS · Apple Silicon** | M 系列芯片 | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Apple-Silicon.zip) |
+| **macOS · Intel** | Intel 处理器 | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Intel.zip) |
+| **Windows · x64** | 64 位安装程序 | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Windows-x64-Setup.exe) |
+| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Linux-amd64.deb) |
 
-[所有下载](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2) · [桌面版 SHA-256](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-SHA256SUMS.txt) · [公开反馈区](https://github.com/uukuguy/Tidal-Grid/issues)　桌面版为单人离线游戏，使用合成电网。Mac 和 Windows 先行包暂未签名，Mac 未公证。遇到系统拦截请保留安全设置，可先[在线玩完整版](https://tidal-grid.vercel.app/play/?lang=zh)。
+[所有下载](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2) · [桌面版 SHA-256](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-SHA256SUMS.txt) · [公开反馈区](https://github.com/uukuguy/Tidal-Grid/issues)　桌面版为单人离线游戏，使用合成电网。Mac 和 Windows 先行包暂未签名，Mac 未公证。遇到系统拦截请保留安全设置，可先[在线玩完整版](https://tidal-grid.vercel.app/play/?lang=zh)。
 
 **第一次玩，首页按 2。** 南港带练从暂停的故障现场开始，跟着光带走完隔离、转供、控限与恢复。按 **1** 在 41 个辖区中挑一个开始无尽调度。想打战役，按 **3** 守一个区域，或按 **4** 加入《瀚海的三天》，从八个区域调度席和总调度席中选一个。
 

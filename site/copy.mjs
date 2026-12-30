@@ -34,7 +34,7 @@ export const copy = {
       alt: '云港 06:00，生产保供面板比较停吊、单机和双机，双机预警指向 260 号线',
       control:
         '进入《瀚海的三天》云港席，依次按 W、R。对比三档，设定 5、15 或 30 分钟后停表复查。只有你能下令换档。',
-      more: '查看本版玩法和存档迁移',
+      more: '错峰交付、四场加练与存档迁移',
     },
     headline: '万家灯火，<br>在你手中<span>。</span>',
     intro: '八个区域，一张昼夜不停的电网。从一条街的停电到一场跨区风暴，坐上调度席，守住整片瀚海。',
@@ -189,7 +189,7 @@ export const copy = {
       alt: 'Yungang at 06:00. Production compares three settings and flags a trip risk on feeder 260.',
       control:
         'Take the Yungang desk in Three Days in Hanhai. Press W then R to compare settings and schedule a stop in 5, 15 or 30 minutes. Only you can switch the cranes.',
-      more: 'New features and moving your saves',
+      more: 'Peak delivery, drills and save transfers',
     },
     headline: 'Keep the<br>lights on<span>.</span>',
     intro:

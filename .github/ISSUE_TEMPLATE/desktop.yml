@@ -36,7 +36,7 @@ body:
     id: version
     attributes:
       label: 'System, browser and game build / 系统、浏览器与游戏构建号'
-      placeholder: '0.2 Alpha 2 · 13de615'
+      placeholder: '0.2 Alpha 2 · 5462ed3'
   - type: dropdown
     id: area
     attributes:

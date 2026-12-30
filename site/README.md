@@ -13,7 +13,7 @@ node site/build.mjs
 node site/check.mjs
 ```
 
-During the build, Node downloads the full [Portable ZIP](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Portable.zip) from the public prerelease. For an offline build, set `TIDAL_PORTABLE` to the downloaded ZIP path. The builder checks the size and SHA-256 digest of the ZIP and the enclosed HTML before extracting the compiled client, styles, fonts and original WebP images. It retains the third-party notices. The game loads assets from its own origin and needs no release API at runtime.
+During the build, Node downloads the full [Portable ZIP](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Portable.zip) from the public prerelease. For an offline build, set `TIDAL_PORTABLE` to the downloaded ZIP path. The builder checks the size and SHA-256 digest of the ZIP and the enclosed HTML before extracting the compiled client, styles, fonts and original WebP images. It retains the third-party notices. The game loads assets from its own origin and needs no release API at runtime.
 
 If your network requires `HTTPS_PROXY`, use `node --use-env-proxy site/build.mjs` on Node versions that list that flag in `node --help`. You can also use `TIDAL_PORTABLE` on an offline machine. Keep any proxy credentials out of the checkout.
 

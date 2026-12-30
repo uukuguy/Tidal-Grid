@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 export const repository = 'https://github.com/uukuguy/Tidal-Grid'
 export const trial = 'https://grid-dispatch-simulation-cockpit.vercel.app/'
 export const version = '0.2 Alpha 2'
-export const build = '13de615'
+export const build = '5462ed3'
 export const tag = 'studio-v0.2.0-alpha.2'
 export const release = repository + '/releases/tag/' + tag
 export const asset = repository + '/releases/download/' + tag + '/'

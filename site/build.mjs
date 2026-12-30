@@ -1,4 +1,4 @@
-import { copyFileSync, readFileSync, mkdirSync, writeFileSync, readdirSync, lstatSync } from 'node:fs'
+import { copyFileSync, readFileSync, mkdirSync, writeFileSync, readdirSync, lstatSync, unlinkSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { copy } from './copy.mjs'
@@ -14,7 +14,7 @@ import {
   webChecksum,
   play,
 } from './release.mjs'
-import { buildGame } from './game.mjs'
+import { buildGame, sha256 } from './game.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const out = join(root, 'dist')
@@ -328,11 +328,20 @@ function emit(relative, bytes) {
 for (const ext of ['html', 'js', 'css'])
   emit('play/' + (ext === 'html' ? 'index.html' : 'play.' + ext), readFileSync(join(root, 'play.' + ext)))
 await buildGame(emit)
+// A release can change the hash of any game asset. Remove only obsolete
+// generated files whose bytes still match their name. Fail on unknown output.
+const obsolete = []
 for (const path of readdirSync(out, { recursive: true })) {
   const rel = path.replaceAll('\\', '/')
-  if (!lstatSync(join(out, path)).isDirectory() && !allowed.has(rel))
+  const file = join(out, path)
+  const stat = lstatSync(file)
+  if (stat.isDirectory() || (stat.isFile() && allowed.has(rel))) continue
+  const id = /^play\/desk\/static\/([a-f0-9]{20})\.(?:js|css|webp|woff2?)$/.exec(rel)?.[1]
+  if (!id || !stat.isFile() || !sha256(readFileSync(file)).startsWith(id))
     throw new Error('Unexpected output file ' + rel)
+  obsolete.push(file)
 }
+for (const file of obsolete) unlinkSync(file)
 console.log(
   'Built English and Chinese pages with',
   downloads.length + offline.length,

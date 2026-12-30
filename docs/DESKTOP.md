@@ -12,7 +12,7 @@
 
 [**Play the full 0.2 Alpha 2**](https://tidal-grid.vercel.app/play/?lang=en)　No account or installation needed. Let the map load on your first visit. A computer and mouse work best. Rotate phones to landscape. Press **2** on Home to practise at South Port without changing your active watch.
 
-**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-13de615.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
+**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-5462ed3.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
 
 - **Full HTML** includes the guided drill, Endless, regional campaigns and grid campaigns. It uses the same dispatch rules as the desktop game.
 - **Four drills** lets you retry each incident from its original state. Before changing devices, export each case in **Settings and saves** and import it in the other device’s gallery.
@@ -33,6 +33,15 @@
 | Two cranes | 74 MW | 101.9% | Finish at 07:46 with uninterrupted power. Expect a trip in about 20 minutes if held |
 
 Select the risk to locate the line. Previewing leaves the grid unchanged. The buttons above issue orders. Schedule a pause in **5, 15 or 30 minutes** to check actual deliveries and line heat before changing settings. The reminder survives a restart. Other regions face different constraints, from hydrogen production to ice storage and continuous casting.
+
+### Room at peak · Can you meet two deadlines and spare the evening peak?
+
+[![Lanchuan regional campaign. The early export budget and the remaining delivery targets are visible in the production panel.](images/peak-delivery-en.webp)](images/peak-delivery-en.webp)
+
+In a **regional campaign** or a **regional endless watch**, click the peak strip or press **W** then **R**. At Lanchuan, the reservoir is filling. You have a 14.3 MWh early export budget until 07:42. Release too soon and you may have too little left when the grid calls. At Yungang the constraint is energy drawn by cranes during the peak.
+
+- Deliver at least 90% twice in a row. Keep the feeder safe, avoid interruptions and stay within each batch’s budget. Pass the watch to earn the badge. Missing it leaves your points, stars and pass conditions unchanged.
+- Check the average delivery needed across the remaining batches. Press **B** to see which batch broke the streak. Visit Home and preview other seats, then resume to return to the selected equipment, zoom and layer.
 
 ### Four offline drills, eight extra goals
 
@@ -68,16 +77,16 @@ Upgrading an Alpha 1 offline file? Back up the original HTML and browser data. U
 
 ## Download the desktop game
 
-**0.2 Alpha 2 · Build `13de615`**　Single player · Offline · English and Simplified Chinese · Synthetic grid · Local saves. Pick one installer for your computer.
+**0.2 Alpha 2 · Build `5462ed3`**　Single player · Offline · English and Simplified Chinese · Synthetic grid · Local saves. Pick one installer for your computer.
 
 | Computer | Choose for | Direct download |
 | --- | --- | --- |
-| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip) |
-| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Intel.zip) |
-| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe) |
-| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb) |
+| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Apple-Silicon.zip) |
+| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Intel.zip) |
+| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Windows-x64-Setup.exe) |
+| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Linux-amd64.deb) |
 
-[Download SHA-256 checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-SHA256SUMS.txt) · [All release assets](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2)
+[Download SHA-256 checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-SHA256SUMS.txt) · [All release assets](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2)
 
 > **Before installing**　The Windows and Mac builds are unsigned. Mac builds are also unnotarized. Your system may block installation. Keep system protections enabled. If blocked, try the browser trial and report your system version and package name. The Linux game has been played on desktop. Mac and Windows packages passed architecture and payload checks. Native testing on those systems is still pending.
 
@@ -92,13 +101,13 @@ Upgrading an Alpha 1 offline file? Back up the original HTML and browser data. U
 Open a terminal in the download folder. Run the command that matches your file. Compare all 64 hexadecimal characters with the entry for the same filename in the checksum list. This detects a damaged or incorrect file. A publisher signature is a separate check.
 
 ```bash
-shasum -a 256 TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip
-shasum -a 256 TidalGridStudio-0.2-Alpha2-13de615-Intel.zip
-sha256sum TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb
+shasum -a 256 TidalGridStudio-0.2-Alpha2-5462ed3-Apple-Silicon.zip
+shasum -a 256 TidalGridStudio-0.2-Alpha2-5462ed3-Intel.zip
+sha256sum TidalGridStudio-0.2-Alpha2-5462ed3-Linux-amd64.deb
 ```
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe
+Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha2-5462ed3-Windows-x64-Setup.exe
 ```
 
 </details>
