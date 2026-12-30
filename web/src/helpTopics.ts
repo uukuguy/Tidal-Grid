@@ -95,12 +95,12 @@ export const topics = [
   },
   {
     id: 'impact',
-    title: ['本令回看与令前重试', 'Order impact and retries'],
+    title: ['本令回看与令前重试', 'Review your last order'],
     tags: '对照 原局 本令 回退 反事实 重试 复盘 重来 分支 retry comparison fork counterfactual delta',
     steps: [
       [
         '下令后点「本令回看」，手机点「对照」。会暂停计时，按此前状态和已发生的外部扰动重算一次，省去最后一条处置令。',
-        'After an order, tap Order impact or Delta on small screens. This pauses time and reruns the elapsed interval without that order, keeping earlier inputs and external events.',
+        'After an order, tap Last order or Delta on small screens. This pauses time and reruns the elapsed interval without that order, keeping earlier inputs and external events.',
       ],
       [
         '最多比较令后 30 秒。推进会走动本局时间，遇到变化会停。先看失供是否减少，再看过载、备用和任务条件。点负载率可定位线路。',
@@ -113,7 +113,7 @@ export const topics = [
     ],
     tip: [
       '本令回看只在允许的练习中开放。考试、延迟或量测不完整时无法复算。查看记录不改变评分。',
-      'Order impact is available in eligible practice runs. Exams, delayed or incomplete readings block the comparison. Viewing it has no scoring effect.',
+      'The last-order comparison is available in eligible practice runs. Exams, delayed or incomplete readings block the comparison. Viewing it has no scoring effect.',
     ],
   },
   {

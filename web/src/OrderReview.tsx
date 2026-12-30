@@ -235,7 +235,7 @@ export function OrderReview({ o, busy, covered, replaying, run, retry, original,
     }
   }, [!!visible])
   if (!eligible) return <>{children}</>
-  const label = order ? tr('本令回看', 'Order impact') : tr('原局对照', 'Compare runs')
+  const label = order ? tr('本令回看', 'Last order') : tr('原局对照', 'Compare runs')
   const until = Math.min(order ? order.at + 30 : 0, o.duration)
   return (
     <div className="impactRail">

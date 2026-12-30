@@ -10,7 +10,7 @@
     ],
     [
       "点「本令回看」比较同一时段少下这一令会怎样。令前重试保留原局，改一次操作就能对照两局的失供、过载和备用。",
-      "Open Order impact to see what changed over the same elapsed time. Retry before the order and compare outages, overloads and reserves without losing the original."
+      "Open Last order to see what changed over the same elapsed time. Retry before the order and compare outages, overloads and reserves without losing the original."
     ],
     [
       "顶部直接显示净受入或净送出，点读数核对已供负荷与网损。旧班次、头像、草案和三星记录继续保留。",

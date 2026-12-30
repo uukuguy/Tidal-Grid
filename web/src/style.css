@@ -3468,11 +3468,20 @@ footer {
     padding-top: 4px;
     height: 64px;
   }
-  .stat b {
-    font-size: 18px;
+  .stat b,
+  .stats.exchangeHud .stat b {
+    font-size: min(18px, 5cqi);
   }
-  .stat span {
+  .stat span,
+  .stats.exchangeHud .stat > span {
     font-size: 10px;
+  }
+  .stats.exchangeHud .stat {
+    gap: 0;
+  }
+  .stats.exchangeHud .stat:before {
+    height: 27px;
+    top: 3px;
   }
   .stat svg {
     display: none;

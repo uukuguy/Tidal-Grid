@@ -14,7 +14,7 @@ file = Path("release/index.html").resolve()
 direct = len(sys.argv) > 1 and sys.argv[1] == "file"
 with sync_playwright() as pw:
     browser = (
-        pw.firefox.launch()
+        pw.firefox.launch(executable_path=os.getenv("FIREFOX"))
         if direct
         else pw.chromium.launch(executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium"))
     )
