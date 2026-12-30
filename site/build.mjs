@@ -71,7 +71,7 @@ const html = (lang) => {
   <meta property="og:description" content="${t.summary}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${zh ? 'zh_CN' : 'en_US'}">
-  <meta property="og:image" content="${origin}${media('launch')}.jpg">
+  <meta property="og:image" content="${origin}${media('alpha2')}.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -109,7 +109,7 @@ const html = (lang) => {
       <img src="/media/hanhai.webp" width="1672" height="941" fetchpriority="high" alt="">
     </picture>
     <div class="wrap greeting">
-      <div class="eyebrow"><b>${t.kicker}</b><span>${version}</span></div>
+      <a class="eyebrow hero-edition" href="#cranes"><b>${t.kicker}</b><span>${version}</span> <em>${t.teaser} ${icon('arrow')}</em></a>
       <h1>${t.headline}</h1>
       <p>${t.intro}</p>
       <div class="actions">
@@ -151,6 +151,33 @@ const html = (lang) => {
       <span>${t.guideHint}</span>
     </aside>
     <noscript><a href="${notes}">${t.transcript}</a></noscript>
+  </section>
+  <section id="cranes" class="wrap section pier">
+    <div class="station">
+      <div class="eyebrow"><b>06:00</b> ${t.dock.call}</div>
+      <h2>${t.dock.title}</h2>
+      <p>${t.dock.story}</p>
+      <div class="hoists" role="group" aria-label="${t.dock.group}">
+        ${t.dock.labels.map((label, i) => `<button type="button" data-crane="${i}" aria-pressed="${i === 1}" aria-controls="crane-result">${label}<b>${[0, 41, 74][i]} MW</b></button>`).join('')}
+      </div>
+      <div id="crane-result" aria-live="polite" aria-atomic="true">
+        ${t.dock.results
+          .map(
+            (outcome, i) => `<div data-crane-state="${i}" ${i === 1 ? '' : 'hidden'}>
+          <div class="berth"><span>${t.dock.measures[0]} <b>${[42.7, 75.5, 101.9][i]}%</b></span>
+            <span>${t.dock.measures[1]} <b>${[t.dock.missing, '09:11', '07:46*'][i]}</b></span></div>
+          <div class="ampacity" aria-hidden="true"><i></i></div><p>${outcome}</p>
+        </div>`
+          )
+          .join('')}
+      </div>
+    </div>
+    <figure>
+      <div class="sequence" data-group="quay">${picture('cranes', t.dock.alt, 1440, 900, true, 0, 'jpg')}</div>
+      <figcaption class="story-caption"><b>${version}</b><span>${t.dock.caption}</span></figcaption>
+      <p>${t.dock.control}</p>
+      <a class="next" href="${notes}#alpha2">${t.dock.more} ${icon('up')}</a>
+    </figure>
   </section>
   <section id="modes" class="realm">
     <div class="wrap section">
@@ -274,9 +301,9 @@ for (const lang of ['en', 'zh']) {
     'south',
   ])
     allowed.add(`media/${file}-${lang}.webp`)
-  for (const file of ['scene-link', 'scene-scheme']) allowed.add(`media/${file}-${lang}.jpg`)
+  for (const file of ['scene-link', 'scene-scheme', 'cranes']) allowed.add(`media/${file}-${lang}.jpg`)
   for (const file of ['dispatch', 'guide', 'trailer']) allowed.add(`media/${file}-${lang}.mp4`)
-  for (const file of ['launch', 'poster', 'preview']) allowed.add(`media/${file}-${lang}.jpg`)
+  for (const file of ['alpha2', 'launch', 'poster', 'preview']) allowed.add(`media/${file}-${lang}.jpg`)
   const doc = html(lang)
   writeFileSync(join(out, lang === 'zh' ? 'zh/index.html' : 'index.html'), doc)
 }

@@ -1,35 +1,83 @@
 **English** · [简体中文](DESKTOP.zh-CN.md) · [Project home](../README.md) · [Website](https://tidal-grid.vercel.app/) · [Play now](https://tidal-grid.vercel.app/play/?lang=en) · [Original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
-# Tidal Grid · 0.2 Alpha 1
+# Tidal Grid · 0.2 Alpha 2
 
-[![Tidal Grid · Keep the lights on.](../site/media/launch-en.jpg)](https://tidal-grid.vercel.app/)
+[![Tidal Grid · Keep the lights on.](../site/media/alpha2-en.jpg)](https://tidal-grid.vercel.app/)
 
 **South Port, 06:24.** Bridge substation trips. Seventy-two groups of customers lose power, including the emergency centre. The crew needs the fault isolated before repairs can start. Two backup circuits can bring everyone back, but one of them will run hot. What do you do first?
 
-[**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [South Port drill · 66 seconds](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [What is a minute worth? · 50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [Feedback](https://github.com/uukuguy/Tidal-Grid/issues)
+[**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [South Port drill · 66 seconds](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [What is a minute worth? · 50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Release](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2) · [Feedback](https://github.com/uukuguy/Tidal-Grid/issues)
 
 ## Take the desk in your browser
 
-[**Play the full 0.2 Alpha 1**](https://tidal-grid.vercel.app/play/?lang=en)　No account or installation needed. Let the map load on your first visit. A computer and mouse work best. Rotate phones to landscape. Press **2** on Home to practise at South Port without changing your active watch.
+[**Play the full 0.2 Alpha 2**](https://tidal-grid.vercel.app/play/?lang=en)　No account or installation needed. Let the map load on your first visit. A computer and mouse work best. Rotate phones to landscape. Press **2** on Home to practise at South Port without changing your active watch.
 
-**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-Replay-3b847b0.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
+**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-13de615.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
 
 - **Full HTML** includes the guided drill, Endless, regional campaigns and grid campaigns. It uses the same dispatch rules as the desktop game.
 - **Four drills** lets you retry each incident from its original state. Before changing devices, export each case in **Settings and saves** and import it in the other device’s gallery.
 - Each ZIP contains one HTML file. Use a normal browser window with local storage enabled. Keep the same browser profile, filename and path. Some browsers restrict saves for local files. Check save status before closing.
 
+<a id="alpha2"></a>
+
+## Alpha 2 · One more crane
+
+[![The 06:00 production panel in Yungang compares cranes and flags a trip risk on feeder 260](../site/media/cranes-en.jpg)](../site/media/cranes-en.jpg)
+
+**[Try it on the website](https://tidal-grid.vercel.app/#cranes)**. The Egret still needs 130.3 MWh of cargo handling. Start one crane or both? Choose **Grid campaigns → Three Days in Hanhai → Yungang → Beginner**. Press **W** then **R** to compare three settings at 06:00 on day one.
+
+| Setting | Crane demand | Feeder 260 on switching | Estimate with current wind and supply |
+| --- | ---: | ---: | --- |
+| Idle | 0 MW | 42.7% | The next watch inherits the backlog |
+| One crane | 41 MW | 75.5% | Finish at 09:11 |
+| Two cranes | 74 MW | 101.9% | Finish at 07:46 with uninterrupted power. Expect a trip in about 20 minutes if held |
+
+Select the risk to locate the line. Previewing leaves the grid unchanged. The buttons above issue orders. Schedule a pause in **5, 15 or 30 minutes** to check actual deliveries and line heat before changing settings. The reminder survives a restart. Other regions face different constraints, from hydrogen production to ice storage and continuous casting.
+
+### Four offline drills, eight extra goals
+
+Open **Goals** to follow the live readings. Hold the watch first, then try both extra goals. Missing an extra goal leaves the watch playable.
+
+| Scene | Check first | On your next run |
+| --- | --- | --- |
+| Blackout at the port | Remaining energy loss allowance | Keep critical users supplied with zero overload minutes |
+| Three stations down | Time left at low supply | Lose at most 5 MWh and prevent thermal trips |
+| A loss at 912 points | How much of the shift you can match on return | Meet the matched energy target and match at least 90% of energy moved |
+| One more star | Which relief group uses the hot feeder | Deliver at least as much relief and save ten overload minutes |
+
+**Two runs can match 20.17 MWh with very different results.** In the third drill, moving 21.27 MWh matched about 95%. Moving 29.46 MWh left the same match at about 68%. Check the return window before making the first cut.
+
+Click the countdown to pause and compare. Take over at the warning or the incident and compare the score and losses at the same time. Across dawn you see the watch just completed before adopting the new run. Each case autosaves separately, including after you move into Endless. Export your case before restarting the original drill.
+
+<a id="saves"></a>
+
+### Move your progress or share a decision
+
+Select the sliders icon for **Settings and saves**. In the **Preferences & saves** panel, select **Export full profile**. Open **Import save** on the other device, check the desk and clock, then select **Back up first** before confirming. All three full editions support transfers between the website, offline HTML and desktop. Keep the file yourself. There is no automatic cloud sync.
+
+[![Preview the local and incoming shift side by side before deciding to cancel, back up or import](images/handoff-02-en.jpg)](images/handoff-02-en.jpg)
+
+| Purpose | What changes |
+| --- | --- |
+| Move both watches, records and settings | **Export full profile** includes all three. Import replaces the destination profile. Scores do not stack |
+| Share a situation | **Export this watch** excludes the other slot, settings and personal results. On import your active watch moves into the other slot, replacing that slot’s contents. Local records and settings stay |
+| Recover a mistaken import | **Undo import** restores the previous profile even after reopening. Only one recovery copy is kept |
+| Move a drill or an original trial shift | Export individual cases and import them in the drill gallery. Use **Archive** for the original trial. Both use formats separate from the full game |
+
+Upgrading an Alpha 1 offline file? Back up the original HTML and browser data. Use the same browser profile, and give the new HTML the old file’s exact path and name. Check the watch, then export a full profile. Resolve any browser storage warnings before you close the page.
+
 ## Download the desktop game
 
-**0.2 Alpha 1 · Build `3b847b0`**　Single player · Offline · English and Simplified Chinese · Synthetic grid · Local saves. Pick one installer for your computer.
+**0.2 Alpha 2 · Build `13de615`**　Single player · Offline · English and Simplified Chinese · Synthetic grid · Local saves. Pick one installer for your computer.
 
 | Computer | Choose for | Direct download |
 | --- | --- | --- |
-| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Apple-Silicon.zip) |
-| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Intel.zip) |
-| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Windows-x64-Setup.exe) |
-| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Linux-amd64.deb) |
+| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip) |
+| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Intel.zip) |
+| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe) |
+| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb) |
 
-[Download SHA-256 checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-SHA256SUMS.txt) · [All release assets](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1)
+[Download SHA-256 checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-SHA256SUMS.txt) · [All release assets](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2)
 
 > **Before installing**　The Windows and Mac builds are unsigned. Mac builds are also unnotarized. Your system may block installation. Keep system protections enabled. If blocked, try the browser trial and report your system version and package name. The Linux game has been played on desktop. Mac and Windows packages passed architecture and payload checks. Native testing on those systems is still pending.
 
@@ -44,13 +92,13 @@
 Open a terminal in the download folder. Run the command that matches your file. Compare all 64 hexadecimal characters with the entry for the same filename in the checksum list. This detects a damaged or incorrect file. A publisher signature is a separate check.
 
 ```bash
-shasum -a 256 TidalGridStudio-0.2-Alpha1-3b847b0-Apple-Silicon.zip
-shasum -a 256 TidalGridStudio-0.2-Alpha1-3b847b0-Intel.zip
-sha256sum TidalGridStudio-0.2-Alpha1-3b847b0-Linux-amd64.deb
+shasum -a 256 TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip
+shasum -a 256 TidalGridStudio-0.2-Alpha2-13de615-Intel.zip
+sha256sum TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb
 ```
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha1-3b847b0-Windows-x64-Setup.exe
+Get-FileHash -Algorithm SHA256 -Path .\TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe
 ```
 
 </details>
@@ -106,7 +154,7 @@ These runs used the same Yungang Beginner opening, #381. Both rewards require th
 
 ## Save and resume
 
-Check **Settings and saves** before leaving. The full game reopens your saved watch paused. The website, desktop app, offline files and [original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) save separately. Keep your original browser profile and site data. Both website languages share one save.
+Check **Settings and saves** before leaving. The full game reopens your saved watch paused. The website, desktop app, offline files and [original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) save separately. Keep your original browser profile and site data. Both website languages share one save. To switch devices, [transfer a save](#saves).
 
 Before upgrading, close the game and back up the entire `Shifts` folder. Keep the current save and its previous copy. Older versions may not understand newer records.
 
@@ -116,7 +164,7 @@ Before upgrading, close the game and back up the entire `Shifts` folder. Keep th
 | Windows | `%APPDATA%\Tidal Grid Studio\Shifts` |
 | Linux | `~/.config/Tidal Grid Studio/Shifts` or `$XDG_CONFIG_HOME/Tidal Grid Studio/Shifts` |
 
-Browse [public issues](https://github.com/uukuguy/Tidal-Grid/issues) without an account. To report a problem, sign in to GitHub and choose **New issue → Tidal Grid 0.2 Alpha 1**. Include the build, OS, browser or package, desk, difficulty and simulation time. Keep saves, personal data and real operational data private. This game uses a synthetic grid and is unsuitable for real dispatch operations.
+Browse [public issues](https://github.com/uukuguy/Tidal-Grid/issues) without an account. To report a problem, sign in to GitHub and choose **New issue → Tidal Grid 0.2 Alpha 2**. Include the build, OS, browser or package, desk, difficulty and simulation time. Keep saves, personal data and real operational data private. This game uses a synthetic grid and is unsuitable for real dispatch operations.
 
 <a id="media"></a>
 ## Launch media
@@ -125,8 +173,10 @@ Browse [public issues](https://github.com/uukuguy/Tidal-Grid/issues) without an 
 
 The trailer uses this desktop build and an original score. Both instructional clips use on-screen captions and have no audio.
 
-[**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [Landscape poster](../site/media/launch-en.jpg) · [Vertical poster](../site/media/poster-en.jpg) · [South Port drill · 66 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Yungang gameplay · 50 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [中文素材](DESKTOP.zh-CN.md#media)
+[Alpha 2 landscape artwork](../site/media/alpha2-en.jpg) · [Production panel capture](../site/media/cranes-en.jpg)
 
-> **Keep the lights on.** At 06:24, Bridge substation trips. You bring a whole neighbourhood back to life, only to see one circuit hit 111.2%. What happens if you act one minute earlier? Play Tidal Grid 0.2 Alpha 1 online or offline. Take your first watch, then play *Three Days in Hanhai* from another desk.
+**Alpha 1 launch archive**　[**32-second launch trailer**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [Landscape poster](../site/media/launch-en.jpg) · [Vertical poster](../site/media/poster-en.jpg) · [South Port drill · 66 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Yungang gameplay · 50 s](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [中文素材](DESKTOP.zh-CN.md#media)
+
+> **Keep the lights on.** At 06:24, Bridge substation trips. You bring a whole neighbourhood back to life, only to see one circuit hit 111.2%. What happens if you act one minute earlier? Play Tidal Grid 0.2 Alpha 2 online or offline. Take your first watch, then play *Three Days in Hanhai* from another desk.
 
 [Download and share](https://tidal-grid.vercel.app/#download) · [Play now](https://tidal-grid.vercel.app/play/?lang=en) · [Resume the original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en) · [Back to the project](../README.md)

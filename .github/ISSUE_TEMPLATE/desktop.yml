@@ -1,6 +1,6 @@
-name: 'Tidal Grid 0.2 Alpha 1 · 潮境'
+name: 'Tidal Grid 0.2 Alpha 2 · 潮境'
 description: 'Report a download problem or share game feedback / 反馈下载、安装或游戏问题'
-title: '[Tidal Grid 0.2 Alpha 1] '
+title: '[Tidal Grid 0.2 Alpha 2] '
 body:
   - type: markdown
     attributes:
@@ -36,7 +36,7 @@ body:
     id: version
     attributes:
       label: 'System, browser and game build / 系统、浏览器与游戏构建号'
-      placeholder: '0.2 Alpha 1 · 3b847b0'
+      placeholder: '0.2 Alpha 2 · 13de615'
   - type: dropdown
     id: area
     attributes:

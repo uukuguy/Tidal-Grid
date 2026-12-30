@@ -2,12 +2,12 @@
 import { readFileSync } from 'node:fs'
 export const repository = 'https://github.com/uukuguy/Tidal-Grid'
 export const trial = 'https://grid-dispatch-simulation-cockpit.vercel.app/'
-export const version = '0.2 Alpha 1'
-export const build = '3b847b0'
-export const tag = 'studio-v0.2.0-alpha.1'
+export const version = '0.2 Alpha 2'
+export const build = '13de615'
+export const tag = 'studio-v0.2.0-alpha.2'
 export const release = repository + '/releases/tag/' + tag
 export const asset = repository + '/releases/download/' + tag + '/'
-export const checksum = asset + 'TidalGridStudio-0.2-Alpha1-' + build + '-SHA256SUMS.txt'
+export const checksum = asset + 'TidalGridStudio-0.2-Alpha2-' + build + '-SHA256SUMS.txt'
 export const targets = [
   { id: 'silicon', file: 'Apple-Silicon.zip', platform: 'macOS', chip: 'Apple Silicon', format: 'ZIP' },
   { id: 'intel', file: 'Intel.zip', platform: 'macOS', chip: 'Intel', format: 'ZIP' },
@@ -16,7 +16,7 @@ export const targets = [
 ]
 const manifest = JSON.parse(readFileSync(new URL('./assets.json', import.meta.url), 'utf8'))
 export const downloads = targets.map((t) => {
-  const name = 'TidalGridStudio-0.2-Alpha1-' + build + '-' + t.file
+  const name = 'TidalGridStudio-0.2-Alpha2-' + build + '-' + t.file
   const data = manifest[name]
   if (!data || !Number.isSafeInteger(data.size) || data.size < 1 || !/^[0-9a-f]{64}$/.test(data.sha256)) {
     throw new Error('Invalid or missing release metadata for ' + name)
@@ -25,11 +25,11 @@ export const downloads = targets.map((t) => {
 })
 if (Object.keys(manifest).length !== downloads.length) throw new Error('Review the public download list')
 
-export const webChecksum = asset + 'TidalGridStudio-0.2-Alpha1-' + build + '-Web-SHA256SUMS.txt'
+export const webChecksum = asset + 'TidalGridStudio-0.2-Alpha2-' + build + '-Web-SHA256SUMS.txt'
 const webFiles = JSON.parse(readFileSync(new URL('./web-files.json', import.meta.url), 'utf8'))
 export const offline = ['portable', 'replay'].map((id) => {
   const name =
-    'TidalGridStudio-0.2-Alpha1-' + (id === 'portable' ? build + '-Portable' : 'Replay-' + build) + '.zip'
+    'TidalGridStudio-0.2-Alpha2-' + (id === 'portable' ? build + '-Portable' : 'Replay-' + build) + '.zip'
   const item = webFiles[name]
   if (
     !item ||

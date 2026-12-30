@@ -1,18 +1,18 @@
 {
-  "TidalGridStudio-0.2-Alpha1-3b847b0-Apple-Silicon.zip": {
-    "size": 158576929,
-    "sha256": "18383fbe5dce30184f1a86468a59584f2cd6a706d0a98121469b0873dbc8a38f"
+  "TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip": {
+    "size": 158587215,
+    "sha256": "7e4198766a564633402bb3be7f8ebab5511aeeb9f206c5c56144a5819959ebbc"
   },
-  "TidalGridStudio-0.2-Alpha1-3b847b0-Intel.zip": {
-    "size": 162830880,
-    "sha256": "423471e842f52871794e18be62c0f58e41ddda92b029feef71721cb828170263"
+  "TidalGridStudio-0.2-Alpha2-13de615-Intel.zip": {
+    "size": 162841166,
+    "sha256": "db207c00288b443950f2da2b8eb3cbbe4a65f06d9d0b1110c43cce0069e1c26e"
   },
-  "TidalGridStudio-0.2-Alpha1-3b847b0-Linux-amd64.deb": {
-    "size": 134036748,
-    "sha256": "d12a3d10b224b8f32af16b7e354bd731be58721d1488fd96933fcc212d54d4d5"
+  "TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb": {
+    "size": 134039868,
+    "sha256": "4cabc8b060d7559ebd2daec5ae0c2999b4888f97415bd286504b45eafe391026"
   },
-  "TidalGridStudio-0.2-Alpha1-3b847b0-Windows-x64-Setup.exe": {
-    "size": 150965836,
-    "sha256": "1b77ce5431e8138929703ca90bcf16e7a62d44319f9bdc102251393e50cb0061"
+  "TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe": {
+    "size": 150995453,
+    "sha256": "8cebda4d91d84c23b993e4f8a64c16454f215d15cbb9f2d339773b0b49e11583"
   }
 }

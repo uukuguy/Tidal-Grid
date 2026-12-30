@@ -1860,3 +1860,185 @@ dialog::backdrop {
     display: none;
   }
 }
+
+/* Three measured settings at 06:00 in Yungang. Track ends at 110%. */
+.greeting .hero-edition {
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.hero-edition em {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold);
+  font-size: 0.93em;
+  font-style: normal;
+  letter-spacing: 0.025em;
+  text-transform: none;
+}
+.hero-edition:hover em {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.pier {
+  display: grid;
+  grid-template-columns: minmax(350px, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(28px, 5.4vw, 94px);
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.pier .station {
+  align-self: start;
+}
+.hoists {
+  margin: 26px 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.hoists button {
+  padding: 11px 3px;
+  text-align: center;
+  color: var(--secondary);
+  background: #102839;
+  font-size: 15px;
+  min-height: 56px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  line-height: 1.35;
+}
+.hoists b {
+  display: block;
+  font-size: 16px;
+}
+.hoists [aria-pressed='true'] {
+  background: #0c373f;
+  color: var(--mint);
+  border-color: currentColor;
+}
+.hoists button:hover {
+  color: var(--text);
+  border-color: var(--mint);
+}
+#crane-result {
+  display: grid;
+}
+#crane-result > div {
+  grid-area: 1 / 1;
+}
+#crane-result [hidden] {
+  display: block;
+  visibility: hidden;
+}
+.berth {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--secondary);
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+.berth b {
+  color: var(--text);
+  font:
+    700 26px BarlowCondensed,
+    sans-serif;
+  margin-left: 6px;
+}
+.berth b:lang(zh-CN) {
+  font-family: BarlowCondensed, system-ui, sans-serif;
+}
+.ampacity {
+  position: relative;
+  margin: 14px 0 19px;
+  height: 6px;
+  background: #193344;
+}
+.ampacity::after {
+  content: '';
+  position: absolute;
+  inset: -5px auto -5px 90.9091%;
+  width: 2px;
+  background: var(--gold);
+}
+.ampacity i {
+  display: block;
+  width: calc(42.7 / 110 * 100%);
+  height: 100%;
+  background: var(--mint);
+}
+[data-crane-state='1'] i {
+  width: calc(75.5 / 110 * 100%);
+}
+[data-crane-state='2'] i {
+  width: calc(101.9 / 110 * 100%);
+  background: #ff927d;
+}
+[data-crane-state='2'] b {
+  color: #ffa08f;
+}
+.pier figure p {
+  color: var(--secondary);
+  margin-top: 16px;
+  font-size: 16px;
+}
+.pier .next {
+  width: fit-content;
+  gap: 6px;
+}
+.pier .story-caption span {
+  text-align: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #crane-result > div:not([hidden]) i {
+    animation: read-load 0.34s ease-out;
+    transform-origin: left;
+  }
+  @keyframes read-load {
+    from {
+      transform: scaleX(0.7);
+      opacity: 0.45;
+    }
+  }
+}
+@media (max-width: 880px) {
+  .pier {
+    display: block;
+  }
+  .pier .station p {
+    max-width: none;
+  }
+  .pier figure {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 525px) {
+  .hero-edition em {
+    flex-basis: 100%;
+  }
+  .berth {
+    font-size: 14px;
+  }
+  .berth b {
+    font-size: 22px;
+    margin-left: 3px;
+  }
+  .hoists button {
+    font-size: 14px;
+  }
+  .pier .story-caption {
+    flex-wrap: wrap;
+    gap: 5px 15px;
+  }
+  .pier .story-caption span {
+    text-align: left;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero-edition em {
+    flex-basis: auto;
+  }
+}

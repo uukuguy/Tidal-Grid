@@ -1,25 +1,25 @@
 <p align="center"><strong>English</strong>　·　<a href="README.zh-CN.md">简体中文</a></p>
 
-[![Tidal Grid 0.2 Alpha 1 · Keep the lights on. Desktop preview available now.](site/media/launch-en.jpg)](https://tidal-grid.vercel.app/)
+[![Tidal Grid 0.2 Alpha 2 · Keep the lights on. Desktop preview available now.](site/media/alpha2-en.jpg)](https://tidal-grid.vercel.app/)
 
 # Tidal Grid · 潮境
 
-[**Play the full 0.2 Alpha 1**](https://tidal-grid.vercel.app/play/?lang=en)　·　[Desktop installers](https://tidal-grid.vercel.app/#download)　·　[Offline HTML and drills](https://tidal-grid.vercel.app/#offline)　·　[Resume the original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
+[**Play the full 0.2 Alpha 2**](https://tidal-grid.vercel.app/play/?lang=en)　·　[Desktop installers](https://tidal-grid.vercel.app/#download)　·　[Offline HTML and drills](https://tidal-grid.vercel.app/#offline)　·　[Resume the original trial](https://grid-dispatch-simulation-cockpit.vercel.app/?lang=en)
 
 [Website](https://tidal-grid.vercel.app/) · [How to play and install](docs/DESKTOP.md) · [32-second launch trailer](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/trailer-en.mp4) · [50 seconds of play](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/dispatch-en.mp4) · [Posters and clips](docs/DESKTOP.md#media)
 
-South Port, 06:24. Bridge substation trips. You restore power to 72 groups of customers, only to see one circuit hit **111.2%**. Repairs will take time. Do you defer some demand or try a different supply route?
+**Start the second crane?** The Egret is waiting. Two cranes could finish 85 minutes sooner, but the feeder may trip in 20. [Try the controls](https://tidal-grid.vercel.app/#cranes) · [What’s new](docs/DESKTOP.md#alpha2)
 
-**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-Replay-3b847b0.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
+**Play offline**　[Full HTML · ZIP · 36.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Portable.zip) · [Four drills · ZIP · 37.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-13de615.zip) · [Checksums for both ZIPs](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Web-SHA256SUMS.txt). Extract a ZIP and open its HTML file in a desktop browser. Each drill saves separately and keeps saving in Endless.
 
 | Computer | Choose for | Direct download |
 | --- | --- | --- |
-| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Apple-Silicon.zip) |
-| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Intel.zip) |
-| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Windows-x64-Setup.exe) |
-| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Linux-amd64.deb) |
+| **macOS · Apple Silicon** | M-series chips | [ZIP · 151.2 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Apple-Silicon.zip) |
+| **macOS · Intel** | Intel processors | [ZIP · 155.3 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Intel.zip) |
+| **Windows · x64** | 64-bit installer | [EXE · 144.0 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Windows-x64-Setup.exe) |
+| **Linux · amd64** | Debian / Ubuntu | [DEB · 127.8 MiB](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Linux-amd64.deb) |
 
-[All downloads](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.1) · [Desktop checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-SHA256SUMS.txt) · [Public issues](https://github.com/uukuguy/Tidal-Grid/issues)　Play offline on a synthetic grid. The Windows and Mac previews are unsigned, and the Mac builds are unnotarized. If your system blocks a build, keep security protections enabled and [play the full game online](https://tidal-grid.vercel.app/play/?lang=en).
+[All downloads](https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2) · [Desktop checksums](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-SHA256SUMS.txt) · [Public issues](https://github.com/uukuguy/Tidal-Grid/issues)　Play offline on a synthetic grid. The Windows and Mac previews are unsigned, and the Mac builds are unnotarized. If your system blocks a build, keep security protections enabled and [play the full game online](https://tidal-grid.vercel.app/play/?lang=en).
 
 **First watch? Press 2 at Home.** The South Port drill starts paused. Follow the map through isolation, transfer, overload relief and restoration. Press **1** to go Endless in any of 41 areas, **3** for a regional campaign or **4** to play *Three Days in Hanhai* from eight regional desks or System Dispatch.
 
@@ -27,7 +27,7 @@ South Port, 06:24. Bridge substation trips. You restore power to 72 groups of cu
 
 [**South Port · 66-second drill**](https://github.com/uukuguy/Tidal-Grid/raw/refs/heads/main/site/media/guide-en.mp4) · [Same circuit, different timing. Why +5 or +2?](docs/DESKTOP.md) · [中文桌面版指南](docs/DESKTOP.zh-CN.md)
 
-The web game, desktop app, offline files and original trial have separate saves. Reopen the same address or file in the same browser to continue. This repository hosts the trial source, website, downloads and launch materials. Studio development sources remain private.
+**[Take your save with you](docs/DESKTOP.md#saves)**　Move a full profile or a single watch between the website, full HTML and desktop using JSON in **Settings and saves**. The drills use individual backups. Move the original trial through **Archive**. Autosaves stay local. This repository hosts the trial source, website, downloads and release materials. Studio development sources remain private.
 
 ---
 

@@ -16,7 +16,7 @@
   // A player switching languages from Downloads should stay at Downloads.
   const keepSection = () => {
     const target = new URL(language.href)
-    target.hash = /^#(watch|download|modes|offline|top)$/.test(location.hash) ? location.hash : ''
+    target.hash = /^#(watch|cranes|download|modes|offline|top)$/.test(location.hash) ? location.hash : ''
     language.href = target.href
   }
   keepSection()
@@ -57,6 +57,13 @@
       })
     })
   }
+  const cranes = all('[data-crane]')
+  bindGroup(cranes, (index) => {
+    cranes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
+    all('[data-crane-state]').forEach((result, i) => {
+      result.hidden = i !== index
+    })
+  })
   bindGroup(steps, changeStep)
   bindGroup(modes, (i) => choose(modes, i, 'modes'))
   one('[data-next]').addEventListener('click', () => {

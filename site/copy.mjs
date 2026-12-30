@@ -7,7 +7,7 @@ export const copy = {
     otherLang: 'en',
     title: '潮境 Tidal Grid · 实时电网调度策略游戏',
     summary:
-      '山河之间，八个区域共用一张电网。从南港停电到跨区风暴，坐上调度席，守住万家灯火。直接玩 0.2 Alpha 1 完整版，或下载桌面版、离线单页和四场练习。',
+      '山河之间，八个区域共用一张电网。从南港停电到跨区风暴，坐上调度席，守住万家灯火。直接玩 0.2 Alpha 2 完整版，或下载桌面版、离线单页和四场练习。',
     top: '回首页',
     skip: '跳到下载',
     nav: '主导航',
@@ -16,6 +16,26 @@ export const copy = {
     download: '下载',
     trial: '原试玩版',
     kicker: '完整先行版',
+    teaser: '试开第二台岸桥',
+    dock: {
+      call: '云港 · 白鹭号',
+      title: '第二台岸桥，开吗？',
+      story: '白鹭号等着装船。两台同时开，理论上能省 85 分钟。先看给港区送电的 260 号线能撑多久。',
+      group: '选择岸桥用电档位',
+      labels: ['停吊', '单机', '双机'],
+      measures: ['#260 负载率', '预计完工'],
+      missing: '未完',
+      results: [
+        '先把容量让给城区。码头没有开工，欠下的货会留到下一班。',
+        '单机预计能按量交付。给自己留一次复查，风力和供电比例都会变。',
+        '照此约 20 分钟就会跳闸。07:46 的前提是不断电。先替港区卸掉一部分线路负担，还是只开一台？',
+      ],
+      caption: '实机试算 · 除档位外，工况相同',
+      alt: '云港 06:00，生产保供面板比较停吊、单机和双机，双机预警指向 260 号线',
+      control:
+        '进入《瀚海的三天》云港席，依次按 W、R。对比三档，设定 5、15 或 30 分钟后停表复查。只有你能下令换档。',
+      more: '查看本版玩法和存档迁移',
+    },
     headline: '万家灯火，<br>在你手中<span>。</span>',
     intro: '八个区域，一张昼夜不停的电网。从一条街的停电到一场跨区风暴，坐上调度席，守住整片瀚海。',
     cta: '立即开玩',
@@ -34,7 +54,7 @@ export const copy = {
     webSums: '单页版校验清单',
     webHashes: '查看两个 ZIP 的 SHA-256',
     saveNote:
-      '在线完整版、桌面版、离线文件与原试玩版分别存档。离线续玩请用同一浏览器打开原路径的文件。四场练习可逐场导出备份。',
+      '在线、离线和桌面完整版可互传进度。在「设置与存档」导出完整档案，再到另一端导入。四场练习逐场备份。原试玩版独立存档。',
     altTrial: '继续原试玩版',
     field: ['新桥站跳闸', '急救中心复电', '联络线 111.2%'],
     cuts: ['街区夜景', '备用转供', '单线图 · 110 kV'],
@@ -141,7 +161,7 @@ export const copy = {
     otherLang: 'zh-CN',
     title: 'Tidal Grid · Real-time grid dispatch strategy',
     summary:
-      'Run a living grid across eight regions. Restore power to a neighbourhood or coordinate the response to a storm. Play the full Alpha 1 in your browser or download the desktop game, offline HTML or four drills.',
+      'Run a living grid across eight regions. Restore power to a neighbourhood or coordinate the response to a storm. Play the full Alpha 2 in your browser or download the desktop game, offline HTML or four drills.',
     top: 'Back to top',
     skip: 'Skip to downloads',
     nav: 'Main navigation',
@@ -150,6 +170,27 @@ export const copy = {
     download: 'Download',
     trial: 'Original trial',
     kicker: 'Full preview',
+    teaser: 'Try the second crane',
+    dock: {
+      call: 'Yungang · Egret',
+      title: 'Start the second crane?',
+      story:
+        'The Egret is waiting to load. A second crane could save 85 minutes. How long will the port feeder hold?',
+      group: 'Choose crane demand',
+      labels: ['Idle', 'One crane', 'Two cranes'],
+      measures: ['#260 load', 'Est. finish'],
+      missing: 'Short',
+      results: [
+        'The city keeps the headroom. The cargo stays on the dock, and the next watch inherits the backlog.',
+        'One crane can finish this batch. Set a reminder to check again as wind and supply change.',
+        'Expect a trip in about 20 minutes. The 07:46 finish assumes continuous power. Relieve the feeder first or stick with one crane?',
+      ],
+      caption: 'In-game estimates · Same starting conditions',
+      alt: 'Yungang at 06:00. Production compares three settings and flags a trip risk on feeder 260.',
+      control:
+        'Take the Yungang desk in Three Days in Hanhai. Press W then R to compare settings and schedule a stop in 5, 15 or 30 minutes. Only you can switch the cranes.',
+      more: 'New features and moving your saves',
+    },
     headline: 'Keep the<br>lights on<span>.</span>',
     intro:
       'Eight regions share a single grid. Take the dispatch desk, bring a street back to life and steer an entire coastline through a storm.',
@@ -170,7 +211,7 @@ export const copy = {
     webSums: 'Offline checksums',
     webHashes: 'Show both ZIP checksums',
     saveNote:
-      'The full web game, desktop app, local files and original trial keep separate saves. Reopen the same file in the same browser. The four drills each support backup export.',
+      'Move a full game between web, desktop and offline HTML. Export a full profile in Settings and saves, then import on the other device. Back up each drill separately. The original trial has its own saves.',
     altTrial: 'Continue the original trial',
     field: ['Bridge station trips', 'Emergency centre online', 'Tie at 111.2%'],
     cuts: ['Neighbourhood', 'Backup supply', 'One-line · 110 kV'],

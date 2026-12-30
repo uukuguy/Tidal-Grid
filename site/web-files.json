@@ -1,16 +1,16 @@
 {
-  "TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip": {
-    "size": 37769865,
-    "sha256": "7343a8a5443cbcdf752bd4d9f4b09e5baae319ad92acd919287023b8b35f2eef",
-    "html": "TidalGridStudio-0.2-Alpha1-3b847b0.html",
-    "htmlBytes": 50926717,
-    "htmlSha256": "c8af7db93c8f748d690cea2d95f5454a917e8afb1323ce6d9b8cd739d47efe20"
+  "TidalGridStudio-0.2-Alpha2-13de615-Portable.zip": {
+    "size": 37781332,
+    "sha256": "5f18750f65db56c5dcae67738a16d0c0c075a9bb4e15177e1dbd58a32f93d0b0",
+    "html": "TidalGridStudio.html",
+    "htmlBytes": 50955629,
+    "htmlSha256": "a4f1566bd75f977f5a3331d12757538444c03c0b79d8a90366629ef989a554cd"
   },
-  "TidalGridStudio-0.2-Alpha1-Replay-3b847b0.zip": {
-    "size": 39600260,
-    "sha256": "665ed455774610377b91664db6240baef9d05539833c2b7ce26fc5a295024f1a",
+  "TidalGridStudio-0.2-Alpha2-Replay-13de615.zip": {
+    "size": 39614943,
+    "sha256": "5fe4405d753e974171b53ba9b8ea827b2b5ef9092ea70c91c75ba1224ee754be",
     "html": "TidalGridStudio-Casebook.html",
-    "htmlBytes": 53600353,
-    "htmlSha256": "ba08128eccf35336cf7a8f4fe6dddd12a77f3b791264dd3c18c72c6e2debcadb"
+    "htmlBytes": 53640526,
+    "htmlSha256": "5abd2d42fc0792ecada7804985b0efa86403799cdda91de45b8e872f38fd89bd"
   }
 }

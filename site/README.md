@@ -1,4 +1,4 @@
-# Tidal Grid · 0.2 Alpha 1
+# Tidal Grid · 0.2 Alpha 2
 
 [Play in English](https://tidal-grid.vercel.app/play/?lang=en) · [中文开玩](https://tidal-grid.vercel.app/play/?lang=zh) · [Desktop installers](https://tidal-grid.vercel.app/#download) · [Full HTML and four drills](https://tidal-grid.vercel.app/#offline) · [中文下载](https://tidal-grid.vercel.app/zh/#offline)
 
@@ -13,14 +13,15 @@ node site/build.mjs
 node site/check.mjs
 ```
 
-During the build, Node downloads the full [Portable ZIP](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.1/TidalGridStudio-0.2-Alpha1-3b847b0-Portable.zip) from the public prerelease. For an offline build, set `TIDAL_PORTABLE` to the downloaded ZIP path. The builder checks the size and SHA-256 digest of the ZIP and the enclosed HTML before extracting the compiled client, styles, fonts and original WebP images. It retains the third-party notices. The game loads assets from its own origin and needs no release API at runtime.
+During the build, Node downloads the full [Portable ZIP](https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-13de615-Portable.zip) from the public prerelease. For an offline build, set `TIDAL_PORTABLE` to the downloaded ZIP path. The builder checks the size and SHA-256 digest of the ZIP and the enclosed HTML before extracting the compiled client, styles, fonts and original WebP images. It retains the third-party notices. The game loads assets from its own origin and needs no release API at runtime.
 
 If your network requires `HTTPS_PROXY`, use `node --use-env-proxy site/build.mjs` on Node versions that list that flag in `node --help`. You can also use `TIDAL_PORTABLE` on an offline machine. Keep any proxy credentials out of the checkout.
 
 Serve `site/dist` as a static root. The English and Chinese launch pages live at `/` and `/zh/`. The three South Port scenes show the outage, the first transfer and the overloaded tie. Select a frame to inspect the uncropped capture. The 32-second trailer has an original score. Both gameplay guides are silent. Videos load on request. The Barlow fonts use the [SIL Open Font License](fonts/OFL.txt).
 
 - `/play/?lang=en` and `/play/?lang=zh` open the same game and browser profile. The loader scales one same-origin desk on resize. See `vercel.json` for framing and cache headers.
-- `#download` and `#offline` contain ordinary links to the public release. Downloads work with JavaScript disabled. The desktop app, original trial, website and local HTML files have separate storage.
+- `#cranes` compares three measured settings at the start of the Yungang campaign. The estimates assume continuous service. Changing the example never issues an order, writes a save or loads the game.
+- `#download` and `#offline` contain ordinary links to the public release. Downloads work with JavaScript disabled. Autosaves stay local. Use [Settings and saves](../docs/DESKTOP.md#saves) to move a profile or one watch between full editions. The drills and original trial retain their own backup formats.
 - The browser game works best with a mouse and a wide screen. Use the offline HTML to play without a connection. Local file storage depends on the browser and the file path.
 
 ## Production checks · 2026-12-29

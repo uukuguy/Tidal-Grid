@@ -84,6 +84,17 @@ for (const lang of ['en', 'zh']) {
     return sha256(readFileSync(join(dist, 'media', name)))
   })
   assert.equal(new Set(captures).size, 3)
+  assert.ok(page.includes('id="cranes"') && page.includes('href="#cranes"'))
+  assert.ok(page.includes('/media/alpha2-' + lang + '.jpg'))
+  assert.ok(page.includes('/media/cranes-' + lang + '.jpg'))
+  assert.equal((page.match(/data-crane="/g) || []).length, 3)
+  assert.equal((page.match(/data-crane-state="/g) || []).length, 3)
+  for (const reading of ['42.7%', '75.5%', '101.9%', '09:11', '07:46*'])
+    assert.ok(page.includes(reading), reading)
+  const manual = read(guide)
+  for (const id of ['alpha2', 'saves']) assert.ok(manual.includes('id="' + id + '"'))
+  assert.ok(manual.includes('handoff-02-' + lang + '.jpg'))
+  assert.ok(manual.includes('cranes-' + lang + '.jpg'))
   const docs = [read(guide), read(readme)]
   for (const text of [page, ...docs]) {
     checkLinks(text)

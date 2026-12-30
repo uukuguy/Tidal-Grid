@@ -14,3 +14,6 @@ body .mode-list button .story {
 body .screen img[data-src] {
   display: none;
 }
+body .hoists {
+  display: none;
+}
