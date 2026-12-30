@@ -29,6 +29,8 @@ const icons = {
   start: Compass,
   time: AlarmClock,
   stars: Trophy,
+  relay: Waves,
+  impact: Split,
   alarms: Activity,
   field: Radar,
   balance: Gauge,

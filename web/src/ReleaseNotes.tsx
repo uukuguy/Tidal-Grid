@@ -209,6 +209,13 @@ export function ReleaseNotes({
         {offline && <ReleaseNotesLink />}
       </div>
       <dl>
+        <dt>v0.1.1-beta.3 · {tr('首班名牌', 'First-watch portraits')}</dt>
+        <dd>
+          {tr(
+            '首次从六名调度员中随机选一位并保存。更新说明直接打开当前语言版本。',
+            'Your first watch saves one of six dispatchers at random. Release notes open directly in your language.'
+          )}
+        </dd>
         <dt>v0.1.0-beta.3 · {tr('林岑接班', 'Lin Cen takes the watch')}</dt>
         <dd>
           {tr(

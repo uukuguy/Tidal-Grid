@@ -1,16 +1,20 @@
 {
   "title": [
-    "公测 03 · 首班名牌",
-    "Public Beta 03 · First-watch portraits"
+    "公测 04 · 追峰接力",
+    "Public Beta 04 · Peak relay"
   ],
   "changes": [
     [
-      "首次接班时随机选中六位调度员中的一位，自动保存在本机。已有头像、昵称和普通图标选择均保留。",
-      "Your first watch starts with one of six dispatchers chosen at random and saved on this device. Existing portraits, nicknames and plain icons stay as chosen."
+      "八区晚峰共训可加练两段增发。先冲高或后冲高，每段都要连续稳住。两段达成并三星交班可获章，常规三星标准不变。",
+      "Try early or late crests on all eight evening peaks. Hold both output bands and hand over with three stars for a medal. Standard star rules stay the same."
     ],
     [
-      "「完整更新说明」会直接打开当前界面语言对应的文档。中英文试玩指南也已同步。",
-      "Full release notes now open directly in your interface language. The English and Chinese player guides link to the matching notes too."
+      "点「本令回看」比较同一时段少下这一令会怎样。令前重试保留原局，改一次操作就能对照两局的失供、过载和备用。",
+      "Open Order impact to see what changed over the same elapsed time. Retry before the order and compare outages, overloads and reserves without losing the original."
+    ],
+    [
+      "顶部直接显示净受入或净送出，点读数核对已供负荷与网损。旧班次、头像、草案和三星记录继续保留。",
+      "Tap the new net import or export reading to verify served load and losses. Existing shifts, portraits, plans and stars carry over."
     ]
   ]
 }

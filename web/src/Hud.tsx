@@ -1,6 +1,7 @@
 import { LanguageSwitch, Repository } from './i18n/Links'
 import { locale } from './i18n/locale'
 import { tr } from './coach'
+import { balanceSheet } from './balanceSheet'
 import { badgeName, onCall, Portrait } from './Dispatchers'
 import type { Badge } from './dispatcher'
 import { provinceMeasurements } from './province'
@@ -195,6 +196,16 @@ export function Stats({ o, open, province }: { o: Live; open: (p: Panel) => void
   const local = province === undefined ? null : provinceMeasurements(o, province)
   const flow = local?.transfer
   const scope = local?.region.name
+  // The reference bus is a signed net interchange. Don't imply a deficit
+  // by comparing local units with total demand in isolation.
+  const { exchange, direction, magnitude } = balanceSheet(m)
+  const incoming = direction > 0
+  const net = !direction
+    ? tr('外部交换', 'Exchange')
+    : incoming
+      ? tr('净受入', 'Net import')
+      : tr('净送出', 'Net export')
+  const caution = exchange != null && (exchange < o.boundary.min || exchange > o.boundary.max)
   const stats = local
     ? [
         [Zap, scope + '负荷', local.demand, 'cyan', 'MW'],
@@ -217,7 +228,8 @@ export function Stats({ o, open, province }: { o: Live; open: (p: Panel) => void
       ]
     : [
         [Zap, '系统负荷', m.demand, 'cyan', 'MW'],
-        [Activity, '发电出力', m.generation, 'mint', 'MW'],
+        [Activity, tr('本地发电', 'Local gen.'), m.generation, 'mint', 'MW'],
+        [Radio, net, magnitude, caution ? 'amber' : 'cyan', 'MW'],
         [CircleGauge, '上调备用', m.reserve, m.reserveLow ? 'amber' : 'violet', 'MW'],
         [
           PowerOff,
@@ -229,19 +241,47 @@ export function Stats({ o, open, province }: { o: Live; open: (p: Panel) => void
         [ChartNoAxesCombined, '最高负载率', m.peak, toneFor(m.peak), '%'],
       ]
   return (
-    <div className="stats" aria-label={scope ? scope + '电网量测' : '系统量测'}>
-      {stats.map(([I, label, value, tone, unit]) => {
+    <div
+      className={'stats' + (local ? '' : ' exchangeHud')}
+      aria-label={scope ? scope + '电网量测' : '系统量测'}
+    >
+      {stats.map(([I, label, value, tone, unit], index) => {
+        const interchange = !local && index === 2
+        const compact =
+          !local &&
+          [
+            tr('需求', 'Demand'),
+            tr('发电', 'Gen.'),
+            !direction ? tr('交换', 'Net') : incoming ? tr('受入', 'Import') : tr('送出', 'Export'),
+            tr('备用', 'Reserve'),
+            m.unknown || !m.valid ? tr('待核', 'Check') : tr('失供', 'Unserved'),
+            tr('最高', 'Peak'),
+          ][index]
         const Icon = I as typeof Activity
         return (
           <button
-            key={String(label)}
-            title={local ? '查看' + scope + '电网量测与相邻通道' : '查看全网趋势'}
-            onClick={() => open(local ? 'territory' : 'chart')}
-            className={'stat ' + tone}
+            key={index}
+            data-balance={interchange ? (incoming ? 'import' : direction ? 'export' : 'none') : undefined}
+            title={
+              local
+                ? '查看' + scope + '电网量测与相邻通道'
+                : interchange
+                  ? tr('查看有功平衡与边界限额', 'Inspect power balance and interchange limits')
+                  : '查看全网趋势'
+            }
+            onClick={() => open(local ? 'territory' : interchange ? 'limits' : 'chart')}
+            className={'stat ' + tone + (I === CircleGauge ? ' statReserve' : '')}
           >
             <span>
               <Icon size={16} />
-              {String(label)}
+              {compact ? (
+                <>
+                  <span className="statFull">{String(label)}</span>
+                  <span className="statShort">{compact}</span>
+                </>
+              ) : (
+                String(label)
+              )}
             </span>
             <b>
               {value !== null ? num(value as number, Number(value) > 1000 ? 0 : 1) : '—'}{' '}

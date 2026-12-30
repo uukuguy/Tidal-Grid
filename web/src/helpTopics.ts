@@ -71,6 +71,52 @@ export const topics = [
     ],
   },
   {
+    id: 'relay',
+    title: ['追峰接力与接力章', 'Peak relay and medals'],
+    tags: '晚峰爬坡 共训 先冲高 后冲高 连续计时 峰序 加练 peak performance relay window hold',
+    steps: [
+      [
+        '在演练中心选席位任务、一个区域，再选八区共训的晚峰任务。常规保持原题。先冲高和后冲高交换两段的增发要求。',
+        'Choose a region in Desk missions, then the shared evening peak. Regular keeps the original shift. Early and late crests swap the higher and lower output bands.',
+      ],
+      [
+        '看实增，读的是本地机组比开班时多发了多少。档位目标要用机组的新总出力填写。提前留出执行和爬坡时间。',
+        'Gain measures the increase in actual local generation since the start. Order a new total output for each plant. Allow for the order delay and ramp time.',
+      ],
+      [
+        '开窗后，在范围内连续保持规定秒数。待执行令、缺测和越限会打断计时，窗口内可以再试。完成第一段后可提前调整第二段。',
+        'Hold in band for the displayed seconds inside each window. Pending orders, meter gaps and limit violations reset the timer. Try again before the window closes. After one hold, set up the next.',
+      ],
+    ],
+    tip: [
+      '两段达成并三星交班可获章。八个区域各两种峰序，每档难度独立收集 16 枚。加练失手不额外扣星。',
+      'Deliver both holds and hand over with three stars. Collect 16 medals at each difficulty across eight regions and two crest orders. Missing a hold has no extra star penalty.',
+    ],
+  },
+  {
+    id: 'impact',
+    title: ['本令回看与令前重试', 'Order impact and retries'],
+    tags: '对照 原局 本令 回退 反事实 重试 复盘 重来 分支 retry comparison fork counterfactual delta',
+    steps: [
+      [
+        '下令后点「本令回看」，手机点「对照」。会暂停计时，按此前状态和已发生的外部扰动重算一次，省去最后一条处置令。',
+        'After an order, tap Order impact or Delta on small screens. This pauses time and reruns the elapsed interval without that order, keeping earlier inputs and external events.',
+      ],
+      [
+        '最多比较令后 30 秒。推进会走动本局时间，遇到变化会停。先看失供是否减少，再看过载、备用和任务条件。点负载率可定位线路。',
+        'Compare up to 30 seconds already played. Advancing moves your real shift and stops for changes. Check unserved load, overloads, reserves and objectives together. Tap peak loading to locate the line.',
+      ],
+      [
+        '点令前重试会保留原局，并从令前另开一局。换个操作，再点对照原局，比较双方都经历过的时刻。可以回到原局续玩。',
+        'Retry keeps the original and starts a new branch before the order. Try a different response and use Vs original to compare times reached in both runs. Return to the original whenever needed.',
+      ],
+    ],
+    tip: [
+      '本令回看只在允许的练习中开放。考试、延迟或量测不完整时无法复算。查看记录不改变评分。',
+      'Order impact is available in eligible practice runs. Exams, delayed or incomplete readings block the comparison. Viewing it has no scoring effect.',
+    ],
+  },
+  {
     id: 'alarms',
     title: ['告警、跳闸与缺测', 'Alarms and trips'],
     tags: '故障 红色 遥测 限发 失供 接警 确认 缺失 告警 空白 telemetry acknowledge missing derate fault',
@@ -126,8 +172,8 @@ export const topics = [
         'Local generation + net imports ≈ served load + losses. Served load = demand − unserved load. Positive interchange means imports. Negative means exports.',
       ],
       [
-        '例，负荷 648 MW，发电 574 MW，若无失供，外部需要补入 74 MW 加上网损。点模型精度查交换、损耗和残差。',
-        'With 648 MW of demand, 574 MW of generation and no lost load, imports must cover 74 MW plus losses. Open Model details for actual interchange, losses and residual.',
+        '安澜开班时，发电 574 MW + 净受入 78.4 MW ≈ 需求 648 MW + 网损 4.4 MW。点受入或送出读数，核对失供、网损和残差。',
+        'Anlan starts with 574 MW generated + 78.4 imported ≈ 648 MW of demand + 4.4 MW of losses. Tap imports or exports to check unserved load, losses and residual.',
       ],
       [
         '驾驶舱使用准静态交流潮流。外部等值电源平衡各步有功，交换仍有限额。上调备用是还能增加的出力。',

@@ -16,7 +16,7 @@ test('all handbook articles are complete in both languages, including searchable
     for (const title of topic.title) assert.ok(findTopics(title).some((t) => t.id === topic.id))
   }
   assert.deepEqual(findTopics('   '), topics)
-  assert.equal(ids.size, 16)
+  assert.equal(ids.size, 18)
 })
 
 test('search joins terms across the Chinese and English copy and accepts full-width entry', () => {
@@ -27,6 +27,8 @@ test('search joins terms across the Chinese and English copy and accepts full-wi
     ['自动 成长', 'growth'],
     ['操作票 ticket', 'switch'],
     ['备份 backup', 'save'],
+    ['接力章 crest', 'relay'],
+    ['令前重试 counterfactual', 'impact'],
     ['键盘 shortcuts', 'keys'],
   ])
     assert.ok(

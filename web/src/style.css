@@ -462,6 +462,74 @@ nav button svg {
   letter-spacing: 0;
   color: #a5b8c9;
 }
+.exchangeHud {
+  container: balance / inline-size;
+  padding-inline: 2.4%;
+}
+.stats.exchangeHud .stat {
+  min-width: 0;
+  flex: 1;
+  padding-left: clamp(7px, 2cqi, 36px);
+}
+.stats.exchangeHud .stat:first-child {
+  padding-left: 0;
+}
+.stats .stat .statShort {
+  display: none;
+}
+.stat[data-balance] svg {
+  color: var(--cyan);
+}
+.stat[data-balance='export'] svg {
+  color: var(--mint);
+}
+.stat[data-balance].amber svg {
+  color: var(--amber);
+}
+@container balance (max-width: 920px) {
+  .stats.exchangeHud .stat > span {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .stats.exchangeHud .stat > span > span {
+    font-size: inherit;
+  }
+  .stats.exchangeHud .stat svg {
+    display: none;
+  }
+  .stats.exchangeHud .stat b {
+    font-size: clamp(20px, 3.2cqi, 27px);
+  }
+  .stats.exchangeHud .stat small {
+    font-size: 10px;
+  }
+}
+@container balance (max-width:715px) {
+  .exchangeHud .stat .statFull {
+    display: none;
+  }
+  .exchangeHud .stat .statShort {
+    display: inline;
+  }
+  .stats.exchangeHud .stat {
+    padding-left: 1.6cqi;
+  }
+}
+@container balance (max-width:500px) {
+  .stats.exchangeHud .stat > span {
+    font-size: clamp(10px, 2.95cqi, 12px);
+  }
+  .stats.exchangeHud .stat b {
+    font-size: clamp(15px, 4.8cqi, 21px);
+    letter-spacing: 0;
+  }
+  .stats.exchangeHud .stat small {
+    font-size: clamp(8px, 2.2cqi, 10px);
+  }
+  .stats.exchangeHud .stat:before {
+    height: 26px;
+  }
+}
 .map,
 .mapViewport,
 .mapShade,
@@ -3222,7 +3290,7 @@ footer {
   .endButtons .iconBtn,
   .skip,
   .speeds button:nth-child(2),
-  .stat:nth-child(3),
+  .stat.statReserve,
   .operator small {
     display: none;
   }
@@ -3241,7 +3309,7 @@ footer {
   .stat {
     flex: 1 !important;
   }
-  .stat:nth-child(4) {
+  .stats:not(.exchangeHud) .stat:nth-child(4) {
     padding-left: 3%;
   }
   .stats {

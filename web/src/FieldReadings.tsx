@@ -8,6 +8,7 @@ import type { DialogProps } from './Dialogs'
 import { tr, signed, fullCoaching } from './coach'
 import { display } from './i18n/english'
 import { Modal, nameOf, num, clock } from './ui'
+import { balanceSheet } from './balanceSheet'
 import './fieldReadings.css'
 
 type Measures = NonNullable<Mission['dispatch']>
@@ -332,14 +333,19 @@ export function FieldLink({ p }: { p: DialogProps }) {
 
 export function Balance({ o }: { o: Live }) {
   const s = o.summary
+  const { valid, direction, magnitude, served } = balanceSheet(s)
   const rows = [
     [tr('本地发电', 'Generation'), num(s.generation)],
-    [tr('净受入', 'Net import'), signed(s.external)],
     [
-      tr('已供负荷', 'Served load'),
-      s.valid && !s.unknown && !s.unverified ? num(s.demand - s.unserved) : '—',
+      direction < 0
+        ? tr('净送出', 'Net export')
+        : direction > 0
+          ? tr('净受入', 'Net import')
+          : tr('外部交换', 'Exchange'),
+      num(magnitude),
     ],
-    [tr('网损', 'Losses'), num(s.losses)],
+    [tr('已供负荷', 'Served load'), num(served)],
+    [tr('网损', 'Losses'), valid ? num(s.losses) : '—'],
   ]
   return (
     <section className="liveBalance">
@@ -352,16 +358,26 @@ export function Balance({ o }: { o: Live }) {
       <div>
         {rows.map(([name, value], j) => (
           <div key={name}>
-            <em>{['', '+', '=', '+'][j]}</em>
+            <em>{['', direction < 0 ? '−' : '+', '=', '+'][j]}</em>
             <small>{name}</small>
             <b>{value}</b>
           </div>
         ))}
       </div>
       <small>
-        {tr(
-          '已供负荷 = 需求 − 失供。净受入为负表示外送。显示值有舍入。',
-          'Served load = demand − unserved load. Negative net import means export. Displayed values are rounded.'
+        {valid ? (
+          <>
+            {tr('已供负荷', 'Served load')} = {tr('需求 ', 'Demand ')}
+            {num(s.demand)} − {tr('失供 ', 'Unserved ')}
+            {num(s.unserved)} = {num(served)} MW
+            <br />
+            {tr(
+              '外部电网补足差额或接收余电。读数四舍五入。准静态潮流不模拟频率变化。',
+              'An external grid supplies the difference or takes excess power. Values are rounded. Quasi-static power flow does not model frequency changes.'
+            )}
+          </>
+        ) : (
+          tr('供电状态待核，暂无法核对有功平衡。', 'Power balance is unavailable until supply is verified.')
         )}
       </small>
     </section>

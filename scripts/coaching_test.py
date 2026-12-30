@@ -185,7 +185,7 @@ with sync_playwright() as pw:
         expect(page.locator("[data-hints=off]")).to_have_attribute("aria-pressed", "true")
         page.locator("[data-hints=adaptive]").click()
         page.locator("[data-help=manual]").click()
-        expect(page.locator("[data-topic]")).to_have_count(16)
+        expect(page.locator("[data-topic]")).to_have_count(18)
         query = page.locator(".helpSearch input")
         query.fill("ramp")
         expect(page.locator("[data-topic=power]")).to_have_count(1)
