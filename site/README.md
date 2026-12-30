@@ -25,9 +25,11 @@ Serve `site/dist` as a static root. The English and Chinese launch pages live at
 - `#download` and `#offline` contain ordinary links to the public release. Downloads work with JavaScript disabled. Autosaves stay local. Use [Settings and saves](../docs/DESKTOP.md#saves) to move a profile or one watch between full editions. The drills and original trial retain their own backup formats.
 - The browser game works best with a mouse and a wide screen. Use the offline HTML to play without a connection. Local file storage depends on the browser and the file path.
 
-## Production checks · 2026-12-29
+## Production checks · 2026-12-30
 
-All 117 live files matched the [web build](https://github.com/uukuguy/Tidal-Grid/tree/1e4ad41e3e3c5ce40251dd28f86be6e471fc44fd/site). Anonymous checks covered 41 external links across the website, player guides, READMEs and release notes, including eight downloads verified by filename, size and SHA-256. Both languages passed at 15 viewport sizes. A regional watch resumed paused at 06:04, and the original trial reopened with its previous dispatcher and watch. See the [deployment notes](../docs/VERCEL.md) for the reproduction steps in Chinese.
+All 121 production files matched a fresh checkout of [the Alpha 2 release](https://github.com/uukuguy/Tidal-Grid/tree/dcd2954a6da387c39e12725986c0acd2fc35f393/site) built with the public ZIP. We checked 44 public destinations and clicked all eight release downloads without signing in. Filenames, sizes and SHA-256 matched. Both languages passed at 15 viewport sizes, with the crane comparison checked at 12 sizes per language.
+
+The same watch moved from the website at 06:04 to the installed Linux build at 06:05 and the offline HTML at 06:06. After importing it on the website, we reloaded and undid the import back to 06:04. The original trial retained its own watch and dispatcher. The Windows and macOS checks covered package contents and architecture. Native testing on those systems is still pending. See the [release checks](../docs/validation/studio-alpha2.json) and [deployment notes](../docs/VERCEL.md).
 
 ## Publish and verify
 

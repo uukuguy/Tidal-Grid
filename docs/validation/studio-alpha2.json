@@ -1,0 +1,131 @@
+{
+  "edition": "0.2 Alpha 2",
+  "build": "5462ed3",
+  "release": {
+    "tag": "studio-v0.2.0-alpha.2",
+    "commit": "dcd2954a6da387c39e12725986c0acd2fc35f393",
+    "release": "https://github.com/uukuguy/Tidal-Grid/releases/tag/studio-v0.2.0-alpha.2",
+    "publishedAt": "2026-12-30T05:57:12Z"
+  },
+  "site": {
+    "en": "https://tidal-grid.vercel.app/",
+    "zh-CN": "https://tidal-grid.vercel.app/zh/",
+    "verifiedOn": "2026-12-30",
+    "publicSourceCommit": "dcd2954a6da387c39e12725986c0acd2fc35f393",
+    "siteTree": "af16322ed855ff2ddcd54b0e89f922217f72fad6",
+    "anonymousFilesMatched": 121,
+    "staticOutputBytes": 121547967,
+    "byteRange206": 6,
+    "entrypoints": 11,
+    "buildOnlyPathsHidden": 8,
+    "cleanBuildMatched": true,
+    "bilingualLayouts": 30,
+    "craneComparisonLayouts": 24,
+    "anonymousLinks": 44
+  },
+  "checks": {
+    "officialDownloadsVerifiedByClick": 8,
+    "trialDownloads": 3,
+    "desktopRun": "Linux amd64",
+    "structureOnly": [
+      "macOS arm64",
+      "macOS x64",
+      "Windows x64"
+    ],
+    "sameOriginUpgrade": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "liveTransfer": [
+      "Chromium",
+      "WebKit"
+    ],
+    "profileRoundTrip": [
+      "website 06:04",
+      "Linux 06:05",
+      "offline HTML 06:06",
+      "website 06:06",
+      "reload and undo 06:04"
+    ],
+    "trialSavesSeparate": true,
+    "trialTests": 243
+  },
+  "downloads": [
+    {
+      "name": "TidalGridStudio-0.2-Alpha2-5462ed3-Apple-Silicon.zip",
+      "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Apple-Silicon.zip",
+      "bytes": 158593160,
+      "sha256": "101629ee355143a969952cc44912e22980f0c2f1341c753b072708d8ec217732"
+    },
+    {
+      "name": "TidalGridStudio-0.2-Alpha2-5462ed3-Intel.zip",
+      "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Intel.zip",
+      "bytes": 162847111,
+      "sha256": "d4270d32311fe6b10af497adef425925bd92a37d7c4a6b1211697dac693e50a3"
+    },
+    {
+      "name": "TidalGridStudio-0.2-Alpha2-5462ed3-Linux-amd64.deb",
+      "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Linux-amd64.deb",
+      "bytes": 134048500,
+      "sha256": "1e93f35dc6e6938ae6ca7e7426d5f9d1795a4e758763038bc9bbf17927a51960"
+    },
+    {
+      "name": "TidalGridStudio-0.2-Alpha2-5462ed3-Portable.zip",
+      "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Portable.zip",
+      "bytes": 37786332,
+      "sha256": "caf7f0314317b388942de98f99eacb693e09073468b2d2ad03aac58e54a4ecd0"
+    },
+    {
+      "name": "TidalGridStudio-0.2-Alpha2-5462ed3-SHA256SUMS.txt",
+      "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-SHA256SUMS.txt",
+      "bytes": 470,
+      "sha256": "2f503afd353518f155d832b2d5cba292d9d51eb104b0b75912c8d74d5b36b61b"
+    },
+    {
+      "name": "TidalGridStudio-0.2-Alpha2-5462ed3-Web-SHA256SUMS.txt",
+      "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Web-SHA256SUMS.txt",
+      "bytes": 226,
+      "sha256": "efb26e5e8f33ca937a6a0111d23bb6c79f003f01ac7e762a9200ad2dce940c1d"
+    },
+    {
+      "name": "TidalGridStudio-0.2-Alpha2-5462ed3-Windows-x64-Setup.exe",
+      "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-5462ed3-Windows-x64-Setup.exe",
+      "bytes": 150980399,
+      "sha256": "15d4e46bd4bd29491774a85a01b3e32e1114dc355156d744c702684743e5b7ce"
+    },
+    {
+      "name": "TidalGridStudio-0.2-Alpha2-Replay-5462ed3.zip",
+      "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/studio-v0.2.0-alpha.2/TidalGridStudio-0.2-Alpha2-Replay-5462ed3.zip",
+      "bytes": 39620060,
+      "sha256": "5166cda5cbb6c61886a98406f76bfb8ca033f2fa8480770ead982e22ccd2485f"
+    }
+  ],
+  "trial": {
+    "url": "https://grid-dispatch-simulation-cockpit.vercel.app/",
+    "version": "0.1.1-beta.4",
+    "versionSha256": "b684dccfaac101f0d4930cd1b8270db21edc74e4871572d8e0d539e2fecf762b",
+    "commit": "b770f1d553a2b91b5191b2fa769f2e2c1b6e7031",
+    "filesMatched": 47,
+    "downloads": [
+      {
+        "name": "SHA256SUMS.txt",
+        "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/v0.1.1-beta.4/SHA256SUMS.txt",
+        "bytes": 180,
+        "sha256": "4e9eb1d6df33cccf40b9dc59f7fcb91ceb29b372739a2445182a4fd033fd795b"
+      },
+      {
+        "name": "Tidal-Grid-v0.1.1-beta.4-offline.zip",
+        "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/v0.1.1-beta.4/Tidal-Grid-v0.1.1-beta.4-offline.zip",
+        "bytes": 18545321,
+        "sha256": "fac40338a1dc707244709763865ad62779264cadedfd4eb665aabbe8f157dd00"
+      },
+      {
+        "name": "index.html",
+        "url": "https://github.com/uukuguy/Tidal-Grid/releases/download/v0.1.1-beta.4/index.html",
+        "bytes": 25580630,
+        "sha256": "5166ab00a5ebca8a064481135ba1fa96abe64cb8a97a230ad8a6b8dab81e4ea8"
+      }
+    ]
+  }
+}
