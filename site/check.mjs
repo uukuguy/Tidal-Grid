@@ -18,6 +18,27 @@ import {
 
 const site = dirname(fileURLToPath(import.meta.url))
 const dist = join(site, 'dist')
+// WebKit checks a JSON download created inside the desk against the parent's frame-src.
+// Only the player shell can use local blobs. The desk has no network access.
+const config = JSON.parse(readFileSync(join(site, 'vercel.json'), 'utf8'))
+function policy(path) {
+  const matched = config.headers
+    .filter(({ source }) => new RegExp('^' + source + '$').test(path))
+    .flatMap(({ headers }) => headers)
+    .filter(({ key }) => key.toLowerCase() === 'content-security-policy')
+  assert.equal(matched.length, 1, path)
+  return matched[0].value.split(';').map((part) => part.trim())
+}
+for (const path of ['/play/', '/play/index.html']) {
+  assert.ok(policy(path).includes("frame-src 'self' blob:"))
+  assert.ok(policy(path).includes("frame-ancestors 'none'"))
+}
+for (const path of ['/', '/zh/']) {
+  assert.ok(!policy(path).some((rule) => rule.includes('blob:')))
+  assert.ok(policy(path).includes("frame-ancestors 'none'"))
+}
+assert.ok(policy('/play/desk/').includes("frame-ancestors 'self'"))
+assert.ok(policy('/play/desk/').includes("connect-src 'none'"))
 const root = dirname(site)
 const read = (path) => readFileSync(path, 'utf8')
 const families = {

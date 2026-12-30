@@ -19,6 +19,7 @@ If your network requires `HTTPS_PROXY`, use `node --use-env-proxy site/build.mjs
 
 Serve `site/dist` as a static root. The English and Chinese launch pages live at `/` and `/zh/`. The three South Port scenes show the outage, the first transfer and the overloaded tie. Select a frame to inspect the uncropped capture. The 32-second trailer has an original score. Both gameplay guides are silent. Videos load on request. The Barlow fonts use the [SIL Open Font License](fonts/OFL.txt).
 
+- The loader allows same-origin frames and local `blob:` URLs. WebKit checks the parent frame policy on JSON downloads. The game itself keeps `connect-src 'none'`. When testing a new build, play an old watch at the same address, upgrade, export both formats, import a full profile, restart and undo. Check this in WebKit as well as Firefox and Chromium.
 - `/play/?lang=en` and `/play/?lang=zh` open the same game and browser profile. The loader scales one same-origin desk on resize. See `vercel.json` for framing and cache headers.
 - `#cranes` compares three measured settings at the start of the Yungang campaign. The estimates assume continuous service. Changing the example never issues an order, writes a save or loads the game.
 - `#download` and `#offline` contain ordinary links to the public release. Downloads work with JavaScript disabled. Autosaves stay local. Use [Settings and saves](../docs/DESKTOP.md#saves) to move a profile or one watch between full editions. The drills and original trial retain their own backup formats.
